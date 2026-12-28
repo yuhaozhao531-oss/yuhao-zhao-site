@@ -1,573 +1,1114 @@
 <!DOCTYPE html>
-
-<html lang="zh-CN"><head>
-<title>赵彧颢 · Yuhao Zhao | FDE 项目与 Open Path 笔记</title>
-<meta name="description" content="赵彧颢的项目与写作。走进中小企业的实际流程，做装修报价、包袋打样和企业 AI 系统评测。">
+<html lang="zh-CN">
+<head>
+<title>赵彧颢 · Yuhao Zhao | FDE 项目、在线原型与 Open Path 笔记</title>
+<meta name="description" content="赵彧颢的项目、在线原型与写作。走进中小企业的实际流程，做装修报价、数字员工工作台、包袋 3D 打样和企业 AI 系统评测。">
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg: #05070c;
-    --panel: #0a0e17;
-    --panel-hi: #0f1420;
-    --line: #1b2433;
-    --line-hi: #2a3547;
-    --ink: #8ea0ba;
-    --ink-bright: #eef4fb;
-    --ink-faint: #46536a;
-    --cyan: #6ee7f0; --cyan-dim: rgba(110,231,240,.1); --cyan-line: rgba(110,231,240,.4);
-    --amber: #ffb454; --amber-dim: rgba(255,180,84,.1); --amber-line: rgba(255,180,84,.4);
-    --violet: #b39ddb; --violet-dim: rgba(179,157,219,.1); --violet-line: rgba(179,157,219,.42);
-    --star: #fff3d6;
+    --bg: #04060c;
+    --bg-deep: #020308;
+    --surface: rgba(13, 18, 30, 0.72);
+    --surface-solid: #0b101b;
+    --surface-hi: rgba(20, 28, 46, 0.86);
+    --line: rgba(148, 173, 214, 0.14);
+    --line-hi: rgba(148, 173, 214, 0.30);
+    --ink: #94a6c2;
+    --ink-bright: #f2f6fc;
+    --ink-faint: #576782;
+    --cyan: #5eead4;
+    --cyan-2: #38bdf8;
+    --cyan-dim: rgba(94, 234, 212, 0.11);
+    --cyan-line: rgba(94, 234, 212, 0.38);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.11);
+    --amber-line: rgba(251, 191, 36, 0.38);
+    --violet: #c084fc;
+    --violet-dim: rgba(192, 132, 252, 0.12);
+    --violet-line: rgba(192, 132, 252, 0.40);
+    --emerald: #34d399;
+    --star: #fff6de;
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --radius-lg: 18px;
+    --radius-md: 12px;
   }
   *{ box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans SC', system-ui, "Segoe UI", sans-serif;
-    line-height:1.7; -webkit-font-smoothing:antialiased; position:relative; }
-  ::selection{ background:var(--cyan); color:var(--bg); }
+  html{ scroll-behavior:smooth; background:var(--bg); }
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 80% 55% at 78% -10%, rgba(56, 189, 248, 0.11), transparent 62%),
+      radial-gradient(ellipse 60% 45% at 15% 22%, rgba(192, 132, 252, 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 48%, rgba(251, 191, 36, 0.045), transparent 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC', system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{ background:rgba(94, 234, 212, 0.28); color:var(--ink-bright); }
   a{ color:inherit; }
   .mono{ font-family:'JetBrains Mono', ui-monospace, Consolas, monospace; }
-  h1,h2,h3{ margin:0; color:var(--ink-bright); text-wrap:balance; }
+  .display{ font-family:'Space Grotesk', 'JetBrains Mono', 'Noto Sans SC', sans-serif; }
+  h1,h2,h3,h4{ margin:0; color:var(--ink-bright); text-wrap:balance; }
   button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
-  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px; }
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px; }
 
-  #stars{ position:fixed; inset:0; z-index:0; }
-  body::before{ content:""; position:fixed; inset:0; pointer-events:none; z-index:5;
-    background:repeating-linear-gradient(180deg, rgba(255,255,255,.016) 0px, rgba(255,255,255,.016) 1px, transparent 1px, transparent 3px);
-    mix-blend-mode:overlay; }
+  /* Subtle cosmic coordinate grid */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:1;
+    background-image: radial-gradient(rgba(148, 173, 214, 0.14) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 0%, transparent 82%);
+    opacity:.5;
+  }
 
-  .wrap{ max-width:900px; margin:0 auto; padding:0 28px 60px; position:relative; z-index:2; }
+  #stars{ position:fixed; inset:0; z-index:0; pointer-events:none; }
 
-  .hud{ position:sticky; top:0; z-index:30; backdrop-filter:blur(10px); background:rgba(5,7,12,.82); border-bottom:1px solid var(--line); }
-  .hud-in{ max-width:900px; margin:0 auto; padding:13px 28px; display:flex; align-items:center; gap:16px; }
-  .dot{ width:7px; height:7px; border-radius:50%; background:var(--cyan); flex:none; box-shadow:0 0 0 3px var(--cyan-dim); animation:pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
-  .hud-sys{ font-size:.72rem; letter-spacing:.06em; color:var(--ink-faint); white-space:nowrap; }
-  .hud-track{ flex:1; height:3px; background:var(--line); border-radius:2px; overflow:hidden; }
-  .hud-fill{ height:100%; width:0%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); transition:width .5s cubic-bezier(.16,1,.3,1); }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px 96px; position:relative; z-index:2; }
+
+  /* Floating glass HUD */
+  .hud{
+    position:sticky; top:0; z-index:30;
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    background:rgba(4, 6, 12, 0.72);
+    border-bottom:1px solid var(--line);
+  }
+  .hud-in{
+    max-width:1080px; margin:0 auto; padding:12px 28px;
+    display:flex; align-items:center; gap:16px;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%; background:var(--cyan); flex:none;
+    box-shadow:0 0 12px var(--cyan), 0 0 0 3px var(--cyan-dim);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.45; transform:scale(.88); } }
+  .hud-sys{ font-size:.72rem; letter-spacing:.08em; color:var(--ink-bright); opacity:.86; white-space:nowrap; }
+  .hud-nav{ display:flex; align-items:center; gap:6px; margin-left:4px; }
+  .hud-nav a, .hud-nav button{
+    font-size:.76rem; color:var(--ink); text-decoration:none; padding:5px 10px; border-radius:999px;
+    transition:color .2s ease, background .2s ease;
+  }
+  .hud-nav a:hover, .hud-nav button:hover{ color:var(--ink-bright); background:rgba(255,255,255,.06); }
+  .hud-track{ flex:1; max-width:180px; margin-left:auto; height:3px; background:rgba(148,173,214,.14); border-radius:99px; overflow:hidden; }
+  .hud-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--cyan), var(--cyan-2), var(--violet));
+    box-shadow:0 0 10px rgba(94,234,212,.6);
+    transition:width .55s var(--ease-spring);
+  }
   .hud-count{ font-size:.72rem; color:var(--ink-faint); white-space:nowrap; flex:none; }
-  .hud-mail{ flex:none; font-size:.72rem; color:var(--amber); text-decoration:none; white-space:nowrap;
-    border:1px solid var(--amber-line); border-radius:3px; padding:5px 10px; transition:background .2s ease; }
-  .hud-mail:hover{ background:var(--amber-dim); }
-  @media (max-width:600px){ .hud-sys{ display:none; } }
-
-  .hero{ padding:56px 0 8px; }
-  .eyebrow{ font-size:.76rem; color:var(--cyan); letter-spacing:.1em; margin-bottom:16px; }
-  .hero h1.en{ font-family:'JetBrains Mono', monospace; font-weight:800; font-size:2.5rem; letter-spacing:-.01em; }
-  .hero h1.cn{ font-size:1.3rem; font-weight:700; margin-top:6px; color:var(--ink); }
-  .role{ margin-top:16px; font-size:1.08rem; color:var(--ink-bright); font-weight:600; }
-  .desc{ margin-top:14px; max-width:56ch; font-size:.96rem; color:var(--ink-faint); }
-  @media (max-width:600px){ .hero h1.en{ font-size:1.9rem; } }
-
-  /* ---- solar system ---- */
-  .system{ position:relative; height:clamp(380px, 64vmin, 640px); margin:32px auto 0; max-width:640px; }
-  .orbit-ring{ position:absolute; top:50%; left:50%; border-radius:50%; border:1px solid; translate:-50% -50%; pointer-events:none; }
-  .orbit-ring.r1{ width:calc(2 * clamp(70px, 15vmin, 128px)); height:calc(2 * clamp(70px, 15vmin, 128px)); border-color:var(--cyan-line); opacity:.4; }
-  .orbit-ring.r2{ width:calc(2 * clamp(112px, 23vmin, 196px)); height:calc(2 * clamp(112px, 23vmin, 196px)); border-color:var(--amber-line); opacity:.35; border-style:dashed; }
-  .orbit-ring.r3{ width:calc(2 * clamp(150px, 31vmin, 268px)); height:calc(2 * clamp(150px, 31vmin, 268px)); border-color:var(--violet-line); opacity:.3; border-style:dotted; }
-
-  .sun{ position:absolute; top:50%; left:50%; translate:-50% -50%; width:clamp(52px,9vmin,74px); height:clamp(52px,9vmin,74px);
-    border-radius:50%; z-index:3; display:flex; align-items:center; justify-content:center;
-    background:radial-gradient(circle at 35% 30%, #fff8e6, var(--star) 45%, var(--amber) 100%);
-    box-shadow:0 0 24px 6px rgba(255,180,84,.5), 0 0 60px 20px rgba(255,180,84,.18);
-    animation:sunpulse 4s ease-in-out infinite; transition:transform .2s ease; }
-  .sun:hover{ transform:translate(-50%,-50%) scale(1.06); }
-  @keyframes sunpulse{ 0%,100%{ box-shadow:0 0 24px 6px rgba(255,180,84,.5), 0 0 60px 20px rgba(255,180,84,.18); } 50%{ box-shadow:0 0 30px 8px rgba(255,180,84,.65), 0 0 74px 26px rgba(255,180,84,.24); } }
-  .sun span{ font-family:'JetBrains Mono',monospace; font-size:.62rem; font-weight:700; color:#3a2405; }
-
-  .orbit-pivot{ position:absolute; top:50%; left:50%; width:0; height:0; animation:spin var(--dur) linear infinite; animation-delay:var(--delay,0s); }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
-  .planet-arm{ position:absolute; left:0; top:0; width:0; height:0; transform:translateX(var(--r)); }
-  .planet{ position:absolute; left:0; top:0; display:flex; flex-direction:column; align-items:center; gap:4px;
-    animation:counterspin var(--dur) linear infinite; animation-delay:var(--delay,0s); }
-  @keyframes counterspin{ from{ transform:translate(-50%,-50%) rotate(0deg); } to{ transform:translate(-50%,-50%) rotate(-360deg); } }
-  .planet-dot{ width:clamp(30px,5.4vmin,42px); height:clamp(30px,5.4vmin,42px); border-radius:50%;
-    background:var(--panel); border:1.5px solid var(--line-hi); display:flex; align-items:center; justify-content:center;
-    font-family:'JetBrains Mono',monospace; font-size:.68rem; font-weight:700; color:var(--ink-faint);
-    transition:transform .18s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease; }
-  .planet:hover .planet-dot, .planet:focus-visible .planet-dot{ transform:scale(1.18); }
-  .cat-a .planet-dot{ border-color:var(--cyan-line); }
-  .cat-a:hover .planet-dot, .cat-a:focus-visible .planet-dot{ color:var(--cyan); box-shadow:0 0 10px var(--cyan-dim); }
-  .cat-b .planet-dot{ border-color:var(--amber-line); }
-  .cat-b:hover .planet-dot, .cat-b:focus-visible .planet-dot{ color:var(--amber); box-shadow:0 0 10px var(--amber-dim); }
-  .cat-c .planet-dot{ border-color:var(--violet-line); }
-  .cat-c:hover .planet-dot, .cat-c:focus-visible .planet-dot{ color:var(--violet); box-shadow:0 0 10px var(--violet-dim); }
-  .planet[data-done="true"].cat-a .planet-dot{ background:var(--cyan-dim); border-color:var(--cyan); color:var(--cyan); }
-  .planet[data-done="true"].cat-b .planet-dot{ background:var(--amber-dim); border-color:var(--amber); color:var(--amber); }
-  .planet[data-done="true"].cat-c .planet-dot{ background:var(--violet-dim); border-color:var(--violet); color:var(--violet); }
-
-  .ping{ position:absolute; left:50%; top:50%; translate:-50% -50%; width:100%; height:100%; border-radius:50%;
-    border:1.5px solid var(--cyan); opacity:0; pointer-events:none; }
-  .ping.go{ animation:pingburst .55s cubic-bezier(.16,1,.3,1); }
-  @keyframes pingburst{ 0%{ opacity:.9; transform:translate(-50%,-50%) scale(.4); } 100%{ opacity:0; transform:translate(-50%,-50%) scale(3.2); } }
-
-  .system.paused .orbit-pivot, .system.paused .planet, .sun.paused{ animation-play-state:paused; }
-
-  /* ---- legend / category lists ---- */
-  .legend{ margin-top:56px; display:flex; flex-direction:column; gap:34px; }
-  .cat-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
-  .cat-swatch{ width:10px; height:10px; border-radius:50%; flex:none; }
-  .cat-a .cat-swatch, .cat-swatch.a{ background:var(--cyan); box-shadow:0 0 6px var(--cyan); }
-  .cat-b .cat-swatch, .cat-swatch.b{ background:var(--amber); box-shadow:0 0 6px var(--amber); }
-  .cat-c .cat-swatch, .cat-swatch.c{ background:var(--violet); box-shadow:0 0 6px var(--violet); }
-  .cat-head h2{ font-size:.98rem; }
-  .cat-head .cat-note{ font-size:.74rem; color:var(--ink-faint); margin-left:auto; }
-  .cat-group{ border:1px solid var(--line); border-radius:6px; overflow:hidden; }
-
-  .row{ display:flex; align-items:center; gap:16px; padding:16px 18px; border-top:1px solid var(--line); transition:background .2s ease; text-align:left; width:100%; }
-  .row:first-child{ border-top:none; }
-  .row:hover{ background:var(--panel-hi); }
-  .row-id{ flex:0 0 30px; font-size:.76rem; color:var(--ink-faint); }
-  .row[data-done="true"] .row-id{ color:var(--ink-bright); }
-  .row-main{ flex:1; min-width:0; }
-  .row-name{ font-size:.98rem; font-weight:600; color:var(--ink-bright); }
-  .row-sub{ font-size:.78rem; color:var(--ink-faint); margin-top:3px; }
-  .row-status{ flex:0 0 auto; font-size:.66rem; color:var(--ink-faint); border:1px dashed var(--line-hi); border-radius:3px; padding:4px 9px; white-space:nowrap; }
-  .row[data-done="true"] .row-status{ border-style:solid; }
-  .cat-a .row[data-done="true"] .row-status{ color:var(--cyan); border-color:var(--cyan-line); background:var(--cyan-dim); }
-  .cat-b .row[data-done="true"] .row-status{ color:var(--amber); border-color:var(--amber-line); background:var(--amber-dim); }
-  .cat-c .row[data-done="true"] .row-status{ color:var(--violet); border-color:var(--violet-line); background:var(--violet-dim); }
-  .row-go{ flex:0 0 auto; font-family:'JetBrains Mono',monospace; font-size:.76rem; color:var(--ink-faint); transition:color .2s ease, transform .2s ease; }
-  .row:hover .row-go{ color:var(--ink-bright); transform:translateX(3px); }
-
-  .meta-section{ margin-top:48px; }
-  .meta-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
-  .meta-head h2{ font-size:.98rem; }
-
-  /* ---- scrim + drawer ---- */
-  .scrim{ position:fixed; inset:0; background:rgba(2,4,8,.65); backdrop-filter:blur(2px); z-index:40; opacity:0; pointer-events:none; transition:opacity .3s ease; }
-  .scrim.on{ opacity:1; pointer-events:auto; }
-  .drawer{ position:fixed; top:0; right:0; height:100%; width:min(500px, 100%); background:var(--panel); border-left:1px solid var(--cyan-line); z-index:50;
-    translate:100% 0; transition:translate .38s cubic-bezier(.16,1,.3,1); display:flex; flex-direction:column; overflow:hidden; box-shadow:-40px 0 80px rgba(0,0,0,.5); }
-  .drawer.on{ translate:0 0; }
-  @media (max-width:640px){
-    .drawer{ top:auto; bottom:0; right:0; left:0; width:100%; height:min(88vh, 100%); border-left:none; border-top:1px solid var(--cyan-line); border-radius:14px 14px 0 0; translate:0 100%; }
-    .drawer.on{ translate:0 0; }
+  .hud-mail{
+    flex:none; font-size:.73rem; color:var(--ink-bright); text-decoration:none; white-space:nowrap;
+    border:1px solid var(--line-hi); border-radius:999px; padding:6px 13px;
+    background:rgba(255,255,255,.03);
+    transition:border-color .25s ease, background .25s ease, transform .25s var(--ease-spring), color .25s ease;
   }
-  .drawer-head{ padding:18px 24px 14px; border-bottom:1px solid var(--line); flex:none; }
-  .drawer-head-top{ display:flex; align-items:center; justify-content:space-between; }
-  .drawer-head .n{ color:var(--cyan); font-size:.76rem; letter-spacing:.06em; }
-  .drawer-close{ font-size:.74rem; color:var(--ink-faint); border:1px solid var(--line-hi); border-radius:4px; padding:6px 12px; transition:color .2s ease, border-color .2s ease; }
-  .drawer-close:hover{ color:var(--ink-bright); border-color:var(--ink-faint); }
-  .drawer-decode{ margin-top:10px; font-size:.72rem; color:var(--cyan); min-height:1.2em; }
-  .drawer-title{ margin-top:8px; font-size:1.1rem; }
-  .drawer-body{ padding:8px 24px 40px; overflow-y:auto; flex:1; }
+  .hud-mail:hover{ border-color:var(--cyan-line); background:var(--cyan-dim); color:var(--cyan); transform:translateY(-1px); }
+  @media (max-width:780px){ .hud-nav, .hud-track{ display:none; } .hud-count{ margin-left:auto; } }
+  @media (max-width:520px){ .hud-sys{ display:none; } .hud-in{ padding:11px 18px; } }
 
-  .lede{ font-size:1.1rem; color:var(--ink-bright); font-weight:600; max-width:54ch; margin:14px 0 20px; line-height:1.55; min-height:1.55em; }
-  .lede .accent{ color:var(--cyan); }
-  .typecursor{ display:inline-block; width:2px; height:1em; background:var(--cyan); vertical-align:-2px; margin-left:2px; animation:blink 1s step-start infinite; }
-  @keyframes blink{ 50%{ opacity:0; } }
-  .about p{ font-size:.96rem; color:var(--ink); }
-  .about p + p{ margin-top:14px; }
-  .about b{ color:var(--ink-bright); }
-  blockquote{ margin:22px 0 0; padding:14px 20px; border-left:2px solid var(--cyan); background:var(--cyan-dim); border-radius:0 3px 3px 0; font-size:.98rem; color:var(--ink-bright); font-weight:600; }
-
-  .proj-detail .stage{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--amber); border:1px solid var(--amber-line); background:var(--amber-dim); border-radius:3px; padding:3px 8px; margin-bottom:12px; }
-  .proj-detail p{ color:var(--ink); font-size:.94rem; }
-  .proj-detail .tags{ margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; }
-  .proj-detail .tags span{ font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--ink-faint); border:1px solid var(--line-hi); border-radius:3px; padding:3px 8px; }
-  .proj-contact{ margin-top:14px; font-size:.72rem; color:var(--amber); }
-  .demo-link{ display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:9px 16px; border:1px solid var(--cyan-line); border-radius:4px; color:var(--cyan); text-decoration:none; font-size:.82rem; font-weight:600; transition:background .2s ease; }
-  .demo-link:hover{ background:var(--cyan-dim); }
-  .demo-note{ margin-top:8px; font-size:.72rem; color:var(--ink-faint); }
-
-  .note{ display:flex; gap:18px; align-items:baseline; padding:13px 0; border-top:1px solid var(--line); }
-  .note:first-child{ border-top:none; padding-top:2px; }
-  .note .date{ flex:0 0 68px; font-family:'JetBrains Mono',monospace; font-size:.74rem; color:var(--ink-faint); }
-  .note .title{ flex:1; font-size:.94rem; color:var(--ink); }
-  .note .status{ flex:none; font-family:'JetBrains Mono',monospace; font-size:.66rem; color:var(--ink-faint); border:1px dashed var(--line-hi); border-radius:3px; padding:3px 8px; white-space:nowrap; }
-  .note-item{ border-top:1px solid var(--line); }
-  .note-item:first-of-type{ border-top:none; }
-  .note-item > summary.note{ border-top:none; cursor:pointer; list-style:none; }
-  .note-item > summary.note::-webkit-details-marker{ display:none; }
-  .note-item > summary.note:hover .title{ color:var(--ink-bright); }
-  .note-item[open] > summary.note .title{ color:var(--cyan); }
-  .note-item[open] > summary.note .status{ border-style:solid; color:var(--cyan); border-color:var(--cyan-line); }
-  .article{ padding:4px 0 26px; font-size:.93rem; line-height:1.85; color:var(--ink); }
-  .article p{ margin:0 0 14px; }
-  .article b{ color:var(--ink-bright); }
-  .article h3{ font-size:1.02rem; margin:26px 0 10px; color:var(--ink-bright); }
-  .article h4{ font-size:.95rem; margin:20px 0 8px; color:var(--ink-bright); }
-  .article blockquote{ margin:14px 0; font-weight:500; font-size:.92rem; }
-  .article hr{ border:0; border-top:1px dashed var(--line-hi); margin:22px 0; }
-  .article ul, .article ol{ margin:0 0 14px; padding-left:1.3em; }
-  .article li{ margin:4px 0; }
-  .article .tbl{ overflow-x:auto; margin:0 0 16px; }
-  .article table{ border-collapse:collapse; font-size:.8rem; min-width:100%; }
-  .article th, .article td{ border:1px solid var(--line-hi); padding:6px 8px; text-align:left; vertical-align:top; }
-  .article th{ color:var(--ink-bright); background:var(--cyan-dim); }
-  .article .sign{ color:var(--ink-faint); font-style:italic; }
-  .article img{ display:block; max-width:100%; border-radius:6px; margin:14px 0; border:1px solid var(--line); }
-  .contact-form{ margin-top:22px; max-width:44ch; display:flex; flex-direction:column; gap:14px; }
-  .contact-form[hidden]{ display:none; }
-  .cf-field{ display:flex; flex-direction:column; gap:6px; font-size:.78rem; color:var(--ink-faint); }
-  .cf-field input, .cf-field textarea{ font:inherit; font-size:.92rem; color:var(--ink-bright); background:var(--bg); border:1px solid var(--line-hi); border-radius:4px; padding:10px 12px; resize:vertical; }
-  .cf-field input:focus, .cf-field textarea:focus{ outline:2px solid var(--cyan); outline-offset:1px; border-color:var(--cyan-line); }
-  .cf-status{ font-size:.82rem; min-height:1.4em; color:var(--ink-faint); }
-  .cf-status.ok{ color:#7de3a0; }
-  .cf-status.err{ color:#ff8080; }
-  .note-foot{ margin-top:16px; font-size:.84rem; color:var(--ink-faint); }
-
-  .contact-pane p{ font-size:.95rem; color:var(--ink); max-width:44ch; }
-  .mail-btn{ display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:13px 24px; border:1px solid var(--amber-line); border-radius:4px; color:var(--amber); text-decoration:none; font-size:.9rem; font-weight:600; transition:background .25s ease, transform .25s ease; }
-  .mail-btn:hover{ background:var(--amber-dim); transform:translateY(-2px); }
-  .foot-sign{ margin-top:40px; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--ink-faint); }
-
-  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
-  :root{--ink-faint:#8698b4}
-  .latest{margin:24px 0 0;border-top:1px solid var(--line-hi);padding-top:14px;max-width:610px}
-  .latest h2{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;font-weight:500;margin:0 0 6px}
-  .latest a{display:flex;gap:16px;align-items:baseline;text-decoration:none;padding:7px 0;color:var(--ink-bright);font-size:.93rem}
-  .latest a small{flex:none;font-size:.76rem;color:var(--ink);font-weight:400}
-  .latest a span{margin-left:auto;color:var(--cyan)}
-  .latest a:hover,.related:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
-  .related{display:block;width:fit-content;color:var(--cyan);text-decoration:none;margin:12px 0;font-size:.88rem}
-  .article,.proj-detail .article p{color:#b5c3d6;overflow-wrap:anywhere}
-  .article .sign{font-size:.8rem;font-style:normal}
-  .article code{color:var(--cyan);font-size:.9em}
-  .note-item > summary.note{padding:15px 0;gap:12px}
-  .note-item > summary.note .title{color:#cbd8e8;font-weight:500;line-height:1.6}
-  .note-item > summary.note .date{flex-basis:60px}
-  .note-item[open] > summary.note .title,.note-item > summary.note:hover .title{color:var(--cyan)}
-  .lab{padding:16px;border:1px solid var(--cyan-line);border-radius:8px;margin:20px 0;background:var(--panel-hi)}
-  .lab label{display:block;color:var(--cyan);font-size:.84rem}
-  .lab select{display:block;margin:8px 0 14px;background:var(--panel);color:var(--ink-bright);border:1px solid #4d627f;padding:10px 6px;width:100%;font:inherit;border-radius:4px}
-  .lab output{display:block;font-size:1.14rem;color:var(--amber);font-weight:600}
-  .lab p{margin:8px 0 0;font-size:.88rem}
-  .lab .math{font-size:.78rem;color:var(--ink);font-variant-numeric:tabular-nums}
-  @media(min-width:800px){.drawer.reading{width:min(670px,85vw)}.reading .drawer-body{padding:12px 38px 50px}.reading .drawer-head{padding-inline:38px}.reading .article,.reading .article p{font-size:1rem;line-height:1.9}}
-  @media(max-width:540px){.note-item > summary.note{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center}.note .title{grid-column:1/-1;grid-row:2}.latest a{gap:10px;font-size:.87rem}.drawer-body{padding-inline:19px}.drawer-decode{display:none}.drawer-head{padding:12px 19px}.article table{font-size:.78rem}}
-  /* ---- content grouping ---- */
-  .list-group{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line-hi)}
-  .list-group h3{margin:0;font-size:.86rem;font-weight:600;letter-spacing:.04em;color:var(--cyan)}
-  .list-group .mono{margin-left:auto;font-size:.72rem;color:var(--ink-faint);white-space:nowrap}
-  .list-group + .note-item{border-top:none}
-  .list-group + p{margin-top:10px}
-  .latest-group{margin:12px 0 2px;font-size:.72rem;letter-spacing:.06em;color:var(--ink-faint)}
-  .latest h2 + .latest-group{margin-top:4px}
-  .latest a small{flex-basis:4.6em}
-  .latest a.latest-all{margin-top:8px;border-top:1px dashed var(--line-hi);padding-top:10px}
-
-  /* ---- UI polish + restrained motion, 2026.12 ---- */
-  body{ letter-spacing:.01em; }
-  .hero{ padding-top:64px; }
-  .hero h1.en{ letter-spacing:-.02em; }
-  .desc{ line-height:1.8; }
-  .latest{
-    margin:28px 0 0; max-width:640px; padding:16px 14px 12px;
-    border:1px solid rgba(110,231,240,.2); border-radius:16px;
-    background:linear-gradient(180deg, rgba(16,22,34,.78), rgba(8,12,20,.58));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 18px 42px rgba(0,0,0,.28);
-    backdrop-filter:blur(14px);
+  /* Hero + Galaxy Stage */
+  .hero-stage{
+    display:grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+    align-items:center;
+    gap:24px;
+    padding:42px 0 24px;
+    min-height:min(76vh, 660px);
   }
-  .latest h2{ letter-spacing:.12em; margin:0 4px 8px; }
-  .latest-group{ margin:14px 6px 4px; letter-spacing:.1em; }
-  .latest a{
-    border-radius:10px; padding:9px 10px; align-items:center;
-    transition:background .22s ease, color .22s ease, transform .22s ease;
+  @media (max-width:920px){
+    .stage{ grid-template-columns:1fr; padding:34px 0 12px; min-height:auto; gap:8px; }
   }
-  .latest a:hover,.latest a:focus-visible{ background:rgba(110,231,240,.07); text-decoration:none; color:var(--cyan); }
-  .latest a .arr, .proto-chip .arr, .demo-link .arr{
-    display:inline-block; transition:transform .22s cubic-bezier(.16,1,.3,1);
-  }
-  .latest a:hover .arr, .latest a:focus-visible .arr{ transform:translate(3px,-2px); }
-  .latest-item{ display:flex; align-items:center; gap:8px; }
-  .latest-item > a:first-child{ flex:1; min-width:0; }
-  .proto-chip{
-    flex:none; display:inline-flex; align-items:center; gap:6px;
-    margin:0 4px 0 0; padding:5px 10px; border-radius:999px;
-    border:1px solid var(--cyan-line); background:rgba(110,231,240,.08);
-    color:var(--cyan); text-decoration:none; font-size:.72rem; font-weight:600;
-    white-space:nowrap; letter-spacing:.02em;
-    transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
-  }
-  .proto-chip:hover, .proto-chip:focus-visible{
-    transform:translateY(-1px); background:rgba(110,231,240,.16); border-color:var(--cyan);
-    box-shadow:0 0 16px rgba(110,231,240,.18); text-decoration:none; color:var(--cyan);
-  }
-  .proto-chip:hover .arr, .proto-chip:focus-visible .arr{ transform:translate(2px,-2px); }
-  .latest a.latest-all{ margin-top:10px; }
 
-  .legend{ gap:40px; }
-  .cat-group{
-    border-radius:14px;
-    background:linear-gradient(180deg, rgba(15,20,32,.7), rgba(8,11,18,.52));
-    border-color:rgba(48,60,80,.95);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 14px 32px rgba(0,0,0,.18);
+  .hero{ position:relative; z-index:4; }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.73rem; letter-spacing:.08em; color:var(--cyan);
+    padding:6px 13px; border-radius:999px;
+    border:1px solid rgba(94, 234, 212, 0.24);
+    background:rgba(94, 234, 212, 0.06);
+    backdrop-filter:blur(8px);
+    margin-bottom:22px;
+  }
+  .hero-badge .b-dot{ width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); }
+  .hero h1.en{
+    font-family:'Space Grotesk', 'JetBrains Mono', sans-serif;
+    font-weight:700;
+    font-size:clamp(2.5rem, 5vw, 3.85rem);
+    line-height:1.05;
+    letter-spacing:-0.03em;
+    background:linear-gradient(135deg, #ffffff 0%, #dce9fa 52%, #7dd3fc 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .cn-row{
+    display:flex; align-items:baseline; gap:12px; margin-top:10px;
+  }
+  .hero h1.cn{
+    font-size:1.35rem; font-weight:700; color:var(--ink-bright); letter-spacing:.04em;
+  }
+  .hero .cn-tag{ font-size:.76rem; color:var(--ink-faint); }
+  .hero .role{
+    margin-top:20px; font-size:1.18rem; color:var(--ink-bright); font-weight:600; line-height:1.5;
+  }
+  .hero .sub{
+    margin:10px 0 0; max-width:44ch; font-size:.94rem; color:var(--ink); line-height:1.8;
+  }
+  .hero-actions{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:28px;
+  }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 20px; border-radius:999px;
+    background:linear-gradient(135deg, rgba(94,234,212,.95), rgba(56,189,248,.92));
+    color:#041019; font-weight:700; font-size:.86rem; text-decoration:none;
+    box-shadow:0 8px 28px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .28s var(--ease-spring), box-shadow .28s ease, filter .2s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 34px rgba(94, 234, 212, 0.36); filter:brightness(1.05); }
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:7px;
+    padding:10px 17px; border-radius:999px;
+    border:1px solid var(--line-hi);
+    background:rgba(13, 18, 30, 0.65);
+    backdrop-filter:blur(10px);
+    color:var(--ink-bright); font-size:.84rem; font-weight:500; text-decoration:none;
+    transition:border-color .24s ease, background .24s ease, transform .28s var(--ease-spring), color .2s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--cyan-line); background:rgba(94,234,212,.09); color:var(--cyan); transform:translateY(-2px); }
+
+  .hero-metrics{
+    display:flex; flex-wrap:wrap; gap:24px; margin-top:30px; padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .metric strong{ display:block; font-family:'Space Grotesk', 'JetBrains Mono', monospace; font-size:1.25rem; color:var(--ink-bright); line-height:1.2; }
+  .metric span{ font-size:.74rem; color:var(--ink-faint); }
+
+  /* Interactive Orbital Galaxy */
+  .galaxy-shell{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:520px;
+    margin:0 auto;
+    perspective:1100px;
+  }
+  .system{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .35s var(--ease-out);
+  }
+  .system::before{
+    content:""; position:absolute; inset:12%; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(251,191,36,.12) 0%, rgba(56,189,248,.06) 38%, transparent 70%);
+    filter:blur(18px);
+  }
+  .reticle{
+    position:absolute; inset:4%; width:92%; height:92%; pointer-events:none; opacity:.45;
+    animation:slowSpin 120s linear infinite;
+  }
+  @keyframes slowSpin{ to{ transform:rotate(360deg); } }
+
+  .orbit-ring{
+    position:absolute; top:50%; left:50%; border-radius:50%;
+    border:1px solid rgba(148, 173, 214, 0.14);
+    transform:translate(-50%,-50%); pointer-events:none;
+    transition:border-color .35s ease, box-shadow .35s ease;
+  }
+  .orbit-ring.r1{ width:clamp(138px, 34%, 192px); height:clamp(138px, 34%, 192px); }
+  .orbit-ring.r2{ width:clamp(228px, 58%, 312px); height:clamp(228px, 58%, 312px); border-style:dashed; }
+  .orbit-ring.r3{ width:clamp(316px, 84%, 442px); height:clamp(316px, 84%, 442px); }
+  .system[data-track="a"] .orbit-ring.r1{ border-color:rgba(94,234,212,.58); box-shadow:0 0 26px rgba(94,234,212,.16), inset 0 0 20px rgba(94,234,212,.08); }
+  .system[data-track="b"] .orbit-ring.r2{ border-color:rgba(251,191,36,.58); box-shadow:0 0 26px rgba(251,191,36,.16), inset 0 0 20px rgba(251,191,36,.08); }
+  .system[data-track="c"] .orbit-ring.r3{ border-color:rgba(192,132,252,.58); box-shadow:0 0 26px rgba(192,132,252,.18), inset 0 0 20px rgba(192,132,252,.08); }
+
+  .sun{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:8;
+    width:58px; height:58px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fffdf5 0%, #fde68a 38%, #f59e0b 82%, #b45309 100%);
+    color:#1c1205; font-weight:800; font-size:.76rem; letter-spacing:.08em;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:
+      0 0 0 6px rgba(251, 191, 36, 0.14),
+      0 0 32px rgba(251, 191, 36, 0.42),
+      0 0 70px rgba(251, 191, 36, 0.18);
+    transition:transform .32s var(--ease-spring), box-shadow .32s ease;
+    animation:sunBreathe 4.8s ease-in-out infinite;
+  }
+  .sun:hover{
+    transform:translate(-50%,-50%) scale(1.12);
+    box-shadow:0 0 0 10px rgba(251, 191, 36, 0.2), 0 0 46px rgba(251, 191, 36, 0.65);
+  }
+  .sun.paused{ animation-play-state:paused; }
+  @keyframes sunBreathe{
+    0%,100%{ box-shadow:0 0 0 6px rgba(251,191,36,.13), 0 0 30px rgba(251,191,36,.38), 0 0 68px rgba(251,191,36,.15); }
+    50%{ box-shadow:0 0 0 10px rgba(251,191,36,.19), 0 0 44px rgba(251,191,36,.55), 0 0 90px rgba(251,191,36,.24); }
+  }
+
+  .orbit-pivot{
+    position:absolute; top:50%; left:50%; width:0; height:0;
+    animation:spin var(--dur) linear infinite;
+    animation-delay:var(--delay);
+    z-index:6;
+  }
+  .planet-arm{ position:absolute; top:0; left:0; transform:translateX(var(--r)); }
+  .planet{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:50%;
+    transform:translate(-50%,-50%);
+    animation:counter var(--dur) linear infinite;
+    animation-delay:var(--delay);
+  }
+  .planet-dot{
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.66rem; font-weight:700; letter-spacing:.02em;
+    background:radial-gradient(circle at 30% 25%, rgba(30,41,59,.95), rgba(8,12,22,.96));
+    border:1.5px solid var(--p-col);
+    color:var(--p-col);
+    box-shadow:0 0 18px var(--p-glow), inset 0 1px 4px rgba(255,255,255,.18);
+    transition:transform .28s var(--ease-spring), box-shadow .28s ease, background .25s ease, color .25s ease;
+  }
+  .planet.cat-a{ --p-col:var(--cyan); --p-glow:rgba(94,234,212,.28); }
+  .planet.cat-b{ --p-col:var(--amber); --p-glow:rgba(251,191,36,.28); }
+  .planet.cat-c{ --p-col:var(--violet); --p-glow:rgba(192,132,252,.30); }
+  .planet:hover .planet-dot, .planet:focus-visible .planet-dot{
+    transform:scale(1.26);
+    background:var(--p-col);
+    color:#040812;
+    box-shadow:0 0 28px var(--p-col), 0 0 0 6px var(--p-glow);
+  }
+  .planet.done .planet-dot{
+    box-shadow:0 0 20px var(--p-glow), 0 0 0 3px rgba(52,211,153,.28);
+  }
+  .system:hover .orbit-pivot, .system:hover .planet,
+  .system.paused .orbit-pivot, .system.paused .planet{ animation-play-state:paused; }
+
+  @keyframes spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  @keyframes counter{ from{ transform:translate(-50%,-50%) rotate(0deg); } to{ transform:translate(-50%,-50%) rotate(-360deg); } }
+
+  .ping{
+    position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--p-col, var(--amber));
+    pointer-events:none; opacity:.9; transform:scale(1);
+  }
+  .ping.go{ animation:pingOut .68s var(--ease-out) forwards; }
+  @keyframes pingOut{ to{ transform:scale(2.5); opacity:0; } }
+
+  /* Planet Hover Preview Popover */
+  .planet-popover{
+    position:absolute; left:50%; bottom:12px; transform:translate(-50%, 10px) scale(.96);
+    width:min(300px, 88%);
+    padding:14px 16px; border-radius:14px;
+    background:rgba(9, 14, 25, 0.90);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--line-hi);
+    box-shadow:0 20px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset;
+    pointer-events:none; z-index:20;
+    opacity:0;
+    transition:opacity .24s var(--ease-out), transform .28s var(--ease-spring);
+  }
+  .planet-popover.show{ opacity:1; transform:translate(-50%, 0) scale(1); }
+  .pop-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px; }
+  .pop-cat{ font-size:.66rem; letter-spacing:.08em; color:var(--cyan); text-transform:uppercase; }
+  .pop-badge{
+    font-size:.64rem; padding:2px 7px; border-radius:999px;
+    background:rgba(52,211,153,.14); color:var(--emerald); border:1px solid rgba(52,211,153,.32);
+  }
+  .pop-title{ font-size:.95rem; font-weight:700; color:var(--ink-bright); }
+  .pop-desc{ font-size:.78rem; color:var(--ink); margin:4px 0 0; line-height:1.5; }
+  .pop-hint{ font-size:.68rem; color:var(--ink-faint); margin-top:8px; display:flex; align-items:center; gap:6px; }
+  .galaxy-hint{
+    text-align:center; font-size:.72rem; color:var(--ink-faint); margin-top:-6px; letter-spacing:.04em;
+  }
+
+  /* Section Headings */
+  .sec-head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+    margin:64px 0 22px; flex-wrap:wrap;
+  }
+  .sec-eyebrow{ font-size:.72rem; letter-spacing:.12em; color:var(--cyan); text-transform:uppercase; margin-bottom:6px; }
+  .sec-title{ font-size:1.55rem; font-weight:700; letter-spacing:-.015em; }
+  .sec-sub{ font-size:.86rem; color:var(--ink); margin:4px 0 0; }
+  .sec-pill{
+    font-size:.74rem; color:var(--ink-faint); padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(255,255,255,.02);
+  }
+
+  /* Bento Live Prototype Showcase (Replaces 近期更新) */
+  .bento{
+    display:grid;
+    grid-template-columns:repeat(6, minmax(0, 1fr));
+    gap:16px;
+  }
+  .b-card{
+    --mx: 50%; --my: 50%; --accent: var(--cyan); --accent-dim: var(--cyan-dim);
+    position:relative; grid-column:span 2;
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:22px 22px 20px; border-radius:var(--radius-lg);
+    background:linear-gradient(160deg, rgba(16, 23, 39, 0.84), rgba(8, 12, 22, 0.90));
+    border:1px solid var(--line);
+    overflow:hidden;
+    transition:transform .34s var(--ease-spring), border-color .3s ease, box-shadow .34s ease;
+  }
+  .b-card.featured{ grid-column:span 3; padding:26px 26px 22px; }
+  .b-card.cat-b{ --accent: var(--amber); --accent-dim: var(--amber-dim); }
+  .b-card.cat-c{ --accent: var(--violet); --accent-dim: var(--violet-dim); }
+  /* Mouse-following spotlight glow */
+  .b-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:radial-gradient(360px circle at var(--mx) var(--my), rgba(94, 234, 212, 0.14), transparent 65%);
+    transition:opacity .32s ease;
+  }
+  .b-card.cat-b::before{ background:radial-gradient(360px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.14), transparent 65%); }
+  .b-card.cat-c::before{ background:radial-gradient(360px circle at var(--mx) var(--my), rgba(192, 132, 252, 0.15), transparent 65%); }
+  .b-card::after{
+    content:""; position:absolute; top:0; left:0; right:0; height:1px; pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity:0; transition:opacity .32s ease;
+  }
+  .b-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(148, 173, 214, 0.34);
+    box-shadow:0 22px 48px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255,255,255,.04) inset;
+  }
+  .b-card:hover::before, .b-card:hover::after{ opacity:1; }
+
+  .b-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; position:relative; z-index:1; }
+  .b-tag{
+    font-size:.68rem; letter-spacing:.06em; color:var(--accent);
+    padding:3px 9px; border-radius:999px;
+    background:var(--accent-dim); border:1px solid rgba(255,255,255,.08);
+  }
+  .b-live{
+    display:inline-flex; align-items:center; gap:6px; font-size:.68rem; color:var(--emerald);
+  }
+  .b-live i{
+    width:6px; height:6px; border-radius:50%; background:var(--emerald);
+    box-shadow:0 0 8px var(--emerald);
+  }
+  .b-body{ position:relative; z-index:1; }
+  .b-title{ font-size:1.12rem; font-weight:700; color:var(--ink-bright); line-height:1.35; }
+  .b-card.featured .b-title{ font-size:1.28rem; }
+  .b-desc{ margin:8px 0 0; font-size:.86rem; color:var(--ink); line-height:1.68; }
+  .b-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:20px; padding-top:14px; border-top:1px solid rgba(148,173,214,.10);
+    position:relative; z-index:1;
+  }
+  .b-cta{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; border-radius:999px; text-decoration:none;
+    font-size:.78rem; font-weight:600; color:var(--ink-bright);
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    transition:background .22s ease, border-color .22s ease, color .22s ease, transform .25s var(--ease-spring);
+  }
+  .b-cta .arr{ display:inline-block; transition:transform .25s var(--ease-spring); }
+  .b-card:hover .b-cta{ background:var(--accent-dim); border-color:var(--accent); color:var(--accent); }
+  .b-cta:hover{ transform:translateY(-1px); }
+  .b-cta:hover .arr{ transform:translate(2px, -2px); }
+  .b-more{
+    font-size:.76rem; color:var(--ink-faint); text-decoration:none;
+    transition:color .2s ease;
+  }
+  .b-more:hover{ color:var(--ink-bright); }
+
+  @media (max-width:900px){
+    .b-card, .b-card.featured{ grid-column:span 3; }
+  }
+  @media (max-width:620px){
+    .bento{ grid-template-columns:1fr; }
+    .b-card, .b-card.featured{ grid-column:span 1; }
+  }
+
+  /* Featured Writing Strip */
+  .writing-grid{
+    display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px;
+  }
+  @media (max-width:820px){ .writing-grid{ grid-template-columns:1fr; } }
+  .w-card{
+    display:flex; flex-direction:column; justify-content:space-between;
+    padding:20px; border-radius:var(--radius-md); text-decoration:none;
+    background:var(--surface); border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    transition:transform .3s var(--ease-spring), border-color .25s ease, background .25s ease;
+  }
+  .w-card:hover{ transform:translateY(-4px); border-color:var(--cyan-line); background:var(--surface-hi); }
+  .w-meta{ display:flex; align-items:center; justify-content:space-between; font-size:.7rem; color:var(--ink-faint); margin-bottom:10px; }
+  .w-cat{ color:var(--cyan); }
+  .w-title{ font-size:.98rem; font-weight:700; color:var(--ink-bright); line-height:1.45; }
+  .w-ex{ font-size:.82rem; color:var(--ink); margin:8px 0 0; line-height:1.65; }
+  .w-go{ margin-top:14px; font-size:.76rem; color:var(--cyan); display:inline-flex; align-items:center; gap:5px; }
+
+  /* Star Map Directory (Legend) */
+  .legend{
+    display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:12px;
+  }
+  @media (max-width:860px){ .legend{ grid-template-columns:1fr; } }
+  .legend-col{
+    padding:18px; border-radius:var(--radius-lg);
+    background:var(--surface); border:1px solid var(--line);
     backdrop-filter:blur(10px);
   }
-  .row{ transition:background .22s ease; }
-  .row:hover{ background:rgba(110,231,240,.045); }
-  .row-name{ letter-spacing:.01em; }
-  .row-sub{ line-height:1.55; }
-  .row-status{ border-radius:999px; padding:4px 10px; }
+  .cat-head{ display:flex; align-items:center; gap:9px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .cat-swatch{ width:9px; height:9px; border-radius:50%; flex:none; }
+  .cat-swatch.a{ background:var(--cyan); box-shadow:0 0 10px var(--cyan); }
+  .cat-swatch.b{ background:var(--amber); box-shadow:0 0 10px var(--amber); }
+  .cat-swatch.c{ background:var(--violet); box-shadow:0 0 10px var(--violet); }
+  .cat-head h3{ font-size:.95rem; font-weight:700; }
+  .cat-note{ margin-left:auto; font-size:.7rem; color:var(--ink-faint); }
+  .cat-group{ display:flex; flex-direction:column; gap:8px; }
+  .row{
+    width:100%; text-align:left;
+    display:flex; align-items:center; gap:12px;
+    padding:11px 12px; border-radius:10px;
+    border:1px solid transparent; background:rgba(255,255,255,.02);
+    transition:background .22s ease, border-color .22s ease, transform .26s var(--ease-spring);
+  }
+  .row:hover{ background:rgba(255,255,255,.055); border-color:var(--line-hi); transform:translateX(3px); }
+  .row-id{ font-size:.72rem; color:var(--ink-faint); width:20px; flex:none; }
+  .row-main{ flex:1; min-width:0; }
+  .row-name{ display:block; font-size:.88rem; font-weight:600; color:var(--ink-bright); line-height:1.35; }
+  .row-sub{ display:block; font-size:.74rem; color:var(--ink-faint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-status{ font-size:.66rem; color:var(--ink-faint); flex:none; }
+  .row.done .row-status{ color:var(--emerald); }
+  .row-go{ font-size:.78rem; color:var(--ink-faint); flex:none; transition:transform .22s var(--ease-spring), color .2s ease; }
+  .row:hover .row-go{ transform:translateX(3px); color:var(--cyan); }
 
+  /* Meta footer bar */
+  .meta-bar{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;
+  }
+  @media (max-width:640px){ .meta-bar{ grid-template-columns:1fr; } }
+  .meta-card{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:18px 20px; border-radius:var(--radius-md);
+    background:var(--surface); border:1px solid var(--line);
+    text-align:left; width:100%;
+    transition:border-color .25s ease, background .25s ease, transform .28s var(--ease-spring);
+  }
+  .meta-card:hover{ border-color:var(--cyan-line); background:var(--surface-hi); transform:translateY(-2px); }
+
+  /* Drawer (Spring slide-in + refined reading typography) */
+  .scrim{
+    position:fixed; inset:0; z-index:40;
+    background:rgba(2, 4, 10, 0.72);
+    backdrop-filter:blur(8px);
+    opacity:0; pointer-events:none;
+    transition:opacity .32s var(--ease-out);
+  }
+  .scrim.on{ opacity:1; pointer-events:auto; }
   .drawer{
-    background:linear-gradient(180deg, #0c111b, #090d15);
-    box-shadow:-40px 0 90px rgba(0,0,0,.55), inset 1px 0 0 rgba(110,231,240,.08);
+    position:fixed; top:0; right:0; bottom:0; z-index:50;
+    width:min(620px, 95vw);
+    background:linear-gradient(180deg, #0b1120 0%, #070b14 100%);
+    border-left:1px solid var(--line-hi);
+    box-shadow:-24px 0 80px rgba(0, 0, 0, 0.65);
+    display:flex; flex-direction:column;
+    transform:translateX(104%);
+    transition:transform .44s var(--ease-spring);
   }
-  .drawer-title{ letter-spacing:.01em; }
-  .list-group{ margin:28px 0 10px; padding-bottom:9px; }
-  .list-group h3{ letter-spacing:.08em; }
+  .drawer.reading{ width:min(760px, 96vw); }
+  .drawer.on{ transform:translateX(0); }
+  .drawer-head{
+    padding:22px 28px 18px; border-bottom:1px solid var(--line);
+    background:rgba(11, 17, 32, 0.85); backdrop-filter:blur(12px); flex:none;
+  }
+  .drawer-head-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .drawer-head .n{ font-size:.72rem; letter-spacing:.08em; color:var(--cyan); }
+  .drawer-close{
+    font-size:.76rem; color:var(--ink); padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line); background:rgba(255,255,255,.03);
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .drawer-close:hover{ border-color:var(--cyan-line); color:var(--ink-bright); background:var(--cyan-dim); }
+  .drawer-decode{ font-size:.68rem; color:var(--ink-faint); margin:0 0 6px; min-height:1.1em; }
+  .drawer-title{ font-size:1.38rem; font-weight:700; line-height:1.3; }
+  .drawer-body{
+    flex:1; overflow-y:auto; padding:26px 28px 56px;
+    scrollbar-width:thin; scrollbar-color:var(--line-hi) transparent;
+  }
+  @media (max-width:560px){
+    .drawer-head{ padding:18px 18px 14px; }
+    .drawer-body{ padding:20px 18px 44px; }
+  }
+
+  /* Inside Drawer Content Styles (preserving all existing classes cleanly) */
+  .about .lede{ font-size:1.06rem; color:var(--ink-bright); font-weight:600; line-height:1.75; margin:0 0 16px; min-height:3em; }
+  .typecursor{ display:inline-block; width:8px; height:1.05em; background:var(--cyan); vertical-align:-.14em; margin-left:3px; animation:blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .about p, .proj-detail p, .article p{ margin:0 0 14px; font-size:.94rem; color:#b6c4da; line-height:1.85; }
+  .about b, .proj-detail b, .article b, .article strong{ color:var(--ink-bright); font-weight:600; }
+  .about blockquote, .proj-detail blockquote, .article blockquote{
+    margin:18px 0; padding:12px 16px; border-left:3px solid var(--cyan);
+    background:rgba(94, 234, 212, 0.05); border-radius:0 10px 10px 0;
+    color:var(--ink-bright); font-size:.94rem;
+  }
+  .hero-stage{
+    display:inline-block; font-size:.7rem; letter-spacing:.06em; color:var(--emerald);
+    padding:3px 10px; border-radius:999px; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.3);
+    margin-bottom:14px;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 18px; }
+  .tags span{
+    font-size:.74rem; padding:4px 10px; border-radius:999px;
+    background:rgba(148,173,214,.08); border:1px solid var(--line); color:var(--ink);
+  }
+  .proto-actions{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 6px; }
+  .proto-row{ margin:16px 0 6px; }
+  .demo-link.proto-btn{
+    display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+    padding:9px 18px; border-radius:999px; font-size:.84rem; font-weight:600;
+    color:#041019; background:linear-gradient(135deg, var(--cyan), var(--cyan-2));
+    box-shadow:0 6px 22px rgba(56,189,248,.24);
+    transition:transform .24s var(--ease-spring), box-shadow .24s ease;
+  }
+  .demo-link.proto-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(94,234,212,.34); }
+  .demo-link.proto-btn.ghost{
+    color:var(--ink-bright); background:rgba(255,255,255,.05); border:1px solid var(--line-hi); box-shadow:none;
+  }
+  .demo-link.proto-btn.ghost:hover{ border-color:var(--cyan-line); color:var(--cyan); background:var(--cyan-dim); }
+  .demo-note{ font-size:.8rem; color:var(--ink-faint); margin-top:12px; }
+  .proto-miss{ font-size:.76rem; color:var(--ink-faint); padding:8px 12px; border-radius:8px; background:rgba(255,255,255,.025); border:1px dashed var(--line); margin-top:14px; }
+  .proj-contact{ font-size:.76rem; color:var(--ink-faint); margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
+
+  .list-group{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin:26px 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .list-group h3{ font-size:.96rem; color:var(--cyan); letter-spacing:.02em; }
+  .list-group span{ font-size:.72rem; color:var(--ink-faint); }
+
   .note-item{
-    margin:8px 0; border:1px solid rgba(42,53,71,.9); border-radius:12px;
-    background:linear-gradient(180deg, rgba(15,20,32,.55), rgba(10,14,23,.38));
-    padding:0 14px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
-    transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease, background .22s ease;
+    margin-bottom:10px; border-radius:12px;
+    border:1px solid var(--line); background:rgba(15, 22, 38, 0.55);
+    overflow:hidden; transition:border-color .22s ease, background .22s ease;
   }
-  .note-item + .note-item{ border-top:1px solid rgba(42,53,71,.9); }
-  .list-group + .note-item{ border-top:1px solid rgba(42,53,71,.9); }
-  .note-item:hover{
-    border-color:rgba(110,231,240,.42);
-    transform:translateY(-2px);
-    box-shadow:0 12px 26px rgba(0,0,0,.24), 0 0 0 1px rgba(110,231,240,.08), inset 0 1px 0 rgba(255,255,255,.04);
+  .note-item:hover, .note-item[open]{ border-color:var(--line-hi); background:rgba(18, 26, 44, 0.78); }
+  summary.note{
+    list-style:none; cursor:pointer; padding:14px 16px;
+    display:flex; align-items:baseline; gap:12px;
   }
-  .note-item[open]{
-    border-color:rgba(110,231,240,.34);
-    background:linear-gradient(180deg, rgba(16,24,36,.72), rgba(10,14,23,.5));
-  }
-  .note-item > summary.note{ padding:14px 2px; }
-  .article{ line-height:1.9; letter-spacing:.012em; }
-  .demo-link, .proto-btn{
-    border-radius:999px; padding:9px 16px;
-    background:rgba(110,231,240,.07);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-    transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
-  }
-  .demo-link:hover, .demo-link:focus-visible{
-    transform:translateY(-1px); background:rgba(110,231,240,.14);
-    border-color:var(--cyan); box-shadow:0 0 18px rgba(110,231,240,.18);
-  }
-  .demo-link:hover .arr, .demo-link:focus-visible .arr{ transform:translate(3px,-2px); }
-  .proto-row{ margin:16px 0 0; }
-  .proto-miss{
-    display:inline-flex; align-items:center; margin:14px 0 0;
-    padding:5px 10px; border-radius:999px;
-    border:1px dashed var(--line-hi); color:var(--ink-faint);
-    font-size:.72rem; letter-spacing:.02em;
-  }
-  .lab{ border-radius:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.04); }
+  summary.note::-webkit-details-marker{ display:none; }
+  summary.note .date{ font-size:.72rem; color:var(--cyan); flex:none; min-width:44px; }
+  summary.note .title{ flex:1; font-size:.92rem; font-weight:600; color:var(--ink-bright); line-height:1.45; }
+  summary.note .status{ font-size:.7rem; color:var(--ink-faint); flex:none; }
 
-  @media (prefers-reduced-motion: no-preference){
-    .reveal{ animation:riseIn .75s cubic-bezier(.16,1,.3,1) both; animation-delay:var(--d, 0ms); }
+  .article{ padding:4px 18px 20px; border-top:1px solid rgba(148,173,214,.09); }
+  .article h3, .article h4{ font-size:1.02rem; color:var(--ink-bright); margin:20px 0 10px; }
+  .article h5{ font-size:.92rem; color:var(--cyan); margin:16px 0 8px; }
+  .article ul, .article ol{ margin:0 0 14px; padding-left:20px; color:#b6c4da; font-size:.92rem; line-height:1.82; }
+  .article li{ margin-bottom:6px; }
+  .article code{ font-size:.82rem; padding:2px 6px; border-radius:5px; background:rgba(94,234,212,.09); color:var(--cyan); }
+  .article .sign{ font-size:.82rem; color:var(--ink-faint); font-style:italic; }
+  .related{
+    display:inline-flex; align-items:center; gap:6px; font-size:.82rem; color:var(--cyan);
+    text-decoration:none; margin-top:6px; padding:5px 0;
   }
-  @keyframes riseIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
-  .drawer.on .drawer-body > *{ animation:paneRise .55s cubic-bezier(.16,1,.3,1) both; }
-  @keyframes paneRise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+  .related:hover{ text-decoration:underline; }
 
-  @media (max-width:640px){
-    .wrap{ padding-left:18px; padding-right:18px; }
-    .latest{ padding:14px 10px 10px; border-radius:14px; }
-    .latest-item{ flex-wrap:wrap; gap:2px 8px; }
-    .proto-chip{ margin:0 8px 8px 10px; }
-    .note-item{ padding:0 10px; border-radius:10px; }
-    .row{ padding:14px 12px; gap:10px; }
-    .row-status{ font-size:.62rem; padding:3px 7px; }
+  /* Article diagrams */
+  .art-fig{
+    margin:18px 0; padding:10px; border-radius:12px;
+    background:rgba(4, 6, 12, 0.7); border:1px solid var(--line);
   }
+  .art-fig img{
+    display:block; width:100%; height:auto; border-radius:8px;
+  }
+  .art-fig figcaption{
+    text-align:center; font-size:.76rem; color:var(--ink-faint); margin-top:8px;
+  }
+
+  /* Tables inside FDE pane */
+  .tbl{ overflow-x:auto; margin:14px 0 18px; border-radius:10px; border:1px solid var(--line); }
+  .tbl table{ width:100%; border-collapse:collapse; font-size:.84rem; }
+  .tbl th, .tbl td{ padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  .tbl th{ color:var(--ink-bright); background:rgba(255,255,255,.04); font-weight:600; }
+  .tbl tr:last-child td{ border-bottom:0; }
+
+  /* Noon Dispatch interactive lab */
+  .lab{
+    margin:14px 0 18px; padding:16px; border-radius:12px;
+    background:rgba(4, 6, 12, 0.65); border:1px solid var(--cyan-line);
+  }
+  .lab label{ display:block; font-size:.8rem; color:var(--cyan); margin-bottom:10px; }
+  .lab select{
+    display:block; width:100%; margin-top:6px; padding:9px 12px; border-radius:8px;
+    background:#0d1424; color:var(--ink-bright); border:1px solid var(--line-hi); font:inherit; font-size:.86rem;
+  }
+  .lab output{ display:block; font-size:1.05rem; font-weight:700; color:var(--ink-bright); margin-top:10px; }
+  .lab .math{ font-size:.82rem; color:var(--amber); margin:4px 0 8px; }
+
+  /* Contact form */
+  .cf{ display:flex; flex-direction:column; gap:12px; margin-top:16px; }
+  .cf input, .cf textarea{
+    width:100%; padding:11px 14px; border-radius:10px;
+    background:rgba(255,255,255,.04); border:1px solid var(--line-hi);
+    color:var(--ink-bright); font:inherit; font-size:.88rem;
+  }
+  .cf textarea{ min-height:110px; resize:vertical; }
+  .cf button[type=submit]{
+    align-self:flex-start; padding:10px 22px; border-radius:999px;
+    background:linear-gradient(135deg, var(--cyan), var(--cyan-2)); color:#041019; font-weight:700; font-size:.86rem;
+  }
+  .cf-status{ font-size:.78rem; color:var(--ink-faint); }
+  .cf-status.ok{ color:var(--emerald); }
+  .cf-status.err{ color:#f87171; }
+  .note-foot{ font-size:.74rem; color:var(--ink-faint); }
+
+  /* Stagger Reveal */
+  .reveal-item{ opacity:0; transform:translateY(18px); transition:opacity .65s var(--ease-out), transform .7s var(--ease-spring); transition-delay:var(--d, 0ms); }
+  .reveal-item.reveal{ opacity:1; transform:translateY(0); }
+
   @media (prefers-reduced-motion: reduce){
-    .reveal{ animation:none; opacity:1; transform:none; }
-    .drawer.on .drawer-body > *{ animation:none; }
-    .note-item:hover, .demo-link:hover, .proto-chip:hover, .latest a:hover{ transform:none; }
-  }
-
-  .latest a small{ flex:0 0 auto; white-space:nowrap; min-width:5.2em; }
-  .latest-item > a:first-child > .arr{ display:none; }
-
-  .row-name, .row-sub{ display:block; }
-  .row-sub{ margin-top:4px; }
-  @media (max-width:540px){
-    .latest a{ align-items:flex-start; }
-    .latest a small{ padding-top:2px; }
-    .latest-item{ align-items:center; }
-    .row{ align-items:flex-start; }
-    .row-go{ padding-top:2px; }
+    .orbit-pivot, .planet, .sun, .reticle, .dot{ animation:none !important; }
+    .reveal-item{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .b-card, .w-card, .row, .drawer{ transition:none !important; }
   }
 </style>
-</head><body>
+</head>
+<body>
 <canvas id="stars"></canvas>
-<div class="hud">
-<div class="hud-in">
-<span aria-hidden="true" class="dot"></span>
-<span class="hud-sys mono">YUHAO-ZHAO // SYSTEM MAP</span>
-<div class="hud-track"><div class="hud-fill" id="hudFill"></div></div>
-<span class="hud-count mono" id="hudCount">已探索 0/11</span>
-<a class="hud-mail mono" href="mailto:yuhaozhao531@gmail.com">TRANSMIT ↗</a>
-</div>
-</div>
-<div class="wrap">
-<div class="hero">
-<p class="eyebrow mono">FDE · 中小企业 AI 落地 · 金融工程</p>
-<h1 class="en">Yuhao Zhao</h1>
-<h1 class="cn">赵彧颢</h1>
-<p class="role">把业务，翻译成在跑的 AI 系统</p>
-<nav class="latest" aria-label="近期更新">
-<h2 class="mono">2026.12　近期更新</h2>
-<p class="latest-group mono">文章 · 2 篇</p>
-<a href="#evals"><small>FDE 实践</small>从 Roadmaps 到 Evals <span class="arr" aria-hidden="true">↗</span></a>
-<a href="#self"><small>个人随笔</small>终其一生，寻找自己 <span class="arr" aria-hidden="true">↗</span></a>
-<p class="latest-group mono">项目与实验 · 3 个</p>
-<a href="#estimate"><small>交付工作台</small>装修自动报价工作台 · 先锁定机器底稿再对账 <span class="arr" aria-hidden="true">↗</span></a>
-<div class="latest-item">
-<a href="#bag"><small>交付工作台</small>包袋 3D 打样工作台 · 从看款到改版 <span class="arr" aria-hidden="true">↗</span></a>
-<a class="proto-chip" href="http://47.107.29.95/bag-demo/studio.html" target="_blank" rel="noopener noreferrer">打开原型 <span class="arr" aria-hidden="true">↗</span></a>
-</div>
-<a href="#dispatch"><small>评测实验</small>Noon Dispatch · 同一批发货，为什么会漏掉复核？ <span class="arr" aria-hidden="true">↗</span></a>
-<a class="latest-all" href="#notes"><small>全部</small>按分类阅读全部 7 篇文章 <span class="arr" aria-hidden="true">→</span></a>
-</nav>
-</div>
-<div class="system" id="system">
-<div class="orbit-ring r1"></div>
-<div class="orbit-ring r2"></div>
-<div class="orbit-ring r3"></div>
-<button aria-label="关于我" class="sun" data-key="about" id="sunBtn"><span class="mono">ME</span></button>
-<div class="orbit-pivot" style="--dur:42s; --delay:0s;">
-<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-<button aria-label="AI 企业落地服务" class="planet cat-a" data-key="fde" style="--dur:42s; --delay:0s;">
-<span class="planet-dot mono">01</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:42s; --delay:-14s;">
-<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-<button aria-label="序安 Process Sentinel" class="planet cat-a" data-key="sentinel" style="--dur:42s; --delay:-14s;">
-<span class="planet-dot mono">02</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:42s; --delay:-28s;">
-<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-<button aria-label="ForgeOne" class="planet cat-a" data-key="forgeone" style="--dur:42s; --delay:-28s;">
-<span class="planet-dot mono">03</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:58s; --delay:-9s;">
-<div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
-<button aria-label="极星 AI 训练营" class="planet cat-b" data-key="polaris" style="--dur:58s; --delay:-9s;">
-<span class="planet-dot mono">04</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:58s; --delay:-38s;">
-<div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
-<button aria-label="CEO LAB" class="planet cat-b" data-key="ceolab" style="--dur:58s; --delay:-38s;">
-<span class="planet-dot mono">05</span>
-</button>
-</div>
-</div>
 
-<div class="orbit-pivot" style="--dur:76s; --delay:-19s;">
-<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-<button aria-label="方向探索" class="planet cat-c" data-key="direction" style="--dur:76s; --delay:-19s;">
-<span class="planet-dot mono">07</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:76s; --delay:-38s;">
-<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-<button aria-label="模拟面试" class="planet cat-c" data-key="interview" style="--dur:76s; --delay:-38s;">
-<span class="planet-dot mono">08</span>
-</button>
-</div>
-</div>
-<div class="orbit-pivot" style="--dur:76s; --delay:-57s;">
-<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-<button aria-label="HER" class="planet cat-c" data-key="her" style="--dur:76s; --delay:-57s;">
-<span class="planet-dot mono">09</span>
-</button>
-</div>
-</div>
-</div>
-<div class="legend">
-<div class="cat-a">
-<div class="cat-head"><span class="cat-swatch a"></span><h2>FDE 主线</h2><span class="cat-note mono">对客服务</span></div>
-<div class="cat-group">
-<button class="row" data-key="fde">
-<span class="row-id mono">01</span>
-<span class="row-main"><span class="row-name">AI 企业落地服务</span><span class="row-sub">9 个案例与实验 · 装修报价、包袋打样、审计工作台</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="sentinel">
-<span class="row-id mono">02</span>
-<span class="row-main"><span class="row-name">序安 Process Sentinel</span><span class="row-sub">磷煤化工园区 AI 可行性研究 · 原型可演示</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="forgeone">
-<span class="row-id mono">03</span>
-<span class="row-main"><span class="row-name">ForgeOne</span><span class="row-sub">多智能体编排底座 · 已上线</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-</div>
-</div>
-<div class="cat-b">
-<div class="cat-head"><span class="cat-swatch b"></span><h2>教学与训练</h2><span class="cat-note mono">把方法教出去</span></div>
-<div class="cat-group">
-<button class="row" data-key="polaris">
-<span class="row-id mono">04</span>
-<span class="row-main"><span class="row-name">极星 AI 训练营</span><span class="row-sub">中文版 AI/ML 学习平台 · 已上线</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="ceolab">
-<span class="row-id mono">05</span>
-<span class="row-main"><span class="row-name">CEO LAB</span><span class="row-sub">青少年 AI 能力实验室 · MVP 已就绪</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-</div>
-</div>
-<div class="cat-c">
-<div class="cat-head"><span class="cat-swatch c"></span><h2>产品实验</h2><span class="cat-note mono">自己做的产品</span></div>
-<div class="cat-group">
+<header class="hud">
+  <div class="hud-in">
+    <span aria-hidden="true" class="dot"></span>
+    <span class="hud-sys mono">YUHAO-ZHAO // ORBITAL SYSTEM</span>
+    <nav class="hud-nav" aria-label="快捷导航">
+      <a href="#showcase">在线原型</a>
+      <a href="#writing">精选文章</a>
+      <a href="#directory">星图索引</a>
+      <button type="button" data-open-key="about">关于我</button>
+    </nav>
+    <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hudFill"></div></div>
+    <span class="hud-count mono" id="hudCount">已探索 0/12</span>
+    <a class="hud-mail mono" href="mailto:yuhaozhao531@gmail.com">TRANSMIT ↗</a>
+  </div>
+</header>
 
-<button class="row" data-key="direction">
-<span class="row-id mono">07</span>
-<span class="row-main"><span class="row-name">方向探索</span><span class="row-sub">高考后方向探索工具 · 已上线</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="interview">
-<span class="row-id mono">08</span>
-<span class="row-main"><span class="row-name">模拟面试</span><span class="row-sub">AI 模拟面试工具 · 本地原型</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="her">
-<span class="row-id mono">09</span>
-<span class="row-main"><span class="row-name">HER</span><span class="row-sub">女性人生故事社区 · 已上线</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-</div>
-</div>
-</div>
-<div class="meta-section">
-<div class="meta-head"><h2 class="mono" style="color:var(--ink-faint); font-size:.8rem; letter-spacing:.06em;">笔记 / 联系</h2></div>
-<div class="cat-group">
-<button class="row" data-key="notes">
-<span class="row-id mono">·</span>
-<span class="row-main"><span class="row-name">笔记</span><span class="row-sub">7 篇文章 · Open Path 精选与项目笔记</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-<button class="row" data-key="contact">
-<span class="row-id mono">·</span>
-<span class="row-main"><span class="row-name">联系</span><span class="row-sub">写信 / 合作</span></span>
-<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-</button>
-</div>
-</div>
-</div>
+<main class="wrap">
+  <!-- Hero + Interactive Galaxy Command Stage -->
+  <section class="hero-stage">
+    <div class="hero reveal-item">
+      <div class="hero-badge mono"><span class="b-dot" aria-hidden="true"></span>FDE · 中小企业 AI 落地 · 金融工程</div>
+      <h1 class="en">Yuhao Zhao</h1>
+      <div class="cn-row">
+        <h1 class="cn">赵彧颢</h1>
+        <span class="cn-tag mono">// Forward Deployed Engineer</span>
+      </div>
+      <p class="role">把业务，翻译成在跑的 AI 系统。</p>
+      <p class="sub">先去现场，再写代码。从装修自动报价、包袋 3D 打样到 5 层自动化数字员工工作台，所有方法和系统都在真实业务约束里长出来。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#showcase">探索 8 个在线原型 <span aria-hidden="true">↓</span></a>
+        <button class="btn-ghost" type="button" data-open-key="notes">阅读全部 8 篇笔记</button>
+        <button class="btn-ghost" type="button" data-open-key="about">关于我</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><strong>8</strong><span>可直达在线原型</span></div>
+        <div class="metric"><strong>9</strong><span>FDE 案例与评测实验</span></div>
+        <div class="metric"><strong>8</strong><span>Open Path 深度长文</span></div>
+      </div>
+    </div>
+
+    <div class="galaxy-shell reveal-item">
+      <div class="system" id="system">
+        <!-- Fine celestial reticle SVG -->
+        <svg class="reticle" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" stroke="rgba(148,173,214,0.16)" stroke-dasharray="2 8"/>
+          <line x1="200" y1="6" x2="200" y2="20" stroke="rgba(94,234,212,0.45)" stroke-width="1.2"/>
+          <line x1="200" y1="380" x2="200" y2="394" stroke="rgba(94,234,212,0.45)" stroke-width="1.2"/>
+          <line x1="6" y1="200" x2="20" y2="200" stroke="rgba(94,234,212,0.45)" stroke-width="1.2"/>
+          <line x1="380" y1="200" x2="394" y2="200" stroke="rgba(94,234,212,0.45)" stroke-width="1.2"/>
+        </svg>
+
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-ring r3"></div>
+
+        <button aria-label="关于我" class="sun" data-key="about" id="sunBtn"><span class="mono">ME</span></button>
+
+        <!-- Track 1: FDE 主线 (01, 02, 03) -->
+        <div class="orbit-pivot" style="--dur:40s; --delay:0s;">
+          <div class="planet-arm" style="--r:clamp(69px, 17%, 96px);">
+            <button aria-label="AI 企业落地服务" class="planet cat-a" data-key="fde" style="--dur:40s; --delay:0s;"><span class="planet-dot mono">01</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:40s; --delay:-13.3s;">
+          <div class="planet-arm" style="--r:clamp(69px, 17%, 96px);">
+            <button aria-label="序安 Process Sentinel" class="planet cat-a" data-key="sentinel" style="--dur:40s; --delay:-13.3s;"><span class="planet-dot mono">02</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:40s; --delay:-26.6s;">
+          <div class="planet-arm" style="--r:clamp(69px, 17%, 96px);">
+            <button aria-label="ForgeOne" class="planet cat-a" data-key="forgeone" style="--dur:40s; --delay:-26.6s;"><span class="planet-dot mono">03</span></button>
+          </div>
+        </div>
+
+        <!-- Track 2: 教学与训练 (04, 05) -->
+        <div class="orbit-pivot" style="--dur:56s; --delay:-8s;">
+          <div class="planet-arm" style="--r:clamp(114px, 29%, 156px);">
+            <button aria-label="极星 AI 训练营" class="planet cat-b" data-key="polaris" style="--dur:56s; --delay:-8s;"><span class="planet-dot mono">04</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:56s; --delay:-36s;">
+          <div class="planet-arm" style="--r:clamp(114px, 29%, 156px);">
+            <button aria-label="CEO LAB" class="planet cat-b" data-key="ceolab" style="--dur:56s; --delay:-36s;"><span class="planet-dot mono">05</span></button>
+          </div>
+        </div>
+
+        <!-- Track 3: 产品实验 (06, 07, 08, 09) -->
+        <div class="orbit-pivot" style="--dur:74s; --delay:0s;">
+          <div class="planet-arm" style="--r:clamp(158px, 42%, 221px);">
+            <button aria-label="我的工作台 · Yu" class="planet cat-c" data-key="workbench" style="--dur:74s; --delay:0s;"><span class="planet-dot mono">06</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:74s; --delay:-18.5s;">
+          <div class="planet-arm" style="--r:clamp(158px, 42%, 221px);">
+            <button aria-label="方向探索" class="planet cat-c" data-key="direction" style="--dur:74s; --delay:-18.5s;"><span class="planet-dot mono">07</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:74s; --delay:-37s;">
+          <div class="planet-arm" style="--r:clamp(158px, 42%, 221px);">
+            <button aria-label="模拟面试" class="planet cat-c" data-key="interview" style="--dur:74s; --delay:-37s;"><span class="planet-dot mono">08</span></button>
+          </div>
+        </div>
+        <div class="orbit-pivot" style="--dur:74s; --delay:-55.5s;">
+          <div class="planet-arm" style="--r:clamp(158px, 42%, 221px);">
+            <button aria-label="HER" class="planet cat-c" data-key="her" style="--dur:74s; --delay:-55.5s;"><span class="planet-dot mono">09</span></button>
+          </div>
+        </div>
+
+        <!-- Floating Star-Realm Preview Popover -->
+        <div class="planet-popover" id="planetPopover" aria-hidden="true">
+          <div class="pop-top">
+            <span class="pop-cat mono" id="popCat"></span>
+            <span class="pop-badge mono" id="popBadge"></span>
+          </div>
+          <div class="pop-title" id="popTitle"></div>
+          <p class="pop-desc" id="popDesc"></p>
+          <div class="pop-hint mono">点击行星进入详情星域 →</div>
+        </div>
+      </div>
+      <p class="galaxy-hint mono">悬停行星预览 · 点击星核或行星打开详情</p>
+    </div>
+  </section>
+
+  <!-- Bento Live Prototype Showcase -->
+  <section id="showcase" aria-labelledby="showcaseHeading">
+    <div class="sec-head reveal-item">
+      <div>
+        <div class="sec-eyebrow mono">LIVE PROTOTYPES // 直达体验</div>
+        <h2 class="sec-title" id="showcaseHeading">在线产品与工程原型</h2>
+        <p class="sec-sub">每一个都已部署上线、可直接点开操作，不放空壳 PPT。</p>
+      </div>
+      <span class="sec-pill mono">8 / 8 ONLINE · 全部实测可用</span>
+    </div>
+
+    <div class="bento">
+      <!-- Featured 1: 装修自动报价工作台 -->
+      <article class="b-card featured reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">FDE 交付工作台 · 装修工程</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">装修自动报价工作台</h3>
+            <p class="b-desc">上传 CAD 图纸先冻结独立算量底稿，再与预算员清单逐行对账。支持图纸空间证据定位、待确认项复核与一键导出对账 Excel。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95/quote-demo/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="fde" data-open-entry="estimate">看项目拆解 →</button>
+        </div>
+      </article>
+
+      <!-- Featured 2: 我的工作台 · Yu 数字员工 -->
+      <article class="b-card featured cat-c reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">自用系统 · 5 层边界自动化</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">我的工作台 · Yu 数字员工</h3>
+            <p class="b-desc">把获客跟进、内容与视频 8 步生产流、老板经营检查串成一条看得见的流水线。含真实成片样例，并附可自填数据的经营检查工具。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95/workbench/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="notes" data-open-entry="workbench-article">读 5 层架构长文 →</button>
+        </div>
+      </article>
+
+      <!-- 3: 包袋 3D 打样工作台 -->
+      <article class="b-card reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">FDE 交付工作台</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">包袋 3D 打样工作台</h3>
+            <p class="b-desc">3D 旋转看款、同步对照原色商品图，点选裁片记录改版要求并一键导出配色模型与改动清单。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95/bag-demo/studio.html" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="fde" data-open-entry="bag">拆解 →</button>
+        </div>
+      </article>
+
+      <!-- 4: 极星 AI 训练营 -->
+      <article class="b-card cat-b reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">教学与训练 · 阿里云</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">极星 AI 训练营</h3>
+            <p class="b-desc">中文版 AI/ML 实战平台：7 个训练营、25 个项目、13 个主题，带完整进度持久化与题库。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95/polaris/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="polaris">详情 →</button>
+        </div>
+      </article>
+
+      <!-- 5: 序安 Process Sentinel -->
+      <article class="b-card reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">重工业 · 只读辅助</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">序安 Process Sentinel</h3>
+            <p class="b-desc">磷煤化工园区 AI 可行性研究，含物料平衡仿真、渣库渗滤液预警与工艺滞后预测 4 个可运行原型。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95:3080" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="sentinel">详情 →</button>
+        </div>
+      </article>
+
+      <!-- 6: ForgeOne -->
+      <article class="b-card reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">编排底座</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">ForgeOne</h3>
+            <p class="b-desc">多智能体编排与创业助理底座，内置决策门、检查点回滚与三层预算守卫。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://www.forgeone.asia" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="forgeone">详情 →</button>
+        </div>
+      </article>
+
+      <!-- 7: 方向探索 -->
+      <article class="b-card cat-c reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">产品实验</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">方向探索</h3>
+            <p class="b-desc">写给高考后大一新生的引导式生涯分析工具，不贴标签，把专业与城市问题一步步问清楚。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="https://yuhaozhao531-oss.github.io/gaokao-direction/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="direction">详情 →</button>
+        </div>
+      </article>
+
+      <!-- 8: HER -->
+      <article class="b-card cat-c reveal-item">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">内容社区</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">HER</h3>
+            <p class="b-desc">记录多元女性人生选择的故事社区：故事投稿、按路径浏览、讨论区与求助墙。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95:8090/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="her">详情 →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Featured Writing -->
+  <section id="writing" aria-labelledby="writingHeading">
+    <div class="sec-head reveal-item">
+      <div>
+        <div class="sec-eyebrow mono">OPEN PATH // 写作与复盘</div>
+        <h2 class="sec-title" id="writingHeading">精选长文</h2>
+        <p class="sec-sub">关于企业 AI 评测、自动化工作台工程边界与个人思考，共收录 8 篇全文。</p>
+      </div>
+      <button class="btn-ghost" type="button" data-open-key="notes">查看全部 8 篇 →</button>
+    </div>
+
+    <div class="writing-grid">
+      <a class="w-card reveal-item" href="#evals">
+        <div>
+          <div class="w-meta mono"><span class="w-cat">FDE 工程实践</span><span>2026.12.21</span></div>
+          <h3 class="w-title">从 Roadmaps 到 Evals：一个 FDE 对企业 AI 落地的思考</h3>
+          <p class="w-ex">为什么 AI 显著提升了个人生产力，却很难同等转化为企业生产力？以自动报价系统为例拆解评测体系。</p>
+        </div>
+        <span class="w-go mono">阅读全文 →</span>
+      </a>
+      <a class="w-card reveal-item" href="#workbench-article">
+        <div>
+          <div class="w-meta mono"><span class="w-cat">我的工作台</span><span>2026.11.13</span></div>
+          <h3 class="w-title">AI 只能提申请，代码负责动手，人握紧尺子：我搭的 5 层自动化内容系统</h3>
+          <p class="w-ex">提示词挡不住模型编造，结构才挡得住。拆解 Ontology、Action Flow、RSI、Jev 与大小模型分工五道边界。</p>
+        </div>
+        <span class="w-go mono">阅读全文 →</span>
+      </a>
+      <a class="w-card reveal-item" href="#self">
+        <div>
+          <div class="w-meta mono"><span class="w-cat">个人随笔</span><span>2026.12.21</span></div>
+          <h3 class="w-title">终其一生，寻找自己</h3>
+          <p class="w-ex">在 AI 焦虑与时代浪潮里，不被裹挟、辨认自己的天赋、回到当下与非功利地学习。</p>
+        </div>
+        <span class="w-go mono">阅读全文 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Star Map Directory -->
+  <section id="directory" aria-labelledby="dirHeading">
+    <div class="sec-head reveal-item">
+      <div>
+        <div class="sec-eyebrow mono">SYSTEM DIRECTORY // 星域目录</div>
+        <h2 class="sec-title" id="dirHeading">全部星域与分类索引</h2>
+        <p class="sec-sub">点击任意条目展开完整架构、案例拆解与内置互动实验（含 Noon Dispatch）。</p>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-col cat-a reveal-item">
+        <div class="cat-head"><span class="cat-swatch a"></span><h3>FDE 主线</h3><span class="cat-note mono">对客服务</span></div>
+        <div class="cat-group">
+          <button class="row" data-key="fde">
+            <span class="row-id mono">01</span>
+            <span class="row-main"><span class="row-name">AI 企业落地服务</span><span class="row-sub">9 个案例与实验 · 报价、包袋、Noon Dispatch、A–F</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="sentinel">
+            <span class="row-id mono">02</span>
+            <span class="row-main"><span class="row-name">序安 Process Sentinel</span><span class="row-sub">磷煤化工园区 AI 可行性研究 · 在线演示</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="forgeone">
+            <span class="row-id mono">03</span>
+            <span class="row-main"><span class="row-name">ForgeOne</span><span class="row-sub">多智能体编排底座 · 已上线</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="legend-col cat-b reveal-item">
+        <div class="cat-head"><span class="cat-swatch b"></span><h3>教学与训练</h3><span class="cat-note mono">把方法教出去</span></div>
+        <div class="cat-group">
+          <button class="row" data-key="polaris">
+            <span class="row-id mono">04</span>
+            <span class="row-main"><span class="row-name">极星 AI 训练营</span><span class="row-sub">中文 AI/ML 实战平台 · 阿里云已上线</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="ceolab">
+            <span class="row-id mono">05</span>
+            <span class="row-main"><span class="row-name">CEO LAB</span><span class="row-sub">青少年 AI 能力实验室 · MVP 已就绪</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="legend-col cat-c reveal-item">
+        <div class="cat-head"><span class="cat-swatch c"></span><h3>产品实验</h3><span class="cat-note mono">自己做的产品</span></div>
+        <div class="cat-group">
+          <button class="row" data-key="workbench">
+            <span class="row-id mono">06</span>
+            <span class="row-main"><span class="row-name">我的工作台 · Yu</span><span class="row-sub">5 层自动化数字员工工作台 · 已上线</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="direction">
+            <span class="row-id mono">07</span>
+            <span class="row-main"><span class="row-name">方向探索</span><span class="row-sub">高考后方向探索工具 · 已上线</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="interview">
+            <span class="row-id mono">08</span>
+            <span class="row-main"><span class="row-name">模拟面试</span><span class="row-sub">AI 模拟面试工具 · 本地原型</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="her">
+            <span class="row-id mono">09</span>
+            <span class="row-main"><span class="row-name">HER</span><span class="row-sub">女性人生故事社区 · 已上线</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-bar reveal-item">
+      <button class="meta-card" type="button" data-key="notes">
+        <div>
+          <span class="row-name">全部笔记 · Open Path</span>
+          <span class="row-sub">8 篇完整长文 · 企业 AI / FDE 工程实践（6 篇）与个人随笔（2 篇）</span>
+        </div>
+        <span class="row-go mono">→</span>
+      </button>
+      <button class="meta-card" type="button" data-key="contact">
+        <div>
+          <span class="row-name">联系与合作</span>
+          <span class="row-sub">企业 AI 驻场交付、方法论培训或交流想法 · yuhaozhao531@gmail.com</span>
+        </div>
+        <span class="row-go mono">→</span>
+      </button>
+    </div>
+  </section>
+</main>
+
 <div class="scrim" id="scrim"></div>
 <aside aria-labelledby="drawerTitleText" aria-modal="true" class="drawer" id="drawer" role="dialog">
-<div class="drawer-head">
-<div class="drawer-head-top">
-<span class="n mono" id="drawerN"></span>
-<button class="drawer-close mono" id="drawerClose">✕ 关闭</button>
-</div>
-<p class="drawer-decode mono" id="drawerDecode"></p>
-<h2 class="drawer-title" id="drawerTitleText"></h2>
-</div>
-<div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-head">
+    <div class="drawer-head-top">
+      <span class="n mono" id="drawerN"></span>
+      <button class="drawer-close mono" id="drawerClose" type="button">✕ 关闭</button>
+    </div>
+    <p class="drawer-decode mono" id="drawerDecode"></p>
+    <h2 class="drawer-title" id="drawerTitleText"></h2>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
 </aside>
+
 <div hidden="" id="panes">
 <div data-key="about" data-n="星核 · ME" data-title="关于我">
 <div class="about">
@@ -630,7 +1171,7 @@
 <h4>旧项目的经验可以搬过来吗？</h4>
 <p>我又拿三个项目轮流做测试。每轮只给系统看其中两个项目，第三个留到最后评分。按历史经验调量后，三单逐项绝对差合计反而变大了。于是我保留了提醒功能，让预算员决定是否修改，没把这套调量方法用到正式报价里。</p>
 <a class="related" href="#evals">读笔记 · 怎么给自动报价系统打分 <span aria-hidden="true">→</span></a>
-<p class="proto-miss mono">暂无独立在线原型 · 工作台目前在本地运行</p></article>
+<p class="proto-row"><a class="demo-link proto-btn" href="http://47.107.29.95/quote-demo/" target="_blank" rel="noopener noreferrer">打开原型 · 装修自动报价工作台 <span class="arr" aria-hidden="true">↗</span></a></p></article>
 </details>
 <details class="note-item" data-entry="bag">
 <summary class="note"><span class="date mono">12.17</span><span class="title">包袋 3D 打样台｜“侧袋再宽一点”改的是哪一片？</span><span class="status mono">原型验证</span></summary>
@@ -809,8 +1350,21 @@
 <span class="stage mono">已上线</span>
 <p>复刻自 Polaris ML/AI Training 的中文版 AI/ML 学习平台：7 个训练营、25 个实战项目、13 个学习主题，覆盖机器学习基础到 AI 智能体，还做了账号系统和定价页。前端 React + Vite + Tailwind，后端 Express + JWT，账号和学习进度持久化在 Postgres。</p>
 <div class="tags"><span>AI/ML 课程</span><span>React</span><span>已上线</span></div>
-<a class="demo-link proto-btn" href="https://polaris-cn.onrender.com" rel="noopener noreferrer" target="_blank">打开网站 · 极星 AI 训练营 <span class="arr" aria-hidden="true">↗</span></a>
-<p class="demo-note">Render 免费套餐，长时间没人访问会休眠，第一次打开可能要等几十秒</p>
+<a class="demo-link proto-btn" href="http://47.107.29.95/polaris/" rel="noopener noreferrer" target="_blank">打开网站 · 极星 AI 训练营 <span class="arr" aria-hidden="true">↗</span></a>
+<p class="demo-note">已部署至阿里云独立节点，直接打开即可体验全部训练营与项目内容</p>
+</div>
+</div>
+<div data-key="workbench" data-n="产品实验 · 06" data-title="我的工作台 · Yu">
+<div class="proj-detail">
+<span class="stage mono">已上线</span>
+<p>我平时自己用的一套数字员工工作台：把获客跟进、内容与视频生产、日常经营检查串成一条看得见的工作流。每一步都有明确产物、代码闸门和人工确认节点，也能随时回头复盘。</p>
+<p style="margin-top:10px;">展示台里包含从选题、写稿、配音、剪辑出片到质量检查、本人确认、发布复盘的 8 步流程演示，附带真实成片样例，以及一个可以直接填入自己数据试用的「经营检查提纲」互动工具。</p>
+<div class="tags"><span>数字员工工作台</span><span>5 层边界</span><span>内容自动化</span><span>经营检查</span></div>
+<div class="proto-actions">
+<a class="demo-link proto-btn" href="http://47.107.29.95/workbench/" rel="noopener noreferrer" target="_blank">打开原型 · 我的工作台 <span class="arr" aria-hidden="true">↗</span></a>
+<a class="demo-link proto-btn ghost" href="http://47.107.29.95/workbench/owner.html" rel="noopener noreferrer" target="_blank">体验 · 经营检查工具 <span class="arr" aria-hidden="true">↗</span></a>
+</div>
+<p class="demo-note"><a class="related" href="#workbench-article">读配套长文 · 我搭的 5 层自动化内容系统 <span aria-hidden="true">→</span></a></p>
 </div>
 </div>
 <div data-key="direction" data-n="产品实验 · 07" data-title="方向探索">
@@ -839,7 +1393,7 @@
 </div>
 <div data-key="notes" data-n="LOG" data-title="笔记">
 <p class="note-foot mono" style="margin:0 0 10px;">Open Path　·　2026 年 12 月</p>
-<div class="list-group"><h3>企业 AI / FDE 工程实践</h3><span class="mono">5 篇</span></div>
+<div class="list-group"><h3>企业 AI / FDE 工程实践</h3><span class="mono">6 篇</span></div>
 <details class="note-item" data-entry="evals">
 <summary class="note"><span class="date mono">12.21</span><span class="title">从 Roadmaps 到 Evals：一个 FDE 对企业 AI 落地的思考</span><span class="status mono">约 14 分钟</span></summary>
 <article class="article"><p>这几天在看三份东西：</p>
@@ -1007,6 +1561,61 @@
 <ol><li>Elad Gil —《AI 10X acceleration in 2027》</li>
 <li>McKinsey —《The state of AI in 2026: On the road to ROI》</li>
 <li>Anthropic —《Demystifying evals for AI agents》</li></ol><hr><a class="related" href="#estimate">项目 · 装修报价工作台 <span aria-hidden="true">→</span></a><a class="related" href="#dispatch">互动 · 发货计价评测 <span aria-hidden="true">→</span></a></article>
+</details>
+<details class="note-item" data-entry="workbench-article">
+<summary class="note"><span class="date mono">11.13</span><span class="title">AI 只能提申请，代码负责动手，人握紧尺子：我搭的 5 层自动化内容系统</span><span class="status mono">约 10 分钟</span></summary>
+<article class="article">
+<p>前阵子，我的系统编了一个数字。</p>
+<p>稿子写得很顺，顺到我差点直接发。后来我把稿子里所有数字圈出来，一个个回去找出处，才发现有一个数哪儿都找不到，是模型自己“补”上去的。</p>
+<p>那天我想明白一件事：AI 写错，不是运气差，是我给的边界不够硬。光靠提示词里写一句“请不要编造”，根本挡不住。</p>
+<p>于是我把这套每天早上 6 点自己开工的内容系统，重新按 5 层搭了一遍： <b>Ontology 强约束 + Action Flow 代码流转 + RSI 自我改进循环 + Jev 决策 + 大小模型分工</b>。</p>
+<p>这五个概念听起来很抽象，落到实际系统里，其实就是五道实打实的工程边界。下面一层一层讲：它是什么、我为什么用、在我系统里怎么落地、以及踩过什么坑。</p>
+<figure class="art-fig"><img src="uploads/v2_00_architecture.png" alt="5 层怎么串起来" loading="lazy"><figcaption>5 层怎么串起来</figcaption></figure>
+<p>每天有个本体 Agent 把所有数据当对象过一遍。案例状态有个保守排序：诊断中 1、设计中 2、搭建中 3、已交付 4。对外内容里说的进度只要比事实卡高，就是“必须改”，不改不能发。发布、记账、推进线索之前，代码还会先问一次 <code class="mono">allow_publish()</code>、<code class="mono">allow_ledger()</code>，过不了直接拒绝。</p>
+<p>一句话：<b>事实卡管“能写什么”，本体闸门管“写完怎么验”。</b></p>
+<p><b>踩过的坑。</b> 第一，规则写成关键词匹配，会误伤。有一天它一口气报了 3 条“把进行中说成已完成”。我去看，是脚本里一句自查备注：“没有写成已上线”。它只看见了“已上线”三个字。第二，规则要防“推断”：项目结束不等于已交付，更不等于已回款。这句我后来直接写进了本体说明里。</p>
+<figure class="art-fig"><img src="uploads/v2_01_ontology.png" alt="本体：对象、关系、动作闸门" loading="lazy"><figcaption>本体：对象、关系、动作闸门</figcaption></figure>
+<h4>二、Action Flow 代码流转：AI 只能提申请</h4>
+<p><b>是什么。</b> 不让 AI 直接改数据、发内容，只让它调用定义好的“动作”。每个动作有参数校验、依赖检查、日志。论文里有个说法叫 CodeAct：用代码当动作，比让模型吐 JSON 更稳。</p>
+<p><b>为什么用。</b> 一旦让模型“自己规划”，它就会想做所有事，包括那些我绝对不想让它碰的。</p>
+<p><b>怎么落地。</b> 两处。</p>
+<p>一是事件规则表。每一步写成一条规则：什么事件触发、叫醒哪个 Agent、用什么模型、怎么去重、最多自动处理几轮、超过了交给谁：</p>
+<p>``<code class="mono">json {"defaults": {"model": "deepseek-flash", "thinking": true,               "max_rounds": 3, "escalate_to": "chief", "tell": "never"},  "rules": [{"name": "质检", "to": "qa", "model": "jev",             "dedup": "{date}:qa", "step": 5}]} </code>``</p>
+<p>二是影子线 B 线。它让模型自己规划、自己派活，但手里只有一张白名单工具表，外加一条硬拦截：</p>
+<p>``<code class="mono">python FORBIDDEN = re.compile(r"(publish|post|发布|发帖|login|登录|验证码|付款|pay|报价|合同|私信|dm)", re.I) </code>``</p>
+<p>工具不在表里、名字撞上这条、或者是“要我本人做的事”，一律拒绝。前置任务没做完，也不让跑。</p>
+<p><b>踩过的坑。</b> 模型规划时爱编参数，比如把“数字选题1”当成选题编号。后来报错里直接附上合法编号和纠正提示，它下一轮就能自己改对。另一个是控制台给 Agent 开的“跑一步”接口：默认只演练，只有少数几步允许真跑，06:00 到 07:30 生产时段一律不许插队。</p>
+<h4>三、Jev 决策：只做选择题的快模型</h4>
+<p><b>是什么。</b> Jev 是 TypeSafe AI 出的一个决策模型。它不写文字，只回答三类问题：是/否（带概率）、多选一（带置信度）、打分。我把它当成“聪明的 if 语句”。</p>
+<p><b>为什么用。</b> 系统里有大量环节根本不需要写作文，只需要判断：开头抓不抓人？有没有夸大？该派给谁？让生成模型来判又慢又贵，而且自己检查自己，基本没用。</p>
+<p><b>怎么落地。</b> 质检时问它三道题：</p>
+<p>``<code class="mono">python {"hook": ("score", "开头能不能让老板 2 秒停下来", [...]),  "hype": ("score", "有没有夸大或绝对化用语", [...]),  "cta":  ("score", "结尾引导清不清楚", [...])} </code>``</p>
+<p>开头低于阈值，就提示“换个更扎心的第一句”；B 线会直接只重写那一句。派单时，生成模型先给结论，Jev 再独立判一次。两边不一致就标“分歧”，交给我拍板。</p>
+<p><b>踩过的坑。</b> 一是它的分只进“建议”，不拦发布。真正拦东西的是规则和本体，打分模型不该有否决权。二是有段时间它的 token 一直记成 0，因为它返回用量的字段名和别家不一样。三是看数据才发现，“结尾引导”这题几乎永远 0.97–0.98，等于没区分度，这道题得重新出。</p>
+<h4>四、RSI 循环：让系统每周自己改一点</h4>
+<p><b>是什么。</b> RSI 是 Recursive Self-Improvement，递归自我改进：跑一轮 → 打分 → 根据分数改自己 → 再跑。DeepMind 的 AlphaEvolve、OPRO、Promptbreeder 都是这条路。前提只有一个：<b>你得有一把能自动打分的尺子。</b></p>
+<p><b>为什么用。</b> 每天的失败案例都在日志里躺着，不用就浪费了。</p>
+<p><b>怎么落地。</b> 我从最浅的一层做起：只改提示词，而且一周只改一块。现在轮到的是编导的“开头规则”。每周日 19:00：</p>
+<ol><li>把 Jev 开头分低的视频、错题本、被截断的调用排进训练集最前面；</li><li>用开源的 GEPA 做反思式进化，任务模型和反思模型都是便宜模型；</li><li>在一份冻结的留出集上，新旧两版用同一把尺子比：<b>平均分不低于现在、成本不超过 1.1 倍</b>才算过；</li><li>过了也不自动上线，只把差异放进周日的审批包，我点头才换。</li></ol>
+<p><b>踩过的坑。</b> 有一次跑完，验证集从 0.599 涨到 0.659，看着很漂亮。一上留出集，现在那版 0.589，候选只有 0.491。它在训练题上学会了讨好尺子，换一批题就露馅。闸门把它拦了，那周没出候选。这件事让我确定：<b>RSI 里最重要的不是“改”，是“哪些不许它自己改”</b>。尺子、留出集、上线开关，都在它够不着的地方。</p>
+<figure class="art-fig"><img src="uploads/v2_02_rsi_jev.png" alt="RSI 循环与 Jev 打分" loading="lazy"><figcaption>RSI 循环与 Jev 打分</figcaption></figure>
+<h4>五、Opus 生成 / DeepSeek 执行：贵的不干量大的活</h4>
+<p><b>是什么。</b> 大小模型分工：贵而强的做难的，便宜的做量大的。经典做法是级联，便宜的先上，不行再换贵的。</p>
+<p><b>为什么用。</b> 贵模型要是从早上就开始写初稿，一天没过完预算就写光了，真该把关的时候反而没额度。</p>
+<p><b>怎么落地。</b> 我最早的设想是“Opus 出方案，DeepSeek 执行”。真跑下来，分工收成了更极端的样子：<b>起草几乎全给 DeepSeek，贵模型只做终审和兜底。</b> 所有 Agent 调模型都走同一个入口，按后端链依次去问：</p>
+<p>``<code class="mono">json "llm": {"backends": ["deepseek", "终审模型"]} </code>``</p>
+<p>DeepSeek 先写，断线、超时、限流自动重试。实在答不上的请求，写成文件排进队列，这一步先跳过，不报错。06:40 贵模型值班：把排队的请求答掉，再写当天终审，只看质检和本体报的“必须改”，写清哪条、为什么、怎么改，不重写全文。07:00 补跑，用的还是同一个请求 id，不会重复产出。</p>
+<p><b>踩过的坑。</b> 有一天，原来接的一个贵模型账号突然用不了了。因为是后端链，把它从链上摘掉，系统照跑。所以模型永远不要写死在业务代码里。</p>
+<h4>还有两件没变的事</h4>
+<p><b>A 线生产，B 线对照。</b> A 线步骤写死，负责交付；B 线就是上面那条让模型自己规划的影子线，每天和 A 线比质量和成本。B 线跑砸了不影响 A 线交卷。对照可以每天做，切换必须很慢。</p>
+<p><b>坏了要能知道，路断了要有退路。</b> 有一次整个早上的任务都没启动，查下来是一个脚本的换行符写错了。还有一次，发帖用的那层登录态平台不再发了，检查却一直显示“已登录”。现在启动本身也会被值班检查；外部接口都当成租来的，退路自己留。</p>
+<figure class="art-fig"><img src="uploads/04_fallback.png" alt="协议会过期，要留退路" loading="lazy"><figcaption>协议会过期，要留退路</figcaption></figure>
+<h4>我现在信的几条</h4>
+<ol><li>提示词挡不住编造，结构才挡得住。先写本体，再让模型动笔。</li><li>AI 只提申请，代码执行，人拍板。危险动作要靠代码挡，不能靠模型自觉。</li><li>判断和生成分开：写作文的不当裁判，打分的没有否决权。</li><li>自我改进可以自动化，但尺子和上线开关必须握在人手里。</li><li>便宜模型干量大的活，贵模型只在要命的地方出场。</li></ol>
+<p>我仍然几乎不写代码。这五层也不是什么发明，每一层都是从论文和别人的开源项目里抄来的。我做的事更像立规矩：什么能说、谁能动、怎么打分、谁拍板。</p>
+<p>如果你也在搭类似的系统：你的 AI 现在“能自己改自己”吗？改的时候，尺子在谁手里？</p>
+<p class="proto-row"><a class="demo-link proto-btn" href="http://47.107.29.95/workbench/" target="_blank" rel="noopener noreferrer">打开原型 · Yu 数字员工工作台 <span class="arr" aria-hidden="true">↗</span></a></p>
+</article>
 </details>
 <details class="note-item">
 <summary class="note"><span class="date mono">2026.08</span><span class="title">企业 AI 落地（1）：别急着教员工用 AI，先想想"翻译"这件事</span><span class="status mono">约 6 分钟</span></summary>
@@ -1449,214 +2058,372 @@
 </div>
 </div>
 </div>
+
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 1. Multi-layer twinkling starfield + mouse parallax + shooting stars (DPR capped at 2)
   var canvas = document.getElementById('stars');
-  var ctx = canvas.getContext('2d');
-  var stars = [];
-  function resizeCanvas(){
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    var count = Math.round((window.innerWidth * window.innerHeight) / 9000);
-    stars = [];
-    for(var i=0;i<count;i++){
-      stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height,
-        r:(Math.random()*1.3+0.3)*dpr, phase:Math.random()*Math.PI*2,
-        speed:Math.random()*0.015+0.005, drift:Math.random()*0.06 });
+  if (canvas) {
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, dpr = 1;
+    var stars = [], meteors = [];
+    var mx = 0, my = 0, tx = 0, ty = 0;
+
+    function resize(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(180, Math.floor((W * H) / 9000));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        var depth = 0.25 + Math.random() * 0.95;
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: (0.5 + Math.random() * 1.25) * depth,
+          depth: depth,
+          a: 0.2 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 1.2,
+          tint: Math.random() < 0.16 ? '#7dd3fc' : (Math.random() < 0.12 ? '#fde68a' : '#e2ecff')
+        });
+      }
     }
-  }
-  function drawStars(t){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    for(var i=0;i<stars.length;i++){
-      var s = stars[i];
-      var tw = reduced ? 0.75 : (Math.sin(t*s.speed+s.phase)*0.35+0.65);
-      ctx.beginPath(); ctx.fillStyle='rgba(220,232,245,'+(tw*0.85)+')'; ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
-      if(!reduced){ s.y += s.drift; if(s.y>canvas.height) s.y=0; }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    if (!reduced) {
+      window.addEventListener('pointermove', function(e){
+        tx = (e.clientX / W - 0.5) * 24;
+        ty = (e.clientY / H - 0.5) * 18;
+      }, { passive: true });
     }
+
+    function spawnMeteor(){
+      if (reduced || meteors.length > 1) return;
+      meteors.push({
+        x: W * (0.2 + Math.random() * 0.7),
+        y: H * (0.04 + Math.random() * 0.28),
+        vx: -(4.5 + Math.random() * 3.5),
+        vy: 2.2 + Math.random() * 2.0,
+        len: 75 + Math.random() * 65,
+        life: 0,
+        maxLife: 48 + Math.random() * 22
+      });
+    }
+    if (!reduced) setInterval(function(){ if (Math.random() < 0.55) spawnMeteor(); }, 4600);
+
+    var t0 = performance.now();
+    function frame(now){
+      var t = (now - t0) * 0.001;
+      mx += (tx - mx) * 0.05;
+      my += (ty - my) * 0.05;
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var px = (s.x - mx * s.depth + W) % W;
+        var py = (s.y - my * s.depth + H) % H;
+        var tw = reduced ? s.a : s.a * (0.62 + 0.38 * Math.sin(t * s.speed + s.phase));
+        ctx.globalAlpha = tw;
+        ctx.fillStyle = s.tint;
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (var m = meteors.length - 1; m >= 0; m--) {
+        var mt = meteors[m];
+        mt.x += mt.vx; mt.y += mt.vy; mt.life++;
+        var alpha = Math.sin((mt.life / mt.maxLife) * Math.PI) * 0.85;
+        var grad = ctx.createLinearGradient(mt.x, mt.y, mt.x - mt.vx * 14, mt.y - mt.vy * 14);
+        grad.addColorStop(0, 'rgba(224, 247, 255, ' + alpha + ')');
+        grad.addColorStop(1, 'rgba(94, 234, 212, 0)');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(mt.x, mt.y);
+        ctx.lineTo(mt.x - mt.vx * 14, mt.y - mt.vy * 14);
+        ctx.stroke();
+        if (mt.life >= mt.maxLife) meteors.splice(m, 1);
+      }
+      ctx.globalAlpha = 1;
+      if (!reduced) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
-  resizeCanvas(); window.addEventListener('resize', resizeCanvas);
-  if(reduced){ drawStars(0); } else { (function loop(t){ drawStars(t||0); requestAnimationFrame(loop); })(); }
 
-  var STORE_KEY = 'yz-orbit-progress';
-  var state = {};
-  try{ state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }catch(e){ state = {}; }
-
-  var allKeys = ['about','forgeone','ceolab','fde','sentinel','polaris','direction','interview','her','notes','contact'];
-  var total = allKeys.length;
-
-  var planets = Array.prototype.slice.call(document.querySelectorAll('.planet'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
-  var sun = document.getElementById('sunBtn');
+  // 2. Galaxy mouse parallax + track highlight + hover preview popover
   var system = document.getElementById('system');
+  var sun = document.getElementById('sunBtn');
+  var popover = document.getElementById('planetPopover');
+  var popCat = document.getElementById('popCat');
+  var popBadge = document.getElementById('popBadge');
+  var popTitle = document.getElementById('popTitle');
+  var popDesc = document.getElementById('popDesc');
 
-  function markDone(key){
-    if(state[key]) return;
-    state[key] = true;
-    planets.forEach(function(p){ if(p.getAttribute('data-key')===key) p.setAttribute('data-done','true'); });
-    rows.forEach(function(r){ if(r.getAttribute('data-key')===key){ r.setAttribute('data-done','true'); r.querySelector('.row-status').textContent='已探索'; } });
-    if(key==='about') sun.setAttribute('data-done','true');
-    updateHud(); persist();
+  var PLANET_META = {
+    about:     { cat: '星核 · CORE', badge: '关于我', title: '赵彧颢 · Yuhao Zhao', desc: '把业务翻译成在跑的 AI 系统 · FDE 与金融工程背景', track: '' },
+    fde:       { cat: 'FDE 主线 · 01', badge: '9 个案例', title: 'AI 企业落地服务', desc: '装修报价、包袋 3D 打样、Noon Dispatch 与现场交付 A–F', track: 'a' },
+    sentinel:  { cat: 'FDE 主线 · 02', badge: '在线原型', title: '序安 Process Sentinel', desc: '磷煤化工园区只读 AI 可行性研究与 4 个可运行仿真原型', track: 'a' },
+    forgeone:  { cat: 'FDE 主线 · 03', badge: '已上线', title: 'ForgeOne', desc: '带决策门、检查点回滚与预算守卫的多智能体编排底座', track: 'a' },
+    polaris:   { cat: '教学与训练 · 04', badge: '阿里云秒开', title: '极星 AI 训练营', desc: '7 个训练营、25 个实战项目、13 个主题的中文 AI/ML 平台', track: 'b' },
+    ceolab:    { cat: '教学与训练 · 05', badge: 'MVP 就绪', title: 'CEO LAB', desc: '面向青少年的 AI 能力实验室，在真实任务中训练判断力', track: 'b' },
+    workbench: { cat: '产品实验 · 06', badge: '在线原型', title: '我的工作台 · Yu', desc: '8 步数字员工生产流 + 真实成片 + 老板经营检查工具', track: 'c' },
+    direction: { cat: '产品实验 · 07', badge: '在线原型', title: '方向探索', desc: '不贴 MBTI 标签，帮高考生一步步理清专业与城市选择', track: 'c' },
+    interview: { cat: '产品实验 · 08', badge: '本地原型', title: '模拟面试', desc: '三种面试模式与五维度打分报告的 AI 面试评估平台', track: 'c' },
+    her:       { cat: '产品实验 · 09', badge: '在线原型', title: 'HER', desc: '记录多元女性人生选择的故事社区，每一种人生都值得被看见', track: 'c' }
+  };
+
+  if (system && !reduced) {
+    system.addEventListener('pointermove', function(e){
+      var rect = system.getBoundingClientRect();
+      var nx = (e.clientX - rect.left) / rect.width - 0.5;
+      var ny = (e.clientY - rect.top) / rect.height - 0.5;
+      system.style.transform = 'rotateY(' + (nx * 11).toFixed(2) + 'deg) rotateX(' + (-ny * 11).toFixed(2) + 'deg)';
+    });
+    system.addEventListener('pointerleave', function(){
+      system.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      system.removeAttribute('data-track');
+      if (popover) popover.classList.remove('show');
+    });
   }
-  function updateHud(){
-    var done = allKeys.filter(function(k){ return state[k]; }).length;
-    document.getElementById('hudFill').style.width = (done/total*100)+'%';
-    document.getElementById('hudCount').textContent = '已探索 '+done+'/'+total;
+
+  function showPopover(key){
+    var m = PLANET_META[key];
+    if (!m || !popover) return;
+    popCat.textContent = m.cat;
+    popBadge.textContent = m.badge;
+    popTitle.textContent = m.title;
+    popDesc.textContent = m.desc;
+    if (m.track) system.setAttribute('data-track', m.track);
+    else system.removeAttribute('data-track');
+    popover.classList.add('show');
   }
-  function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+  function hidePopover(){
+    if (system) system.removeAttribute('data-track');
+    if (popover) popover.classList.remove('show');
+  }
 
-  allKeys.forEach(function(k){ if(state[k]){
-    planets.forEach(function(p){ if(p.getAttribute('data-key')===k) p.setAttribute('data-done','true'); });
-    rows.forEach(function(r){ if(r.getAttribute('data-key')===k){ r.setAttribute('data-done','true'); r.querySelector('.row-status').textContent='已探索'; } });
-    if(k==='about') sun.setAttribute('data-done','true');
-  }});
-  updateHud();
+  // 3. Bento spotlight border/glow following mouse
+  document.querySelectorAll('.b-card').forEach(function(card){
+    if (reduced) return;
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  });
 
+  // 4. Drawer, Exploration Progress & Hash Routing
   var scrim = document.getElementById('scrim');
   var drawer = document.getElementById('drawer');
-  var drawerBody = document.getElementById('drawerBody');
-  var drawerTitle = document.getElementById('drawerTitleText');
   var drawerN = document.getElementById('drawerN');
   var drawerDecode = document.getElementById('drawerDecode');
-  var panes = document.getElementById('panes');
-  var ledeStarted = false;
+  var drawerTitle = document.getElementById('drawerTitleText');
+  var drawerBody = document.getElementById('drawerBody');
+  var hudFill = document.getElementById('hudFill');
+  var hudCount = document.getElementById('hudCount');
+  var planets = Array.prototype.slice.call(document.querySelectorAll('.planet'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row, .meta-card[data-key], [data-open-key]'));
+  var allKeys = ['about','fde','sentinel','forgeone','polaris','ceolab','workbench','direction','interview','her','notes','contact'];
+  var visited = new Set();
   var lastFocused = null;
+  var ledeStarted = false;
+  var decodeTimer = null;
 
-  var LEDE_PLAIN = '进入大学之前，我没接受过系统性的财商教育，也没真正接触过 AI。';
+  function markDone(key){
+    if (allKeys.indexOf(key) === -1) return;
+    visited.add(key);
+    var pct = Math.round((visited.size / allKeys.length) * 100);
+    if (hudFill) hudFill.style.width = pct + '%';
+    if (hudCount) hudCount.textContent = '已探索 ' + visited.size + '/' + allKeys.length;
+    document.querySelectorAll('[data-key="' + key + '"]').forEach(function(el){
+      el.classList.add('done');
+      var st = el.querySelector('.row-status');
+      if (st) st.textContent = '已探索';
+    });
+  }
+
+  function typeDecode(text, cb){
+    if (decodeTimer) clearTimeout(decodeTimer);
+    if (reduced) { drawerDecode.textContent = text; if (cb) cb(); return; }
+    drawerDecode.textContent = '';
+    var i = 0;
+    function step(){
+      drawerDecode.textContent = text.slice(0, i);
+      i += 4;
+      if (i <= text.length) decodeTimer = setTimeout(step, 14);
+      else { drawerDecode.textContent = text; if (cb) cb(); }
+    }
+    step();
+  }
+
+  var LEDE_STR = '我不把自己定义成纯程序员，也不只是商业分析者——我站在业务和工程之间，把真实流程翻译成能跑、能验收的 AI 系统。';
   function renderLedeStatic(){
-    var el = document.getElementById('ledeVisible'); if(!el) return;
-    var idx = LEDE_PLAIN.lastIndexOf('AI'); el.textContent='';
-    var b=document.createElement('span'); b.textContent=LEDE_PLAIN.slice(0,idx);
-    var a=document.createElement('span'); a.className='accent'; a.textContent='AI';
-    var c=document.createElement('span'); c.textContent=LEDE_PLAIN.slice(idx+2);
-    el.appendChild(b); el.appendChild(a); el.appendChild(c);
-    var cursor=document.getElementById('ledeCursor'); if(cursor) cursor.remove();
+    var v = document.getElementById('ledeVisible');
+    var c = document.getElementById('ledeCursor');
+    if (v) v.textContent = LEDE_STR;
+    if (c) c.style.display = 'none';
   }
   function typeLede(){
-    var el=document.getElementById('ledeVisible'); var cursor=document.getElementById('ledeCursor');
-    var i=0, accentIdx=LEDE_PLAIN.lastIndexOf('AI');
-    (function step(){
-      if(i>LEDE_PLAIN.length){ if(cursor) cursor.remove(); return; }
-      var chunk=LEDE_PLAIN.slice(0,i); el.innerHTML='';
-      var b=document.createElement('span'); b.textContent=chunk.slice(0,Math.min(chunk.length,accentIdx)); el.appendChild(b);
-      if(chunk.length>accentIdx){ var a=document.createElement('span'); a.className='accent'; a.textContent=chunk.slice(accentIdx); el.appendChild(a); }
-      i+=2; setTimeout(step,26);
-    })();
-  }
-  function typeDecode(text, done){
-    if(reduced){ drawerDecode.textContent=text; if(done) done(); return; }
-    drawerDecode.textContent=''; var i=0;
-    (function step(){ drawerDecode.textContent=text.slice(0,i); i+=2; if(i<=text.length){ setTimeout(step,14); } else if(done){ done(); } })();
+    var v = document.getElementById('ledeVisible');
+    if (!v) return;
+    var i = 0;
+    function tick(){
+      v.textContent = LEDE_STR.slice(0, i);
+      i++;
+      if (i <= LEDE_STR.length) setTimeout(tick, 24);
+    }
+    tick();
   }
 
-  function openDrawer(key, triggerEl){
-    var pane = panes.querySelector('[data-key="'+key+'"]');
-    if(!pane) return;
-    lastFocused = triggerEl;
-    drawerN.textContent = pane.getAttribute('data-n');
-    drawerTitle.textContent = pane.getAttribute('data-title');
+  var DISPATCH_CASES = [
+    { out: '2,280 美元 · 需要复核', math: '500 + 590 + 540 + 400 + 250', reason: '一笔新价 10:00 生效，10:15 才录入。10:10 发货的 30 件仍按每件 18 美元算，10:15 发货的 25 件已经可以用 16 美元的新价。' },
+    { out: '2,220 美元 · 需要复核', math: '500 + 590 + 480 + 400 + 250', reason: '用中午最新价格倒推重算，10:10 那笔发货被错误套用了 10:15 才录入的新价，总金额少了 60 美元。' },
+    { out: '2,220 美元 · 需要复核', math: '500 + 590 + 480 + 400 + 250', reason: '只看生效时间 10:00、忽略录入时间 10:15，同样会把 10:10 发货错按 16 美元算。' },
+    { out: '1,980 美元 · 自动放行（误放行）', math: '500 + 590 + 540 + 400 + 250 - 300', reason: '把 12:04 才补录的撤销提前算进中午报表，总金额跌破 2,200 美元门槛，漏掉了本该交给主管的复核。' },
+    { out: '2,580 美元 · 需要复核（错账 +300）', math: '500 + 590 + 540 + 400 + 250 + 300', reason: '漏掉 12:00 整录入的撤销，虽然审批结果仍然是“需要复核”，但金额凭空多了 300 美元。' }
+  ];
+
+  function bindLabs(container){
+    var sel = container.querySelector('select[data-pricing]');
+    if (!sel) return;
+    sel.addEventListener('change', function(){
+      var item = DISPATCH_CASES[sel.selectedIndex] || DISPATCH_CASES[0];
+      var out = container.querySelector('.lab output');
+      var math = container.querySelector('.lab .math');
+      var reason = container.querySelector('.lab [data-reason]');
+      if (out) out.textContent = item.out;
+      if (math) math.textContent = item.math;
+      if (reason) reason.textContent = item.reason;
+    });
+  }
+
+  var ENTRY_MAP = {
+    evals: 'notes',
+    self: 'notes',
+    'workbench-article': 'notes',
+    estimate: 'fde',
+    bag: 'fde',
+    dispatch: 'fde'
+  };
+  var routeKeys = allKeys.concat(Object.keys(ENTRY_MAP));
+
+  function openDrawer(key, trigger, entryId){
+    var pane = document.querySelector('#panes [data-key="' + key + '"]');
+    if (!pane) return;
+    lastFocused = trigger || document.activeElement;
+    drawerN.textContent = pane.getAttribute('data-n') || '';
+    drawerTitle.textContent = pane.getAttribute('data-title') || '';
     drawer.classList.toggle('reading', key === 'notes' || key === 'fde');
     drawerBody.innerHTML = pane.innerHTML;
     drawerBody.scrollTop = 0;
-    drawerBody.style.transition = 'none'; drawerBody.style.opacity = reduced ? '1' : '0';
-    typeDecode('> LINK ESTABLISHED — DECODING TRANSMISSION...', function(){
-      drawerBody.style.transition = 'opacity .4s ease'; drawerBody.style.opacity = '1';
+    bindLabs(drawerBody);
+    drawerBody.style.transition = 'none';
+    drawerBody.style.opacity = reduced ? '1' : '0';
+    typeDecode('> ORBITAL LINK LOCKED // STREAM READY', function(){
+      drawerBody.style.transition = 'opacity .32s ease';
+      drawerBody.style.opacity = '1';
     });
-    drawer.classList.add('on'); scrim.classList.add('on');
-    system.classList.add('paused'); sun.classList.add('paused');
+    drawer.classList.add('on');
+    scrim.classList.add('on');
+    if (system) system.classList.add('paused');
+    if (sun) sun.classList.add('paused');
     document.body.style.overflow = 'hidden';
     document.getElementById('drawerClose').focus();
     markDone(key);
-    if(key==='about' && !ledeStarted){ ledeStarted=true; if(reduced){ renderLedeStatic(); } else { typeLede(); } }
+
+    if (key === 'about') {
+      if (!ledeStarted) { ledeStarted = true; if (reduced) renderLedeStatic(); else typeLede(); }
+      else renderLedeStatic();
+    }
+    if (entryId) {
+      var target = drawerBody.querySelector('[data-entry="' + entryId + '"]');
+      if (target) {
+        if (target.tagName === 'DETAILS') target.open = true;
+        setTimeout(function(){ target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }, 140);
+      }
+    }
   }
+
   function closeDrawer(){
-    if (routeKeys.includes(location.hash.slice(1))) history.replaceState(null,'',location.pathname+location.search);
-    drawer.classList.remove('on'); scrim.classList.remove('on');
-    system.classList.remove('paused'); sun.classList.remove('paused');
+    if (routeKeys.indexOf(location.hash.slice(1)) !== -1) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    drawer.classList.remove('on');
+    scrim.classList.remove('on');
+    if (system) system.classList.remove('paused');
+    if (sun) sun.classList.remove('paused');
     document.body.style.overflow = '';
-    if(lastFocused) lastFocused.focus();
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
   function ping(el){
+    if (reduced) return;
     var burst = document.createElement('span');
     burst.className = 'ping';
     el.appendChild(burst);
     requestAnimationFrame(function(){
       burst.classList.add('go');
-      burst.addEventListener('animationend', function(){ burst.remove(); }, {once:true});
+      burst.addEventListener('animationend', function(){ burst.remove(); }, { once: true });
     });
-    setTimeout(function(){ if(burst.parentNode) burst.remove(); }, 800);
+    setTimeout(function(){ if (burst.parentNode) burst.remove(); }, 750);
   }
 
-  planets.forEach(function(p){ p.style.position = p.style.position || 'relative';
-    p.addEventListener('click', function(){ ping(p); openDrawer(p.getAttribute('data-key'), p); });
+  planets.forEach(function(p){
+    var k = p.getAttribute('data-key');
+    p.addEventListener('pointerenter', function(){ showPopover(k); });
+    p.addEventListener('focus', function(){ showPopover(k); });
+    p.addEventListener('pointerleave', hidePopover);
+    p.addEventListener('blur', hidePopover);
+    p.addEventListener('click', function(){ ping(p); openDrawer(k, p); });
   });
-  sun.style.position = 'absolute';
-  sun.addEventListener('click', function(){ ping(sun); openDrawer('about', sun); });
-  rows.forEach(function(r){ r.addEventListener('click', function(){ openDrawer(r.getAttribute('data-key'), r); }); });
+  if (sun) {
+    sun.addEventListener('pointerenter', function(){ showPopover('about'); });
+    sun.addEventListener('focus', function(){ showPopover('about'); });
+    sun.addEventListener('pointerleave', hidePopover);
+    sun.addEventListener('blur', hidePopover);
+    sun.addEventListener('click', function(){ ping(sun); openDrawer('about', sun); });
+  }
+  rows.forEach(function(r){
+    r.addEventListener('click', function(){
+      var k = r.getAttribute('data-key') || r.getAttribute('data-open-key');
+      var entry = r.getAttribute('data-open-entry') || '';
+      if (k) openDrawer(k, r, entry);
+    });
+  });
+
+  // Hash navigation (works inside drawer links like #evals, #workbench-article, #notes, #estimate, etc.)
+  function handleHash(){
+    var h = location.hash.slice(1);
+    if (!h) return;
+    if (ENTRY_MAP[h]) { openDrawer(ENTRY_MAP[h], null, h); return; }
+    if (allKeys.indexOf(h) !== -1) { openDrawer(h, null); }
+  }
+  window.addEventListener('hashchange', handleHash);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href').slice(1);
+    if (ENTRY_MAP[h]) { e.preventDefault(); openDrawer(ENTRY_MAP[h], a, h); }
+    else if (allKeys.indexOf(h) !== -1) { e.preventDefault(); openDrawer(h, a); }
+  });
+  handleHash();
 
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
   scrim.addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && drawer.classList.contains('on')) closeDrawer(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && drawer.classList.contains('on')) closeDrawer(); });
 
-  if(state['about']){ ledeStarted=true; renderLedeStatic(); }
-  var routeKeys = ['notes','evals','self','estimate','bag','dispatch'];
-  function goToEntry(){
-    var entry=location.hash.slice(1);
-    if (!routeKeys.includes(entry)) {
-      if (drawer.classList.contains('on')) closeDrawer();
-      return;
-    }
-    var paneKey=routeKeys.indexOf(entry)<3?'notes':'fde';
-    var origin=document.querySelector('.latest a[href="#'+entry+'"]');
-    openDrawer(paneKey,origin);
-    if(entry==='notes') return;
-    var item=drawerBody.querySelector('[data-entry="'+entry+'"]');
-    if(item){
-      item.open=true;
-      item.querySelector('summary').focus({preventScroll:true});
-      drawerBody.scrollTop=item.getBoundingClientRect().top-drawerBody.getBoundingClientRect().top;
-    }
-  }
-  window.addEventListener('hashchange',goToEntry);
-  if(location.hash) goToEntry();
-  drawerBody.addEventListener('change',function(e){
-    if(!e.target.matches('[data-pricing]')) return;
-    var lab=e.target.closest('.lab');
-    var i=e.target.selectedIndex;
-    var rows=[[500,590,540,400,250],[440,550,480,400,250],[500,550,480,400,250],[500,590,540,400],[500,590,540,400,300,250]][i];
-    var total=rows.reduce(function(a,b){return a+b},0);
-    var hints=[
-      '一笔新价 10:00 生效，10:15 才录入。10:10 发货的 30 件仍按每件 18 美元算，10:15 发货的 25 件已经可以用 16 美元的新价。',
-      '把中午最新价格套在过去的发货单上，前三笔分别少算了 60、40 和 60 美元。总额跌到审批线以下，漏掉一次复核。',
-      '两笔发货用到了当时还没录入的新价格，合计少算 100 美元。有效日期相同，录入时间仍会改变结果。',
-      '撤销在 11:45 生效，但到 12:04 才录入。中午还看不到这条记录，提前扣掉 250 美元就会漏掉复核。',
-      '规则包含 12:00 整。漏掉这笔撤销会多算 300 美元，即便最后仍交给主管，金额也是错的。'
-    ];
-    lab.querySelector('output').textContent=total.toLocaleString('en-US')+' 美元 · '+(total>=2200?'需要复核':'常规处理');
-    lab.querySelector('.math').textContent=rows.join(' + ');
-    lab.querySelector('[data-reason]').textContent=hints[i];
-  });
-
-  // ---- contact form: only shown where the Node backend exists (server copy), hidden on GitHub Pages ----
-  var hasBackend = false;
-  fetch('/api/posts', { method:'GET' }).then(function(r){
-    var ct = r.headers.get('content-type') || '';
-    if(r.ok && ct.indexOf('json') !== -1){
-      hasBackend = true;
-      var tpl = document.querySelector('#panes [data-contact-form]');
-      if(tpl) tpl.hidden = false;
-    }
-  }).catch(function(){});
-  drawerBody.addEventListener('submit', function(e){
+  // Contact form submit inside drawer
+  document.addEventListener('submit', function(e){
     var form = e.target;
-    if(!form.hasAttribute || !form.hasAttribute('data-contact-form')) return;
+    if (!form || !form.classList.contains('cf')) return;
     e.preventDefault();
-    if(!hasBackend) return;
     var status = form.querySelector('.cf-status');
     var btn = form.querySelector('button[type=submit]');
     var data = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim() };
@@ -1664,30 +2431,33 @@
     fetch('/api/contact', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(data) })
       .then(function(r){ return r.json().then(function(b){ return { ok:r.ok, body:b }; }); })
       .then(function(res){
-        if(res.ok){ status.className = 'cf-status mono ok'; status.textContent = '已收到，谢谢！我会尽快回复。'; form.reset(); }
+        if (res.ok) { status.className = 'cf-status mono ok'; status.textContent = '已收到，谢谢！我会尽快回复。'; form.reset(); }
         else { status.className = 'cf-status mono err'; status.textContent = (res.body && res.body.error) || '发送失败，请稍后再试或直接写邮件。'; }
       })
       .catch(function(){ status.className = 'cf-status mono err'; status.textContent = '网络错误，请稍后再试或直接写邮件。'; })
       .then(function(){ btn.disabled = false; });
   });
 
-  // restrained entrance reveals
+  // Staggered scroll reveals
   (function(){
-    if(reduced) return;
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .role, .hero .desc, .latest, .system, .legend > div, .meta-section'));
-    nodes.forEach(function(el, i){
-      el.style.setProperty('--d', Math.min(i, 8) * 60 + 'ms');
-      var rect = el.getBoundingClientRect();
-      if(rect.top < window.innerHeight * 0.92){ el.classList.add('reveal'); }
-    });
-    if(!('IntersectionObserver' in window)) return;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.reveal-item'));
+    if (reduced || !('IntersectionObserver' in window)) {
+      nodes.forEach(function(el){ el.classList.add('reveal'); });
+      return;
+    }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('reveal'); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.add('reveal'); io.unobserve(en.target); }
       });
-    }, { threshold:0.08, rootMargin:'0px 0px -4% 0px' });
-    nodes.forEach(function(el){ if(!el.classList.contains('reveal')) io.observe(el); });
+    }, { threshold: 0.06, rootMargin: '0px 0px -3% 0px' });
+    nodes.forEach(function(el, i){
+      el.style.setProperty('--d', ((i % 4) * 65) + 'ms');
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) el.classList.add('reveal');
+      else io.observe(el);
+    });
   })();
 })();
 </script>
-</body></html>
+</body>
+</html>
