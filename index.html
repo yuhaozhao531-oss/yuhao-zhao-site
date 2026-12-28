@@ -250,6 +250,142 @@
   .latest h2 + .latest-group{margin-top:4px}
   .latest a small{flex-basis:4.6em}
   .latest a.latest-all{margin-top:8px;border-top:1px dashed var(--line-hi);padding-top:10px}
+
+  /* ---- UI polish + restrained motion, 2026.12 ---- */
+  body{ letter-spacing:.01em; }
+  .hero{ padding-top:64px; }
+  .hero h1.en{ letter-spacing:-.02em; }
+  .desc{ line-height:1.8; }
+  .latest{
+    margin:28px 0 0; max-width:640px; padding:16px 14px 12px;
+    border:1px solid rgba(110,231,240,.2); border-radius:16px;
+    background:linear-gradient(180deg, rgba(16,22,34,.78), rgba(8,12,20,.58));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 18px 42px rgba(0,0,0,.28);
+    backdrop-filter:blur(14px);
+  }
+  .latest h2{ letter-spacing:.12em; margin:0 4px 8px; }
+  .latest-group{ margin:14px 6px 4px; letter-spacing:.1em; }
+  .latest a{
+    border-radius:10px; padding:9px 10px; align-items:center;
+    transition:background .22s ease, color .22s ease, transform .22s ease;
+  }
+  .latest a:hover,.latest a:focus-visible{ background:rgba(110,231,240,.07); text-decoration:none; color:var(--cyan); }
+  .latest a .arr, .proto-chip .arr, .demo-link .arr{
+    display:inline-block; transition:transform .22s cubic-bezier(.16,1,.3,1);
+  }
+  .latest a:hover .arr, .latest a:focus-visible .arr{ transform:translate(3px,-2px); }
+  .latest-item{ display:flex; align-items:center; gap:8px; }
+  .latest-item > a:first-child{ flex:1; min-width:0; }
+  .proto-chip{
+    flex:none; display:inline-flex; align-items:center; gap:6px;
+    margin:0 4px 0 0; padding:5px 10px; border-radius:999px;
+    border:1px solid var(--cyan-line); background:rgba(110,231,240,.08);
+    color:var(--cyan); text-decoration:none; font-size:.72rem; font-weight:600;
+    white-space:nowrap; letter-spacing:.02em;
+    transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .proto-chip:hover, .proto-chip:focus-visible{
+    transform:translateY(-1px); background:rgba(110,231,240,.16); border-color:var(--cyan);
+    box-shadow:0 0 16px rgba(110,231,240,.18); text-decoration:none; color:var(--cyan);
+  }
+  .proto-chip:hover .arr, .proto-chip:focus-visible .arr{ transform:translate(2px,-2px); }
+  .latest a.latest-all{ margin-top:10px; }
+
+  .legend{ gap:40px; }
+  .cat-group{
+    border-radius:14px;
+    background:linear-gradient(180deg, rgba(15,20,32,.7), rgba(8,11,18,.52));
+    border-color:rgba(48,60,80,.95);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 14px 32px rgba(0,0,0,.18);
+    backdrop-filter:blur(10px);
+  }
+  .row{ transition:background .22s ease; }
+  .row:hover{ background:rgba(110,231,240,.045); }
+  .row-name{ letter-spacing:.01em; }
+  .row-sub{ line-height:1.55; }
+  .row-status{ border-radius:999px; padding:4px 10px; }
+
+  .drawer{
+    background:linear-gradient(180deg, #0c111b, #090d15);
+    box-shadow:-40px 0 90px rgba(0,0,0,.55), inset 1px 0 0 rgba(110,231,240,.08);
+  }
+  .drawer-title{ letter-spacing:.01em; }
+  .list-group{ margin:28px 0 10px; padding-bottom:9px; }
+  .list-group h3{ letter-spacing:.08em; }
+  .note-item{
+    margin:8px 0; border:1px solid rgba(42,53,71,.9); border-radius:12px;
+    background:linear-gradient(180deg, rgba(15,20,32,.55), rgba(10,14,23,.38));
+    padding:0 14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+    transition:border-color .22s ease, transform .22s ease, box-shadow .22s ease, background .22s ease;
+  }
+  .note-item + .note-item{ border-top:1px solid rgba(42,53,71,.9); }
+  .list-group + .note-item{ border-top:1px solid rgba(42,53,71,.9); }
+  .note-item:hover{
+    border-color:rgba(110,231,240,.42);
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px rgba(0,0,0,.24), 0 0 0 1px rgba(110,231,240,.08), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .note-item[open]{
+    border-color:rgba(110,231,240,.34);
+    background:linear-gradient(180deg, rgba(16,24,36,.72), rgba(10,14,23,.5));
+  }
+  .note-item > summary.note{ padding:14px 2px; }
+  .article{ line-height:1.9; letter-spacing:.012em; }
+  .demo-link, .proto-btn{
+    border-radius:999px; padding:9px 16px;
+    background:rgba(110,231,240,.07);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .demo-link:hover, .demo-link:focus-visible{
+    transform:translateY(-1px); background:rgba(110,231,240,.14);
+    border-color:var(--cyan); box-shadow:0 0 18px rgba(110,231,240,.18);
+  }
+  .demo-link:hover .arr, .demo-link:focus-visible .arr{ transform:translate(3px,-2px); }
+  .proto-row{ margin:16px 0 0; }
+  .proto-miss{
+    display:inline-flex; align-items:center; margin:14px 0 0;
+    padding:5px 10px; border-radius:999px;
+    border:1px dashed var(--line-hi); color:var(--ink-faint);
+    font-size:.72rem; letter-spacing:.02em;
+  }
+  .lab{ border-radius:12px; box-shadow:inset 0 1px 0 rgba(255,255,255,.04); }
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{ animation:riseIn .75s cubic-bezier(.16,1,.3,1) both; animation-delay:var(--d, 0ms); }
+  }
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+  .drawer.on .drawer-body > *{ animation:paneRise .55s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes paneRise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+  @media (max-width:640px){
+    .wrap{ padding-left:18px; padding-right:18px; }
+    .latest{ padding:14px 10px 10px; border-radius:14px; }
+    .latest-item{ flex-wrap:wrap; gap:2px 8px; }
+    .proto-chip{ margin:0 8px 8px 10px; }
+    .note-item{ padding:0 10px; border-radius:10px; }
+    .row{ padding:14px 12px; gap:10px; }
+    .row-status{ font-size:.62rem; padding:3px 7px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ animation:none; opacity:1; transform:none; }
+    .drawer.on .drawer-body > *{ animation:none; }
+    .note-item:hover, .demo-link:hover, .proto-chip:hover, .latest a:hover{ transform:none; }
+  }
+
+  .latest a small{ flex:0 0 auto; white-space:nowrap; min-width:5.2em; }
+  .latest-item > a:first-child > .arr{ display:none; }
+
+  .row-name, .row-sub{ display:block; }
+  .row-sub{ margin-top:4px; }
+  @media (max-width:540px){
+    .latest a{ align-items:flex-start; }
+    .latest a small{ padding-top:2px; }
+    .latest-item{ align-items:center; }
+    .row{ align-items:flex-start; }
+    .row-go{ padding-top:2px; }
+  }
 </style>
 </head><body>
 <canvas id="stars"></canvas>
@@ -271,13 +407,16 @@
 <nav class="latest" aria-label="近期更新">
 <h2 class="mono">2026.12　近期更新</h2>
 <p class="latest-group mono">文章 · 2 篇</p>
-<a href="#evals"><small>FDE 实践</small>从 Roadmaps 到 Evals <span>↗</span></a>
-<a href="#self"><small>个人随笔</small>终其一生，寻找自己 <span>↗</span></a>
+<a href="#evals"><small>FDE 实践</small>从 Roadmaps 到 Evals <span class="arr" aria-hidden="true">↗</span></a>
+<a href="#self"><small>个人随笔</small>终其一生，寻找自己 <span class="arr" aria-hidden="true">↗</span></a>
 <p class="latest-group mono">项目与实验 · 3 个</p>
-<a href="#estimate"><small>交付工作台</small>装修自动报价工作台 · 先锁定机器底稿再对账 <span>↗</span></a>
-<a href="#bag"><small>交付工作台</small>包袋 3D 打样工作台 · 从看款到改版 <span>↗</span></a>
-<a href="#dispatch"><small>评测实验</small>Noon Dispatch · 同一批发货，为什么会漏掉复核？ <span>↗</span></a>
-<a class="latest-all" href="#notes"><small>全部</small>按分类阅读全部 7 篇文章 <span>→</span></a>
+<a href="#estimate"><small>交付工作台</small>装修自动报价工作台 · 先锁定机器底稿再对账 <span class="arr" aria-hidden="true">↗</span></a>
+<div class="latest-item">
+<a href="#bag"><small>交付工作台</small>包袋 3D 打样工作台 · 从看款到改版 <span class="arr" aria-hidden="true">↗</span></a>
+<a class="proto-chip" href="http://47.107.29.95/bag-demo/studio.html" target="_blank" rel="noopener noreferrer">打开原型 <span class="arr" aria-hidden="true">↗</span></a>
+</div>
+<a href="#dispatch"><small>评测实验</small>Noon Dispatch · 同一批发货，为什么会漏掉复核？ <span class="arr" aria-hidden="true">↗</span></a>
+<a class="latest-all" href="#notes"><small>全部</small>按分类阅读全部 7 篇文章 <span class="arr" aria-hidden="true">→</span></a>
 </nav>
 </div>
 <div class="system" id="system">
@@ -445,7 +584,7 @@
 <span class="stage mono">已上线</span>
 <p>一人公司的 AI 业务基础设施：主控 AI 拆解商业任务，并行调度子 Agent 完成设计、生产、销售全链路，用决策卡片、成本账本和 Trust Score 把每一步的进度、花费和证据都摊开给你看。目前已经跑通数字产品、内容型业务、预售型项目三类首发场景的完整闭环，后端 170+ 项自动化测试通过，正准备 Light 创造营路演。在企业 FDE 项目里，它也是多环节流程的编排底座：决策门、检查点回滚、三层预算守卫。</p>
 <div class="tags"><span>多智能体</span><span>成本账本</span><span>DeepResearch</span></div>
-<a class="demo-link" href="http://www.forgeone.asia" rel="noopener" target="_blank">访问 ForgeOne ↗</a>
+<a class="demo-link proto-btn" href="http://www.forgeone.asia" rel="noopener noreferrer" target="_blank">打开原型 · ForgeOne <span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div data-key="ceolab" data-n="教学与训练 · 05" data-title="CEO LAB">
@@ -453,6 +592,7 @@
 <span class="stage mono">MVP 已就绪</span>
 <p>写给 10–15 岁的 AI 能力实验室。不预设课程和标准答案，孩子从真实问题出发，用结构化的七天节奏（定位→研发→打磨→迭代→定价→路演→复盘）和 AI 协作拆解问题。"AI 协作拆解"和"试错修正"这两条机制已经跑通，"求助老师""小组协作"目前还是占位功能，还没接后端。</p>
 <div class="tags"><span>AI 协作</span><span>财商教育</span><span>10-15 岁</span></div>
+<p class="proto-miss mono">暂无公开在线原型</p>
 </div>
 </div>
 <div data-key="fde" data-n="FDE 主线 · 01" data-title="AI 企业落地服务">
@@ -489,7 +629,8 @@
 <p>一次改造项目复测中，机器列出 162 项，人工表有 167 行。两边配上了 154 组，其中 27 组还要核对规格。另有 13 行只在人工表里，8 项只在机器表里。<b>能配上名字，离能直接报价还差一步。</b></p>
 <h4>旧项目的经验可以搬过来吗？</h4>
 <p>我又拿三个项目轮流做测试。每轮只给系统看其中两个项目，第三个留到最后评分。按历史经验调量后，三单逐项绝对差合计反而变大了。于是我保留了提醒功能，让预算员决定是否修改，没把这套调量方法用到正式报价里。</p>
-<a class="related" href="#evals">读笔记 · 怎么给自动报价系统打分 <span aria-hidden="true">→</span></a></article>
+<a class="related" href="#evals">读笔记 · 怎么给自动报价系统打分 <span aria-hidden="true">→</span></a>
+<p class="proto-miss mono">暂无独立在线原型 · 工作台目前在本地运行</p></article>
 </details>
 <details class="note-item" data-entry="bag">
 <summary class="note"><span class="date mono">12.17</span><span class="title">包袋 3D 打样台｜“侧袋再宽一点”改的是哪一片？</span><span class="status mono">原型验证</span></summary>
@@ -498,7 +639,8 @@
 <h4>从一个侧袋走完一轮评审</h4>
 <ol><li>选一款商务背包，转到侧面。右侧同步显示同角度的原色商品图，可以放大对照。</li><li>点模型上的侧袋，打开对应的 P09 裁片，在这一片上记录“袋口加宽”。</li><li>将主面料换成深海蓝，分别导出当前配色的 3D 模型和带版本号的改动清单。原色商品图保留，方便下次对照。</li></ol>
 <h4>验证到了哪一步</h4>
-<p>三款样包的 12 张商品图已经逐张检查。实测导出后，模型里保留了主面料颜色，改动清单里能查到裁片编号和修改要求。拉链安装、实物色差和纸格尺寸还需要打样师拿实物校核。</p></article>
+<p>三款样包的 12 张商品图已经逐张检查。实测导出后，模型里保留了主面料颜色，改动清单里能查到裁片编号和修改要求。拉链安装、实物色差和纸格尺寸还需要打样师拿实物校核。</p>
+<p class="proto-row"><a class="demo-link proto-btn" href="http://47.107.29.95/bag-demo/studio.html" target="_blank" rel="noopener noreferrer">打开原型 · 包袋 3D 打样台 <span class="arr" aria-hidden="true">↗</span></a></p></article>
 </details>
 <div class="list-group"><h3>AI 评测与互动实验</h3><span class="mono">1 个 · Noon Dispatch 发货计价评测</span></div>
 <details class="note-item" data-entry="dispatch">
@@ -511,7 +653,8 @@
 <h4>怎么算通过</h4>
 <p>我把金额、审批决定、每笔订单的状态和依据分开打分。比如漏掉正午整录入的撤销，系统仍然会把单子交给主管，可金额多了 300 美元。只检查最后的审批决定，就看不到这笔错账。</p>
 <p class="sign">Noon Dispatch · 自建合成样例。四种错误由人为改变单条规则产生，金额已用脚本复算。这里没有测量特定模型的出错率。</p>
-<a class="related" href="#evals">读笔记 · 从 Roadmaps 到 Evals <span aria-hidden="true">→</span></a></article>
+<a class="related" href="#evals">读笔记 · 从 Roadmaps 到 Evals <span aria-hidden="true">→</span></a>
+<p class="proto-miss mono">互动实验就在本页，没有单独的在线原型</p></article>
 </details>
 <div class="list-group"><h3>现场交付案例</h3><span class="mono">6 个 · A–F</span></div>
 <p>每个案例都按同一个闭环推进：<b>现场诊断 → 最小可用 → 平行运行验收 → 带教交付 → 沉淀成积木 → 用到下一个客户</b>。从一个痛点（点）切进去，串起上下游（线），最后覆盖整个业务域（面）。进度如实标注：已交付 · 进行中 · 搭建中 · 诊断中 · 原型。点开看每个案例的约束、判断、架构和验收方式。</p>
@@ -627,6 +770,7 @@
 <summary class="note"><span class="date mono">F</span><span class="title">化工园区（序安 Process Sentinel）：驻场之前，先把尽调做扎实</span><span class="status mono">原型</span></summary>
 <article class="article">
 <p>这是基于公开资料（园区环评报告、官方通报、政策文件）做的 AI 可行性研究，不是客户委托项目。方案只读采集、不向控制系统下发任何指令；两个原型使用合成示意数据，并在界面上如实标注。完整方法论见 05「序安 Process Sentinel」和「笔记」里的同名文章。</p>
+<p class="proto-row"><a class="demo-link proto-btn" href="http://47.107.29.95:3080" target="_blank" rel="noopener noreferrer">打开原型 · 序安 Process Sentinel <span class="arr" aria-hidden="true">↗</span></a></p>
 </article>
 </details>
 
@@ -656,7 +800,7 @@
 <p>给贵阳息烽磷煤化工园区做的 AI 应用可行性研究——一个磷、煤、电、固废深度耦合的重工业系统。先把园区规划环评、生态环境局通报、省级政策文件这些一手资料查扎实，再谈技术怎么落地；定位是<b>只读采集、不接管 DCS 生产控制</b>，所有预测、预警、仿真结果只给工艺工程师做参考。</p>
 <p style="margin-top:10px;">六个场景里已经做出四个可运行原型：「以渣定产」物料平衡仿真（按报告化学计量比做规则计算）、交椅山磷石膏渣库渗滤液早期预警、浮选滞后预测和磷酸铁沉淀两项方法论验证。另外两个工段没有可用的真实数据，先留白，等园区真实数据和授权到位。每个场景都在界面上写明了数据来源——渣库预警用的是依据真实事件时间线构造的合成示意数据，方法论验证用的是公开数据集，都不是息烽园区的真实数据。</p>
 <div class="tags"><span>重工业</span><span>可行性研究</span><span>只读辅助</span><span>Next.js + FastAPI</span></div>
-<a class="demo-link" href="http://47.107.29.95:3080" rel="noopener" target="_blank">查看演示 ↗</a>
+<a class="demo-link proto-btn" href="http://47.107.29.95:3080" rel="noopener noreferrer" target="_blank">打开原型 · 序安演示 <span class="arr" aria-hidden="true">↗</span></a>
 <p class="demo-note">完整方法论见「笔记」里的《序安 Process Sentinel：重工业场景的 AI 可行性研究方法论》</p>
 </div>
 </div>
@@ -665,7 +809,7 @@
 <span class="stage mono">已上线</span>
 <p>复刻自 Polaris ML/AI Training 的中文版 AI/ML 学习平台：7 个训练营、25 个实战项目、13 个学习主题，覆盖机器学习基础到 AI 智能体，还做了账号系统和定价页。前端 React + Vite + Tailwind，后端 Express + JWT，账号和学习进度持久化在 Postgres。</p>
 <div class="tags"><span>AI/ML 课程</span><span>React</span><span>已上线</span></div>
-<a class="demo-link" href="https://polaris-cn.onrender.com" rel="noopener" target="_blank">查看网站 ↗</a>
+<a class="demo-link proto-btn" href="https://polaris-cn.onrender.com" rel="noopener noreferrer" target="_blank">打开网站 · 极星 AI 训练营 <span class="arr" aria-hidden="true">↗</span></a>
 <p class="demo-note">Render 免费套餐，长时间没人访问会休眠，第一次打开可能要等几十秒</p>
 </div>
 </div>
@@ -674,7 +818,7 @@
 <span class="stage mono">已上线</span>
 <p>写给刚考完高考的大一新生：不是 MBTI 测试，不给你贴标签，而是把专业、城市、大学四年怎么过这些问题一步步问清楚，最后生成一份方向分析报告。用的是 DeepSeek API，Key 只存在你自己浏览器里。单文件网页，打开就能用。</p>
 <div class="tags"><span>DeepSeek</span><span>生涯规划</span><span>已上线</span></div>
-<a class="demo-link" href="https://yuhaozhao531-oss.github.io/gaokao-direction/" rel="noopener" target="_blank">打开工具 ↗</a>
+<a class="demo-link proto-btn" href="https://yuhaozhao531-oss.github.io/gaokao-direction/" rel="noopener noreferrer" target="_blank">打开原型 · 方向探索 <span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div data-key="interview" data-n="产品实验 · 08" data-title="模拟面试">
@@ -682,6 +826,7 @@
 <span class="stage mono">本地原型</span>
 <p>从一个粘贴材料就能生成结构化面试题的轻量工具，迭代成了多用户平台：账号系统、简历解析、结构化 / 半结构化 / 压力面试三种模式、五维度打分报告。数字人面试官还在实验——语音合成链路已经用真实调用跑通，但视频画面渲染没做完，启用后暂时只有声音、看不到人。</p>
 <div class="tags"><span>AI 面试官</span><span>本地部署</span><span>实验性</span></div>
+<p class="proto-miss mono">暂无公开在线原型 · 目前是本地原型</p>
 </div>
 </div>
 <div data-key="her" data-n="产品实验 · 09" data-title="HER">
@@ -689,7 +834,7 @@
 <span class="stage mono">已上线</span>
 <p>「每一种人生，都值得被看见」——一个记录女性人生选择的故事社区：全职妈妈、创业者、转行者、照顾者、退休再出发……不评判哪条路更好，只让更多人看见人生原来有这么多种走法。有故事投稿、按人生路径浏览、感悟、讨论区和求助墙，投稿经后台审核后发布。前端纯静态页，后端 Node.js，部署在自己的云服务器上。</p>
 <div class="tags"><span>内容社区</span><span>投稿审核</span><span>已上线</span></div>
-<a class="demo-link" href="http://47.107.29.95:8090/" rel="noopener" target="_blank">查看网站 ↗</a>
+<a class="demo-link proto-btn" href="http://47.107.29.95:8090/" rel="noopener noreferrer" target="_blank">打开原型 · HER <span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div data-key="notes" data-n="LOG" data-title="笔记">
@@ -1312,15 +1457,16 @@
   var ctx = canvas.getContext('2d');
   var stars = [];
   function resizeCanvas(){
-    canvas.width = window.innerWidth * devicePixelRatio;
-    canvas.height = window.innerHeight * devicePixelRatio;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
     canvas.style.width = window.innerWidth + 'px';
     canvas.style.height = window.innerHeight + 'px';
     var count = Math.round((window.innerWidth * window.innerHeight) / 9000);
     stars = [];
     for(var i=0;i<count;i++){
       stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height,
-        r:(Math.random()*1.3+0.3)*devicePixelRatio, phase:Math.random()*Math.PI*2,
+        r:(Math.random()*1.3+0.3)*dpr, phase:Math.random()*Math.PI*2,
         speed:Math.random()*0.015+0.005, drift:Math.random()*0.06 });
     }
   }
@@ -1524,6 +1670,24 @@
       .catch(function(){ status.className = 'cf-status mono err'; status.textContent = '网络错误，请稍后再试或直接写邮件。'; })
       .then(function(){ btn.disabled = false; });
   });
+
+  // restrained entrance reveals
+  (function(){
+    if(reduced) return;
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.hero .eyebrow, .hero h1, .hero .role, .hero .desc, .latest, .system, .legend > div, .meta-section'));
+    nodes.forEach(function(el, i){
+      el.style.setProperty('--d', Math.min(i, 8) * 60 + 'ms');
+      var rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 0.92){ el.classList.add('reveal'); }
+    });
+    if(!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('reveal'); io.unobserve(en.target); }
+      });
+    }, { threshold:0.08, rootMargin:'0px 0px -4% 0px' });
+    nodes.forEach(function(el){ if(!el.classList.contains('reveal')) io.observe(el); });
+  })();
 })();
 </script>
 </body></html>
