@@ -1,10 +1,13 @@
-<!doctype html>
-<title>Yuhao Zhao</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<title>赵彧颢 · Yuhao Zhao | FDE 项目与 Open Path 笔记</title>
+<meta name="description" content="赵彧颢的项目与写作。走进中小企业的实际流程，做装修报价、包袋打样和企业 AI 系统评测。">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --bg: #05070c;
@@ -214,459 +217,1010 @@
   .foot-sign{ margin-top:40px; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--ink-faint); }
 
   @media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  :root{--ink-faint:#8698b4}
+  .latest{margin:24px 0 0;border-top:1px solid var(--line-hi);padding-top:14px;max-width:610px}
+  .latest h2{color:var(--cyan);font-size:.76rem;letter-spacing:.06em;font-weight:500;margin:0 0 6px}
+  .latest a{display:flex;gap:16px;align-items:baseline;text-decoration:none;padding:7px 0;color:var(--ink-bright);font-size:.93rem}
+  .latest a small{flex:none;font-size:.76rem;color:var(--ink);font-weight:400}
+  .latest a span{margin-left:auto;color:var(--cyan)}
+  .latest a:hover,.related:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+  .related{display:block;width:fit-content;color:var(--cyan);text-decoration:none;margin:12px 0;font-size:.88rem}
+  .article,.proj-detail .article p{color:#b5c3d6;overflow-wrap:anywhere}
+  .article .sign{font-size:.8rem;font-style:normal}
+  .article code{color:var(--cyan);font-size:.9em}
+  .note-item > summary.note{padding:15px 0;gap:12px}
+  .note-item > summary.note .title{color:#cbd8e8;font-weight:500;line-height:1.6}
+  .note-item > summary.note .date{flex-basis:60px}
+  .note-item[open] > summary.note .title,.note-item > summary.note:hover .title{color:var(--cyan)}
+  .lab{padding:16px;border:1px solid var(--cyan-line);border-radius:8px;margin:20px 0;background:var(--panel-hi)}
+  .lab label{display:block;color:var(--cyan);font-size:.84rem}
+  .lab select{display:block;margin:8px 0 14px;background:var(--panel);color:var(--ink-bright);border:1px solid #4d627f;padding:10px 6px;width:100%;font:inherit;border-radius:4px}
+  .lab output{display:block;font-size:1.14rem;color:var(--amber);font-weight:600}
+  .lab p{margin:8px 0 0;font-size:.88rem}
+  .lab .math{font-size:.78rem;color:var(--ink);font-variant-numeric:tabular-nums}
+  @media(min-width:800px){.drawer.reading{width:min(670px,85vw)}.reading .drawer-body{padding:12px 38px 50px}.reading .drawer-head{padding-inline:38px}.reading .article,.reading .article p{font-size:1rem;line-height:1.9}}
+  @media(max-width:540px){.note-item > summary.note{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center}.note .title{grid-column:1/-1;grid-row:2}.latest a{gap:10px;font-size:.87rem}.drawer-body{padding-inline:19px}.drawer-decode{display:none}.drawer-head{padding:12px 19px}.article table{font-size:.78rem}}
+  /* ---- content grouping ---- */
+  .list-group{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line-hi)}
+  .list-group h3{margin:0;font-size:.86rem;font-weight:600;letter-spacing:.04em;color:var(--cyan)}
+  .list-group .mono{margin-left:auto;font-size:.72rem;color:var(--ink-faint);white-space:nowrap}
+  .list-group + .note-item{border-top:none}
+  .list-group + p{margin-top:10px}
+  .latest-group{margin:12px 0 2px;font-size:.72rem;letter-spacing:.06em;color:var(--ink-faint)}
+  .latest h2 + .latest-group{margin-top:4px}
+  .latest a small{flex-basis:4.6em}
+  .latest a.latest-all{margin-top:8px;border-top:1px dashed var(--line-hi);padding-top:10px}
 </style>
-
+</head><body>
 <canvas id="stars"></canvas>
-
 <div class="hud">
-  <div class="hud-in">
-    <span class="dot" aria-hidden="true"></span>
-    <span class="hud-sys mono">YUHAO-ZHAO // SYSTEM MAP</span>
-    <div class="hud-track"><div class="hud-fill" id="hudFill"></div></div>
-    <span class="hud-count mono" id="hudCount">已探索 0/12</span>
-    <a class="hud-mail mono" href="mailto:yuhaozhao531@gmail.com">TRANSMIT ↗</a>
-  </div>
+<div class="hud-in">
+<span aria-hidden="true" class="dot"></span>
+<span class="hud-sys mono">YUHAO-ZHAO // SYSTEM MAP</span>
+<div class="hud-track"><div class="hud-fill" id="hudFill"></div></div>
+<span class="hud-count mono" id="hudCount">已探索 0/11</span>
+<a class="hud-mail mono" href="mailto:yuhaozhao531@gmail.com">TRANSMIT ↗</a>
 </div>
-
+</div>
 <div class="wrap">
-  <div class="hero">
-    <p class="eyebrow mono">FDE · 中小企业 AI 落地 · 金融工程</p>
-    <h1 class="en">Yuhao Zhao</h1>
-    <h1 class="cn">赵彧颢</h1>
-    <p class="role">把业务，翻译成在跑的 AI 系统</p>
-    <p class="desc">这是我的星系：中间是我，三圈轨道由内到外——FDE 主线、教学与训练、产品实验。点星球，或者点下面的列表，都能看详情。</p>
-  </div>
-
-  <div class="system" id="system">
-    <div class="orbit-ring r1"></div>
-    <div class="orbit-ring r2"></div>
-    <div class="orbit-ring r3"></div>
-
-    <button class="sun" id="sunBtn" data-key="about" aria-label="关于我"><span class="mono">ME</span></button>
-
-    <div class="orbit-pivot" style="--dur:42s; --delay:0s;">
-      <div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-        <button class="planet cat-a" data-key="fde" style="--dur:42s; --delay:0s;" aria-label="AI 企业落地服务">
-          <span class="planet-dot mono">01</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:42s; --delay:-14s;">
-      <div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-        <button class="planet cat-a" data-key="sentinel" style="--dur:42s; --delay:-14s;" aria-label="序安 Process Sentinel">
-          <span class="planet-dot mono">02</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:42s; --delay:-28s;">
-      <div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
-        <button class="planet cat-a" data-key="forgeone" style="--dur:42s; --delay:-28s;" aria-label="ForgeOne">
-          <span class="planet-dot mono">03</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="orbit-pivot" style="--dur:58s; --delay:-9s;">
-      <div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
-        <button class="planet cat-b" data-key="polaris" style="--dur:58s; --delay:-9s;" aria-label="极星 AI 训练营">
-          <span class="planet-dot mono">04</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:58s; --delay:-38s;">
-      <div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
-        <button class="planet cat-b" data-key="ceolab" style="--dur:58s; --delay:-38s;" aria-label="CEO LAB">
-          <span class="planet-dot mono">05</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="orbit-pivot" style="--dur:76s; --delay:0s;">
-      <div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-        <button class="planet cat-c" data-key="jidiantong" style="--dur:76s; --delay:0s;" aria-label="集点通">
-          <span class="planet-dot mono">06</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:76s; --delay:-19s;">
-      <div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-        <button class="planet cat-c" data-key="direction" style="--dur:76s; --delay:-19s;" aria-label="方向探索">
-          <span class="planet-dot mono">07</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:76s; --delay:-38s;">
-      <div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-        <button class="planet cat-c" data-key="interview" style="--dur:76s; --delay:-38s;" aria-label="模拟面试">
-          <span class="planet-dot mono">08</span>
-        </button>
-      </div>
-    </div>
-    <div class="orbit-pivot" style="--dur:76s; --delay:-57s;">
-      <div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
-        <button class="planet cat-c" data-key="her" style="--dur:76s; --delay:-57s;" aria-label="HER">
-          <span class="planet-dot mono">09</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="legend">
-    <div class="cat-a">
-      <div class="cat-head"><span class="cat-swatch a"></span><h2>FDE 主线</h2><span class="cat-note mono">对客服务</span></div>
-      <div class="cat-group">
-        <button class="row" data-key="fde">
-          <span class="row-id mono">01</span>
-          <span class="row-main"><span class="row-name">AI 企业落地服务</span><span class="row-sub">FDE 驻场落地 · 6 个案例 · 曼谷审计工作台生产使用中</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="sentinel">
-          <span class="row-id mono">02</span>
-          <span class="row-main"><span class="row-name">序安 Process Sentinel</span><span class="row-sub">磷煤化工园区 AI 可行性研究 · 原型可演示</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="forgeone">
-          <span class="row-id mono">03</span>
-          <span class="row-main"><span class="row-name">ForgeOne</span><span class="row-sub">多智能体编排底座 · 已上线</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="cat-b">
-      <div class="cat-head"><span class="cat-swatch b"></span><h2>教学与训练</h2><span class="cat-note mono">把方法教出去</span></div>
-      <div class="cat-group">
-        <button class="row" data-key="polaris">
-          <span class="row-id mono">04</span>
-          <span class="row-main"><span class="row-name">极星 AI 训练营</span><span class="row-sub">中文版 AI/ML 学习平台 · 已上线</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="ceolab">
-          <span class="row-id mono">05</span>
-          <span class="row-main"><span class="row-name">CEO LAB</span><span class="row-sub">青少年 AI 能力实验室 · MVP 已就绪</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="cat-c">
-      <div class="cat-head"><span class="cat-swatch c"></span><h2>产品实验</h2><span class="cat-note mono">自己做的产品</span></div>
-      <div class="cat-group">
-        <button class="row" data-key="jidiantong">
-          <span class="row-id mono">06</span>
-          <span class="row-main"><span class="row-name">集点通</span><span class="row-sub">校园信息平台 · 开发中</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="direction">
-          <span class="row-id mono">07</span>
-          <span class="row-main"><span class="row-name">方向探索</span><span class="row-sub">高考后方向探索工具 · 已上线</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="interview">
-          <span class="row-id mono">08</span>
-          <span class="row-main"><span class="row-name">模拟面试</span><span class="row-sub">AI 模拟面试工具 · 本地原型</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-        <button class="row" data-key="her">
-          <span class="row-id mono">09</span>
-          <span class="row-main"><span class="row-name">HER</span><span class="row-sub">女性人生故事社区 · 已上线</span></span>
-          <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="meta-section">
-    <div class="meta-head"><h2 class="mono" style="color:var(--ink-faint); font-size:.8rem; letter-spacing:.06em;">笔记 / 联系</h2></div>
-    <div class="cat-group">
-      <button class="row" data-key="notes">
-        <span class="row-id mono">·</span>
-        <span class="row-main"><span class="row-name">笔记</span><span class="row-sub">5 篇文章 · 推荐先读《从数字员工到数字组织》</span></span>
-        <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-      </button>
-      <button class="row" data-key="contact">
-        <span class="row-id mono">·</span>
-        <span class="row-main"><span class="row-name">联系</span><span class="row-sub">写信 / 合作</span></span>
-        <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
-      </button>
-    </div>
-  </div>
+<div class="hero">
+<p class="eyebrow mono">FDE · 中小企业 AI 落地 · 金融工程</p>
+<h1 class="en">Yuhao Zhao</h1>
+<h1 class="cn">赵彧颢</h1>
+<p class="role">把业务，翻译成在跑的 AI 系统</p>
+<nav class="latest" aria-label="近期更新">
+<h2 class="mono">2026.12　近期更新</h2>
+<p class="latest-group mono">文章 · 2 篇</p>
+<a href="#evals"><small>FDE 实践</small>从 Roadmaps 到 Evals <span>↗</span></a>
+<a href="#self"><small>个人随笔</small>终其一生，寻找自己 <span>↗</span></a>
+<p class="latest-group mono">项目与实验 · 3 个</p>
+<a href="#estimate"><small>交付工作台</small>装修自动报价工作台 · 先锁定机器底稿再对账 <span>↗</span></a>
+<a href="#bag"><small>交付工作台</small>包袋 3D 打样工作台 · 从看款到改版 <span>↗</span></a>
+<a href="#dispatch"><small>评测实验</small>Noon Dispatch · 同一批发货，为什么会漏掉复核？ <span>↗</span></a>
+<a class="latest-all" href="#notes"><small>全部</small>按分类阅读全部 7 篇文章 <span>→</span></a>
+</nav>
+</div>
+<div class="system" id="system">
+<div class="orbit-ring r1"></div>
+<div class="orbit-ring r2"></div>
+<div class="orbit-ring r3"></div>
+<button aria-label="关于我" class="sun" data-key="about" id="sunBtn"><span class="mono">ME</span></button>
+<div class="orbit-pivot" style="--dur:42s; --delay:0s;">
+<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
+<button aria-label="AI 企业落地服务" class="planet cat-a" data-key="fde" style="--dur:42s; --delay:0s;">
+<span class="planet-dot mono">01</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:42s; --delay:-14s;">
+<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
+<button aria-label="序安 Process Sentinel" class="planet cat-a" data-key="sentinel" style="--dur:42s; --delay:-14s;">
+<span class="planet-dot mono">02</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:42s; --delay:-28s;">
+<div class="planet-arm" style="--r:clamp(70px,15vmin,128px);">
+<button aria-label="ForgeOne" class="planet cat-a" data-key="forgeone" style="--dur:42s; --delay:-28s;">
+<span class="planet-dot mono">03</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:58s; --delay:-9s;">
+<div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
+<button aria-label="极星 AI 训练营" class="planet cat-b" data-key="polaris" style="--dur:58s; --delay:-9s;">
+<span class="planet-dot mono">04</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:58s; --delay:-38s;">
+<div class="planet-arm" style="--r:clamp(112px,23vmin,196px);">
+<button aria-label="CEO LAB" class="planet cat-b" data-key="ceolab" style="--dur:58s; --delay:-38s;">
+<span class="planet-dot mono">05</span>
+</button>
+</div>
 </div>
 
+<div class="orbit-pivot" style="--dur:76s; --delay:-19s;">
+<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
+<button aria-label="方向探索" class="planet cat-c" data-key="direction" style="--dur:76s; --delay:-19s;">
+<span class="planet-dot mono">07</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:76s; --delay:-38s;">
+<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
+<button aria-label="模拟面试" class="planet cat-c" data-key="interview" style="--dur:76s; --delay:-38s;">
+<span class="planet-dot mono">08</span>
+</button>
+</div>
+</div>
+<div class="orbit-pivot" style="--dur:76s; --delay:-57s;">
+<div class="planet-arm" style="--r:clamp(150px,31vmin,268px);">
+<button aria-label="HER" class="planet cat-c" data-key="her" style="--dur:76s; --delay:-57s;">
+<span class="planet-dot mono">09</span>
+</button>
+</div>
+</div>
+</div>
+<div class="legend">
+<div class="cat-a">
+<div class="cat-head"><span class="cat-swatch a"></span><h2>FDE 主线</h2><span class="cat-note mono">对客服务</span></div>
+<div class="cat-group">
+<button class="row" data-key="fde">
+<span class="row-id mono">01</span>
+<span class="row-main"><span class="row-name">AI 企业落地服务</span><span class="row-sub">9 个案例与实验 · 装修报价、包袋打样、审计工作台</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="sentinel">
+<span class="row-id mono">02</span>
+<span class="row-main"><span class="row-name">序安 Process Sentinel</span><span class="row-sub">磷煤化工园区 AI 可行性研究 · 原型可演示</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="forgeone">
+<span class="row-id mono">03</span>
+<span class="row-main"><span class="row-name">ForgeOne</span><span class="row-sub">多智能体编排底座 · 已上线</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+</div>
+</div>
+<div class="cat-b">
+<div class="cat-head"><span class="cat-swatch b"></span><h2>教学与训练</h2><span class="cat-note mono">把方法教出去</span></div>
+<div class="cat-group">
+<button class="row" data-key="polaris">
+<span class="row-id mono">04</span>
+<span class="row-main"><span class="row-name">极星 AI 训练营</span><span class="row-sub">中文版 AI/ML 学习平台 · 已上线</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="ceolab">
+<span class="row-id mono">05</span>
+<span class="row-main"><span class="row-name">CEO LAB</span><span class="row-sub">青少年 AI 能力实验室 · MVP 已就绪</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+</div>
+</div>
+<div class="cat-c">
+<div class="cat-head"><span class="cat-swatch c"></span><h2>产品实验</h2><span class="cat-note mono">自己做的产品</span></div>
+<div class="cat-group">
+
+<button class="row" data-key="direction">
+<span class="row-id mono">07</span>
+<span class="row-main"><span class="row-name">方向探索</span><span class="row-sub">高考后方向探索工具 · 已上线</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="interview">
+<span class="row-id mono">08</span>
+<span class="row-main"><span class="row-name">模拟面试</span><span class="row-sub">AI 模拟面试工具 · 本地原型</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="her">
+<span class="row-id mono">09</span>
+<span class="row-main"><span class="row-name">HER</span><span class="row-sub">女性人生故事社区 · 已上线</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+</div>
+</div>
+</div>
+<div class="meta-section">
+<div class="meta-head"><h2 class="mono" style="color:var(--ink-faint); font-size:.8rem; letter-spacing:.06em;">笔记 / 联系</h2></div>
+<div class="cat-group">
+<button class="row" data-key="notes">
+<span class="row-id mono">·</span>
+<span class="row-main"><span class="row-name">笔记</span><span class="row-sub">7 篇文章 · Open Path 精选与项目笔记</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+<button class="row" data-key="contact">
+<span class="row-id mono">·</span>
+<span class="row-main"><span class="row-name">联系</span><span class="row-sub">写信 / 合作</span></span>
+<span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+</button>
+</div>
+</div>
+</div>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitleText">
-  <div class="drawer-head">
-    <div class="drawer-head-top">
-      <span class="n mono" id="drawerN"></span>
-      <button class="drawer-close mono" id="drawerClose">✕ 关闭</button>
-    </div>
-    <p class="drawer-decode mono" id="drawerDecode"></p>
-    <h2 class="drawer-title" id="drawerTitleText"></h2>
-  </div>
-  <div class="drawer-body" id="drawerBody"></div>
+<aside aria-labelledby="drawerTitleText" aria-modal="true" class="drawer" id="drawer" role="dialog">
+<div class="drawer-head">
+<div class="drawer-head-top">
+<span class="n mono" id="drawerN"></span>
+<button class="drawer-close mono" id="drawerClose">✕ 关闭</button>
+</div>
+<p class="drawer-decode mono" id="drawerDecode"></p>
+<h2 class="drawer-title" id="drawerTitleText"></h2>
+</div>
+<div class="drawer-body" id="drawerBody"></div>
 </aside>
+<div hidden="" id="panes">
+<div data-key="about" data-n="星核 · ME" data-title="关于我">
+<div class="about">
+<p class="lede" id="ledeText"><span id="ledeVisible"></span><span class="typecursor" id="ledeCursor"></span></p>
+<p>出生于商人家庭，但对市场、决策、价值创造的理解，始终是零散的，而不是体系化的。大学阶段第一次真正接触 AI，一开始只把它当成修改文本、检查语法的辅助工具——直到我把 AI 和自己的金融知识结合，做出第一个投资决策系统，才真正意识到一件事：</p>
+<blockquote>AI 并非替代人思考，而是在放大人的认知与决策能力。</blockquote>
+<p style="margin-top:22px;">这个判断后来变成了我做事的起点。现在我的主线是做<b>中小企业的 FDE（前线部署工程师）</b>：驻场进客户的流程里，把重复、费时、容易出错的环节，翻译成员工每天在用的系统。从曼谷审计、国企人事到装修报价和包袋打样，我反复遇到同一个问题。系统交出来的东西，业务人员怎么知道哪一步值得信任、哪一步还得自己确认？ForgeOne、CEO LAB 则是同一套逻辑在产品和教育上的探索。</p>
+<p style="margin-top:14px;">创业也不是这两年才开始的：16 岁起陆续做过外贸、咨询、学术服务方向的小生意；2024 年起把精力集中到用 AI 做降本增效的实践上，也一直在运营创业内容账号"小鱼在创业"。</p>
+</div>
+</div>
 
-<div hidden id="panes">
+<div data-key="forgeone" data-n="FDE 主线 · 03" data-title="ForgeOne">
+<div class="proj-detail">
+<span class="stage mono">已上线</span>
+<p>一人公司的 AI 业务基础设施：主控 AI 拆解商业任务，并行调度子 Agent 完成设计、生产、销售全链路，用决策卡片、成本账本和 Trust Score 把每一步的进度、花费和证据都摊开给你看。目前已经跑通数字产品、内容型业务、预售型项目三类首发场景的完整闭环，后端 170+ 项自动化测试通过，正准备 Light 创造营路演。在企业 FDE 项目里，它也是多环节流程的编排底座：决策门、检查点回滚、三层预算守卫。</p>
+<div class="tags"><span>多智能体</span><span>成本账本</span><span>DeepResearch</span></div>
+<a class="demo-link" href="http://www.forgeone.asia" rel="noopener" target="_blank">访问 ForgeOne ↗</a>
+</div>
+</div>
+<div data-key="ceolab" data-n="教学与训练 · 05" data-title="CEO LAB">
+<div class="proj-detail">
+<span class="stage mono">MVP 已就绪</span>
+<p>写给 10–15 岁的 AI 能力实验室。不预设课程和标准答案，孩子从真实问题出发，用结构化的七天节奏（定位→研发→打磨→迭代→定价→路演→复盘）和 AI 协作拆解问题。"AI 协作拆解"和"试错修正"这两条机制已经跑通，"求助老师""小组协作"目前还是占位功能，还没接后端。</p>
+<div class="tags"><span>AI 协作</span><span>财商教育</span><span>10-15 岁</span></div>
+</div>
+</div>
+<div data-key="fde" data-n="FDE 主线 · 01" data-title="AI 企业落地服务">
+<div class="proj-detail">
+<span class="stage mono">对客服务中</span>
+<div class="article">
+<blockquote>把业务，翻译成在跑的系统。</blockquote>
+<p>以 FDE（Forward Deployed Engineer，前线部署工程师）的方式做企业 AI 落地：驻场进客户的群、数据和流程里，亲自写代码，交付在业务里跑起来的系统，而不是报告和 PPT。麦肯锡的调研里，88% 的企业已经在用 AI，但约三分之二还停在零散试点——差距不在工具，在运营方式。我做的，是把 AI 原生企业的运营准则翻译进传统企业。</p>
+<h3>和卖工具、做咨询有什么不同</h3>
+<div class="tbl"><table>
+<tr><th></th><th>卖工具 / SaaS</th><th>传统咨询</th><th>FDE 模式</th></tr>
+<tr><td>交付物</td><td>账号和功能</td><td>报告与 PPT</td><td><b>在业务里跑起来的系统</b></td></tr>
+<tr><td>谁写代码</td><td>客户自己配置</td><td>外包或不写</td><td><b>驻场工程师亲自写</b></td></tr>
+<tr><td>成功标准</td><td>用户数、续费</td><td>方案通过评审</td><td><b>开工前共同定义的业务指标</b></td></tr>
+</table></div>
+<h3>五步工作法</h3>
+<ol>
+<li><b>跟岗观察</b>：看员工每天忙什么、卡在哪、重复什么 → 现场观察记录</li>
+<li><b>痛点定位</b>：只挑同时「繁琐、高频、易错」的环节 → 痛点清单 + 成功标准</li>
+<li><b>流程拆解</b>：每一步的输入、输出、异常都写清楚 → 流程图 + 数据字典</li>
+<li><b>翻译封装</b>：写成规则、脚本和 Agent 动作链，开发成系统 → 可运行系统 + 测试</li>
+<li><b>赋能输出</b>：先带会 3–5 名种子用户，再由他们带团队 → 手册 + 教学视频</li>
+</ol>
+<h3>先划清谁做什么，AI 才敢进核心业务</h3>
+<p><b>确定性自动化</b>（脚本与规则引擎：搬运、匹配、计算、留痕）→ <b>AI 辅助</b>（识别、归类、起草，只出候选）→ <b>人工判断</b>（风险判断、最终结论，永远不自动化）。AI 的自主度按 L0–L3 分级，平行运行达标才升一级，出错即降级。</p>
+<div class="list-group"><h3>企业交付工作台</h3><span class="mono">2 个 · 装修报价、包袋打样</span></div>
+<details class="note-item" data-entry="estimate">
+<summary class="note"><span class="date mono">12.20</span><span class="title">装修报价工作台｜总价接近，漏项藏在哪里？</span><span class="status mono">样本复测</span></summary>
+<article class="article">
+<p>两份报价单的总价只差一点，就能交给客户吗？有的工序算多了，有的工序漏了，两笔误差刚好能抵消。我把验收拆到每一行，先看工程量和施工范围，最后才看总价。</p>
+<h4>先把答案藏起来</h4>
+<p>上传图纸后，工作台独立列项。锁定这份底稿，才能导入预算员的清单。对账时，同名但规格不明的项目单独列出来，缺价也不能当成零价。预算员的修改进入另一份复核稿，原始结果保留。</p>
+<h4>一张对账表里有什么</h4>
+<p>一次改造项目复测中，机器列出 162 项，人工表有 167 行。两边配上了 154 组，其中 27 组还要核对规格。另有 13 行只在人工表里，8 项只在机器表里。<b>能配上名字，离能直接报价还差一步。</b></p>
+<h4>旧项目的经验可以搬过来吗？</h4>
+<p>我又拿三个项目轮流做测试。每轮只给系统看其中两个项目，第三个留到最后评分。按历史经验调量后，三单逐项绝对差合计反而变大了。于是我保留了提醒功能，让预算员决定是否修改，没把这套调量方法用到正式报价里。</p>
+<a class="related" href="#evals">读笔记 · 怎么给自动报价系统打分 <span aria-hidden="true">→</span></a></article>
+</details>
+<details class="note-item" data-entry="bag">
+<summary class="note"><span class="date mono">12.17</span><span class="title">包袋 3D 打样台｜“侧袋再宽一点”改的是哪一片？</span><span class="status mono">原型验证</span></summary>
+<article class="article">
+<p>评审一款背包时，客户常常能指着图说出想改哪里。到打版师手上，这句话得带着款号、版本和裁片编号。我把这几步放在同一张工作台上。</p>
+<h4>从一个侧袋走完一轮评审</h4>
+<ol><li>选一款商务背包，转到侧面。右侧同步显示同角度的原色商品图，可以放大对照。</li><li>点模型上的侧袋，打开对应的 P09 裁片，在这一片上记录“袋口加宽”。</li><li>将主面料换成深海蓝，分别导出当前配色的 3D 模型和带版本号的改动清单。原色商品图保留，方便下次对照。</li></ol>
+<h4>验证到了哪一步</h4>
+<p>三款样包的 12 张商品图已经逐张检查。实测导出后，模型里保留了主面料颜色，改动清单里能查到裁片编号和修改要求。拉链安装、实物色差和纸格尺寸还需要打样师拿实物校核。</p></article>
+</details>
+<div class="list-group"><h3>AI 评测与互动实验</h3><span class="mono">1 个 · Noon Dispatch 发货计价评测</span></div>
+<details class="note-item" data-entry="dispatch">
+<summary class="note"><span class="date mono">12.28</span><span class="title">发货计价评测｜一条迟到的记录会改变审批吗？</span><span class="status mono">合成实验</span></summary>
+<article class="article">
+<p>中午出报表，7 笔发货里有一笔撤销，一笔还没有获批价格。其余 5 笔合计达到 2,200 美元，就要交给主管复核。试着只改一条规则，看看审批会不会跟着变。</p>
+<div class="lab"><label>选择计价或撤销规则<select data-pricing>
+<option>按发货时已知的有效价格锁价</option><option>用中午最新价格重算全部发货</option><option>只看生效时间，忽略录入时间</option><option>提前算入 12:04 补录的撤销</option><option>漏掉 12:00 整录入的撤销</option></select></label>
+<div aria-live="polite"><output>2,280 美元 · 需要复核</output><p class="math mono">500 + 590 + 540 + 400 + 250</p><p data-reason>一笔新价 10:00 生效，10:15 才录入。10:10 发货的 30 件仍按每件 18 美元算，10:15 发货的 25 件已经可以用 16 美元的新价。</p></div></div>
+<h4>怎么算通过</h4>
+<p>我把金额、审批决定、每笔订单的状态和依据分开打分。比如漏掉正午整录入的撤销，系统仍然会把单子交给主管，可金额多了 300 美元。只检查最后的审批决定，就看不到这笔错账。</p>
+<p class="sign">Noon Dispatch · 自建合成样例。四种错误由人为改变单条规则产生，金额已用脚本复算。这里没有测量特定模型的出错率。</p>
+<a class="related" href="#evals">读笔记 · 从 Roadmaps 到 Evals <span aria-hidden="true">→</span></a></article>
+</details>
+<div class="list-group"><h3>现场交付案例</h3><span class="mono">6 个 · A–F</span></div>
+<p>每个案例都按同一个闭环推进：<b>现场诊断 → 最小可用 → 平行运行验收 → 带教交付 → 沉淀成积木 → 用到下一个客户</b>。从一个痛点（点）切进去，串起上下游（线），最后覆盖整个业务域（面）。进度如实标注：已交付 · 进行中 · 搭建中 · 诊断中 · 原型。点开看每个案例的约束、判断、架构和验收方式。</p>
+<details class="note-item">
+<summary class="note"><span class="date mono">A</span><span class="title">曼谷某审计事务所：零 AI 约束下，把实质性程序打通成一条线</span><span class="status mono">进行中</span></summary>
+<article class="article">
+<h4>背景与约束</h4>
+<p>风险导向审计要求审计师把时间花在风险判断和异常调查上，但现场时间被导数、粘贴、填底稿占满。事务所的治理还没放行 AI，硬约束有四条：<b>零 AI、数据不出本机</b>、中英泰三语界面、单文件离线运行，并且要对齐 ISA 315 / 330 / 230 / 220。</p>
+<h4>我的判断</h4>
+<p>在 AI 被放行之前，先用<b>确定性规则</b>把实质性程序打通成一条线，AI 是之后的候选层，而不是起点。我把核心问题“如何把审计师的时间还给风险判断”拆成五个互不重叠的模块：数据准备更快、异常发现更准、底稿编制更省、结果经得起复核、AI 接入可控。每个模块对应工作台里一个可验收的部分。</p>
+<h4>方案架构（工作台 v0.2，生产使用中）</h4>
+<ol>
+<li><b>数据提取</b>：CSV 导入 + 字段别名映射，不做 OCR</li>
+<li><b>质量闸门</b>：结构、完整、唯一性检查，TB–GL–子账勾稽，不过关就拦截，不进规则引擎</li>
+<li><b>规则引擎</b>：四条规则，阈值可调，命中结果按 B / C / D 分层，高风险先调查</li>
+<li><b>底稿生成</b>：数字自动填充，“解释 → 证据 → 评价 → 结论”四栏人工调查，<b>结论栏只能由人填</b></li>
+<li><b>任务看板</b>：P1–P6 风险导向审计六阶段、18 项任务，状态存本机</li>
+</ol>
+<div class="tbl"><table>
+<tr><th>规则</th><th>判定逻辑</th><th>审计目的</th><th>人工介入点</th></tr>
+<tr><td>波动阈值</td><td>|Δ| ÷ 上期 ≥ 15%</td><td>准确性、完整性初筛</td><td>阈值设定；上期为零</td></tr>
+<tr><td>凭证断号</td><td>seq[i+1] − seq[i] &gt; 1</td><td>完整性：未入账凭证</td><td>缺号原因调查定性</td></tr>
+<tr><td>大额交易</td><td>余额 ≥ 重要性水平</td><td>聚焦重大错报风险</td><td>重要性由项目组定</td></tr>
+<tr><td>关联方</td><td>related_party ≠ ∅</td><td>关联交易识别与披露</td><td>交易实质人工判断</td></tr>
+</table></div>
+<p>边界情况单独设计：上期为零、金额为负、科目缺失、零命中、波动超过 500%。新增规则先填“模块设计卡”：目的、认定、输入、规则、输出、人工干预点、测试用例。每次运行生成 Run ID 和参数快照，可一键导出五文件运行包，满足 ISA 230 底稿和 ISA 220 质量管理的可追溯要求。全部计算在浏览器内存里完成，零网络请求。</p>
+<h4>怎么验收</h4>
+<p>“看起来合理”不算验收，逐项对账才算。新旧流程平行运行，对比总行数、总金额、异常数、人工发现但自动遗漏的异常、自动化新发现的异常、底稿完成用时。上线门槛：总金额与账面勾稽无未说明丢失；每条异常可追溯到原始数据；程序失败时不输出误导性结论；最终结论由人签字批准。</p>
+<h4>进展与下一步</h4>
+<p>v0.1 流水线跑通 → <b>v0.2 留痕补全（当前）</b> → 真实数据平行运行 → 本地部署模型作为 AI 候选层（L1：只出候选、不出结论，用于扫描件识别、合同条款提取、客户名称模糊匹配、中英泰异常描述初稿，并标明 AI 生成、人工修改和最终批准人）→ 函证、勾稽、账龄、三单匹配。待决事项：合伙人批准、硬件与模型选型、与人工的平行评测。</p>
+<h4>商业化</h4>
+<p>沉淀下来的积木：审计规则引擎、质量闸门、模块设计卡、留痕规范和方法论手册。它们可以直接复制给<b>中小会计师事务所</b>，交付形态是“3 天审计 AI Bootcamp → 本地化部署 → 陪跑”，数据始终留在事务所自己的电脑上。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">B</span><span class="title">某国企人事部门：不换系统、不让模型碰钱，在原有 SaaS 上长出人事 Agent</span><span class="status mono">一期已交付</span></summary>
+<article class="article">
+<h4>背景与约束</h4>
+<p>员工规模较大，薪资核算长期依赖 Excel 加人工核对。HR 熟悉每一条薪资规则，却说不清规则之间的关系：什么时候触发调薪、什么时候该停发、什么时候需要重新核算。约束：已有的人事 SaaS 不愿替换；薪酬数据高度敏感，AI 不能直接看明细。</p>
+<h4>我的判断</h4>
+<p>瓶颈不是模型，是“部落知识”。第一步不是上 AI，而是把只存在于 HR 脑子里的隐性规则显性化：流程画清楚了，系统自然就能搭出来。</p>
+<h4>一期（已交付）</h4>
+<p>和 HR 反复访谈，把“说不清的关系”一条条画成流程图，落成核算流程，并配套操作手册，让同事能自己排查常见问题。薪资核算从依赖个人经验，变成有据可查、可复用的流程。</p>
+<h4>二期（方案设计中）</h4>
+<p>不替换原有系统，在 SaaS 之上加一层：原有人事 SaaS → <b>数据治理网关</b>（字段分级、脱敏 token 化、权限继承、审计日志）→ 人事 Agent（意图识别后调用一期的薪资规则引擎、制度问答、异动监听）→ <b>人工审批门</b>（HR 复核通过后才写回 SaaS，驳回留痕）。</p>
+<div class="tbl"><table>
+<tr><th>数据类别</th><th>等级</th><th>模型可见性</th><th>处理方式</th></tr>
+<tr><td>薪酬明细 / 银行账号</td><td>高敏</td><td>不可见</td><td>只在规则引擎内计算，结果经审批写回</td></tr>
+<tr><td>姓名 / 工号</td><td>敏感</td><td>token 替换</td><td>网关内映射，写回时还原</td></tr>
+<tr><td>考勤 / 异动记录</td><td>内部</td><td>最小必要字段</td><td>按需查询，按角色过滤</td></tr>
+<tr><td>制度文件</td><td>内部</td><td>可见</td><td>进入知识库，回答附条款出处</td></tr>
+</table></div>
+<p>三条原则：<b>模型不算钱</b>（金额计算只走一期的确定性规则）、最小可见、不越权（Agent 权限继承 SaaS 角色）。</p>
+<h4>怎么衡量</h4>
+<p>不算“省了多少工时”，而是算“HR 同时能处理多少异动单”。二期指标待平行运行后填入真实数据。</p>
+<h4>商业化</h4>
+<p>沉淀下来的积木：隐性规则访谈法、数据定级表、治理网关设计、AI 面试评估模块（可接入招聘节点）。适合<b>规则多、数据敏感、不愿换系统</b>的企业：国企、集团公司、连锁企业的人事和财务部门。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">C</span><span class="title">教培学管：让一位学管老师照顾更多学生，把判断留给老师</span><span class="status mono">搭建中</span></summary>
+<article class="article">
+<h4>背景与约束</h4>
+<p>学管要为每个学生诊断薄弱点、定规划、跟进度，人均能覆盖的学生有限。错题散在作业本和照片里，没有对齐到知识点；规划靠个人经验。学生是未成年人，画像和错题数据按最小必要原则收集与授权。</p>
+<h4>我的判断</h4>
+<p>AI 的价值不是替老师做判断，而是把“需要老师判断的学生”找出来。知识点体系是地基：错题、规划、知识地图都挂在同一套知识点上。</p>
+<h4>方案架构</h4>
+<p>学生画像 + 错题拍照 → 题目识别、错因归类、对齐知识点 → <b>规划 Agent</b> 生成定制路径，每一步链接到知识点 → 学生知识地图（缺失、已复习一眼可见）→ 学管后台（进度看板、人工介入队列）。识别不确定、进度停滞的学生自动进入学管队列；老师的指导回写画像，下一轮规划随之调整。</p>
+<h4>Agent 岗位卡</h4>
+<p>职责：错题归因、生成定制规划。权限边界：只看画像与错题，不替老师做课程决定。升级给人：识别不确定、进度停滞。自主度 L2（AI 执行，人审核）。衡量指标：学管人均跟进学生数。</p>
+<h4>下一步与商业化</h4>
+<p>下一步是家长学情周报、课程与排课联动。这套“识别 → 规划 → 人工队列”的结构可以复制到<b>K12 培优、语言培训、职业教育</b>机构的学管和班主任岗位。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">D</span><span class="title">制造业物流：一个岗位靠电话串起整条履约链，先拆清，再自动化</span><span class="status mono">诊断中</span></summary>
+<article class="article">
+<h4>背景</h4>
+<p>一个岗位靠打电话在物流、销售、工厂之间传话：选物流报价、销售确认、确认到货车辆、通知工厂发货、到货控货、通知销售收款、通知物流放货、回收签收单据。重复、耗时、信息不及时。</p>
+<h4>我的判断</h4>
+<p>最该被 AI 替代的不是岗位，是“传话”。但不是每一步都能自动：<b>控货和放货涉及资金风险，必须由人来按</b>。人工控制点是架构的一部分，不是事后补丁。</p>
+<h4>方案：把电话接力改成事件驱动的状态机</h4>
+<div class="tbl"><table>
+<tr><th>环节</th><th>执行方式</th></tr>
+<tr><td>选物流</td><td>AI 比价，只出候选</td></tr>
+<tr><td>报价汇总、通知发货、通知收款</td><td>自动</td></tr>
+<tr><td>车辆确认</td><td>自动 + 回执</td></tr>
+<tr><td>销售确认</td><td>人工</td></tr>
+<tr><td>到货控货、到账后放货</td><td><b>人工门（资金风险）</b></td></tr>
+<tr><td>签收回单</td><td>自动归档</td></tr>
+</table></div>
+<p>通知类动作由 ForgeOne 编排底座按事件推进。先用流程审计 Skill 的三因子评分（频率 + 规则确定性 + 人工代价，总分 ≥ 11 且确定性 ≥ 4 才进入自动化）选出最先自动化的两个步骤，其余进观察清单。</p>
+<h4>怎么验收</h4>
+<p>验收指标待与客户确认：单票串联耗时、电话次数、错漏发次数。</p>
+<h4>商业化</h4>
+<p>“岗位访谈 → 环节拆解 → 状态机 + 人工门”这套方法，适合所有靠人在部门之间传话的<b>外贸、制造、分销</b>企业，是中小企业最常见、也最容易见效的切入点。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">E</span><span class="title">个体药店：技术难度不高，真正的工作量在确认人机分工</span><span class="status mono">已交付</span></summary>
+<article class="article">
+<h4>背景</h4>
+<p>老板每天手写出入库记录，耗时且容易出错。没有技术背景，也从没想过流程可以被简化。</p>
+<h4>我的判断与做法</h4>
+<p>和老板一起梳理出入库场景，先判断“拍照记录”是否可行；再搭拍照即记录的小工具，照片自动识别商品名与数量，自动生成台账。技术难度不高，<b>真正的工作量在反复确认哪些信息必须人工核对</b>、整个流程怎么跑通。</p>
+<h4>交付与结果</h4>
+<p>交付的是工具 + 操作手册 + 教学视频，老板照着视频 3 分钟就能上手。每天花在出入库上的时间，从半小时降到几分钟。</p>
+<h4>下一步与商业化</h4>
+<p>下一条线是效期预警和补货建议。“拍照识别记账”已经成为一块可复用的积木，是<b>小微零售</b>（药店、便利店、茶叶店、五金店）进销存的低成本入口：小客户也用同一套方法，从一个点起步。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">F</span><span class="title">化工园区（序安 Process Sentinel）：驻场之前，先把尽调做扎实</span><span class="status mono">原型</span></summary>
+<article class="article">
+<p>这是基于公开资料（园区环评报告、官方通报、政策文件）做的 AI 可行性研究，不是客户委托项目。方案只读采集、不向控制系统下发任何指令；两个原型使用合成示意数据，并在界面上如实标注。完整方法论见 05「序安 Process Sentinel」和「笔记」里的同名文章。</p>
+</article>
+</details>
 
-  <div data-key="about" data-title="关于我" data-n="星核 · ME">
-    <div class="about">
-      <p class="lede" id="ledeText"><span id="ledeVisible"></span><span class="typecursor" id="ledeCursor"></span></p>
-      <p>出生于商人家庭，但对市场、决策、价值创造的理解，始终是零散的，而不是体系化的。大学阶段第一次真正接触 AI，一开始只把它当成修改文本、检查语法的辅助工具——直到我把 AI 和自己的金融知识结合，做出第一个投资决策系统，才真正意识到一件事：</p>
-      <blockquote>AI 并非替代人思考，而是在放大人的认知与决策能力。</blockquote>
-      <p style="margin-top:22px;">这个判断后来变成了我做事的起点。现在我的主线是做<b>中小企业的 FDE</b>（前线部署工程师）：驻场进客户的流程里，把重复、费时、容易出错的环节，翻译成员工每天在用的 AI 系统——曼谷的审计事务所、国企人事、制造业物流、个体药店都做过。校园里的 <b>集点通</b>、面向创业者的 <b>ForgeOne</b>、面向青少年的 <b>CEO LAB</b>，是同一套逻辑在不同人群上的实验。</p>
-      <p style="margin-top:14px;">创业也不是这两年才开始的：16 岁起陆续做过外贸、咨询、学术服务方向的小生意；2024 年起把精力集中到用 AI 做降本增效的实践上，也一直在运营创业内容账号"小鱼在创业"。</p>
-    </div>
-  </div>
-
-  <div data-key="jidiantong" data-title="集点通" data-n="产品实验 · 06">
-    <div class="proj-detail">
-      <span class="stage mono">开发中</span>
-      <p>从校园信息群里的高频需求出发做的校园平台，先用网站验证需求，现在正按大学生的使用习惯转型为小程序，还在开发中，暂时没有上线时间表。</p>
-      <div class="tags"><span>小程序</span><span>校园平台</span><span>需求验证</span></div>
-    </div>
-  </div>
-
-  <div data-key="forgeone" data-title="ForgeOne" data-n="FDE 主线 · 03">
-    <div class="proj-detail">
-      <span class="stage mono">已上线</span>
-      <p>一人公司的 AI 业务基础设施：主控 AI 拆解商业任务，并行调度子 Agent 完成设计、生产、销售全链路，用决策卡片、成本账本和 Trust Score 把每一步的进度、花费和证据都摊开给你看。目前已经跑通数字产品、内容型业务、预售型项目三类首发场景的完整闭环，后端 170+ 项自动化测试通过，正准备 Light 创造营路演。在企业 FDE 项目里，它也是多环节流程的编排底座：决策门、检查点回滚、三层预算守卫。</p>
-      <div class="tags"><span>多智能体</span><span>成本账本</span><span>DeepResearch</span></div>
-      <a class="demo-link" href="http://www.forgeone.asia" target="_blank" rel="noopener">访问 ForgeOne ↗</a>
-    </div>
-  </div>
-
-  <div data-key="ceolab" data-title="CEO LAB" data-n="教学与训练 · 05">
-    <div class="proj-detail">
-      <span class="stage mono">MVP 已就绪</span>
-      <p>写给 10–15 岁的 AI 能力实验室。不预设课程和标准答案，孩子从真实问题出发，用结构化的七天节奏（定位→研发→打磨→迭代→定价→路演→复盘）和 AI 协作拆解问题。"AI 协作拆解"和"试错修正"这两条机制已经跑通，"求助老师""小组协作"目前还是占位功能，还没接后端。</p>
-      <div class="tags"><span>AI 协作</span><span>财商教育</span><span>10-15 岁</span></div>
-    </div>
-  </div>
-
-  <div data-key="fde" data-title="AI 企业落地服务" data-n="FDE 主线 · 01">
-    <div class="proj-detail">
-      <span class="stage mono">对客服务中</span>
-      <div class="article">
-        <blockquote>把业务，翻译成在跑的系统。</blockquote>
-        <p>以 FDE（Forward Deployed Engineer，前线部署工程师）的方式做企业 AI 落地：驻场进客户的群、数据和流程里，亲自写代码，交付在业务里跑起来的系统，而不是报告和 PPT。麦肯锡的调研里，88% 的企业已经在用 AI，但约三分之二还停在零散试点——差距不在工具，在运营方式。我做的，是把 AI 原生企业的运营准则翻译进传统企业。</p>
-
-        <h3>和卖工具、做咨询有什么不同</h3>
-        <div class="tbl"><table>
-          <tr><th></th><th>卖工具 / SaaS</th><th>传统咨询</th><th>FDE 模式</th></tr>
-          <tr><td>交付物</td><td>账号和功能</td><td>报告与 PPT</td><td><b>在业务里跑起来的系统</b></td></tr>
-          <tr><td>谁写代码</td><td>客户自己配置</td><td>外包或不写</td><td><b>驻场工程师亲自写</b></td></tr>
-          <tr><td>成功标准</td><td>用户数、续费</td><td>方案通过评审</td><td><b>开工前共同定义的业务指标</b></td></tr>
-        </table></div>
-
-        <h3>五步工作法</h3>
-        <ol>
-          <li><b>跟岗观察</b>：看员工每天忙什么、卡在哪、重复什么 → 现场观察记录</li>
-          <li><b>痛点定位</b>：只挑同时「繁琐、高频、易错」的环节 → 痛点清单 + 成功标准</li>
-          <li><b>流程拆解</b>：每一步的输入、输出、异常都写清楚 → 流程图 + 数据字典</li>
-          <li><b>翻译封装</b>：写成规则、脚本和 Agent 动作链，开发成系统 → 可运行系统 + 测试</li>
-          <li><b>赋能输出</b>：先带会 3–5 名种子用户，再由他们带团队 → 手册 + 教学视频</li>
-        </ol>
-
-        <h3>先划清谁做什么，AI 才敢进核心业务</h3>
-        <p><b>确定性自动化</b>（脚本与规则引擎：搬运、匹配、计算、留痕）→ <b>AI 辅助</b>（识别、归类、起草，只出候选）→ <b>人工判断</b>（风险判断、最终结论，永远不自动化）。AI 的自主度按 L0–L3 分级，平行运行达标才升一级，出错即降级。</p>
-
-        <h3>六个案例</h3>
-        <p>每个案例都按同一个闭环推进：<b>现场诊断 → 最小可用 → 平行运行验收 → 带教交付 → 沉淀成积木 → 用到下一个客户</b>。从一个痛点（点）切进去，串起上下游（线），最后覆盖整个业务域（面）。进度如实标注：已交付 · 进行中 · 搭建中 · 诊断中 · 原型。点开看每个案例的约束、判断、架构和验收方式。</p>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">A</span><span class="title">曼谷某审计事务所：零 AI 约束下，把实质性程序打通成一条线</span><span class="status mono">进行中</span></summary>
-          <article class="article">
-            <h4>背景与约束</h4>
-            <p>风险导向审计要求审计师把时间花在风险判断和异常调查上，但现场时间被导数、粘贴、填底稿占满。事务所的治理还没放行 AI，硬约束有四条：<b>零 AI、数据不出本机</b>、中英泰三语界面、单文件离线运行，并且要对齐 ISA 315 / 330 / 230 / 220。</p>
-            <h4>我的判断</h4>
-            <p>在 AI 被放行之前，先用<b>确定性规则</b>把实质性程序打通成一条线，AI 是之后的候选层，而不是起点。我把核心问题“如何把审计师的时间还给风险判断”拆成五个互不重叠的模块：数据准备更快、异常发现更准、底稿编制更省、结果经得起复核、AI 接入可控。每个模块对应工作台里一个可验收的部分。</p>
-            <h4>方案架构（工作台 v0.2，生产使用中）</h4>
-            <ol>
-              <li><b>数据提取</b>：CSV 导入 + 字段别名映射，不做 OCR</li>
-              <li><b>质量闸门</b>：结构、完整、唯一性检查，TB–GL–子账勾稽，不过关就拦截，不进规则引擎</li>
-              <li><b>规则引擎</b>：四条规则，阈值可调，命中结果按 B / C / D 分层，高风险先调查</li>
-              <li><b>底稿生成</b>：数字自动填充，“解释 → 证据 → 评价 → 结论”四栏人工调查，<b>结论栏只能由人填</b></li>
-              <li><b>任务看板</b>：P1–P6 风险导向审计六阶段、18 项任务，状态存本机</li>
-            </ol>
-            <div class="tbl"><table>
-              <tr><th>规则</th><th>判定逻辑</th><th>审计目的</th><th>人工介入点</th></tr>
-              <tr><td>波动阈值</td><td>|Δ| ÷ 上期 ≥ 15%</td><td>准确性、完整性初筛</td><td>阈值设定；上期为零</td></tr>
-              <tr><td>凭证断号</td><td>seq[i+1] − seq[i] &gt; 1</td><td>完整性：未入账凭证</td><td>缺号原因调查定性</td></tr>
-              <tr><td>大额交易</td><td>余额 ≥ 重要性水平</td><td>聚焦重大错报风险</td><td>重要性由项目组定</td></tr>
-              <tr><td>关联方</td><td>related_party ≠ ∅</td><td>关联交易识别与披露</td><td>交易实质人工判断</td></tr>
-            </table></div>
-            <p>边界情况单独设计：上期为零、金额为负、科目缺失、零命中、波动超过 500%。新增规则先填“模块设计卡”：目的、认定、输入、规则、输出、人工干预点、测试用例。每次运行生成 Run ID 和参数快照，可一键导出五文件运行包，满足 ISA 230 底稿和 ISA 220 质量管理的可追溯要求。全部计算在浏览器内存里完成，零网络请求。</p>
-            <h4>怎么验收</h4>
-            <p>“看起来合理”不算验收，逐项对账才算。新旧流程平行运行，对比总行数、总金额、异常数、人工发现但自动遗漏的异常、自动化新发现的异常、底稿完成用时。上线门槛：总金额与账面勾稽无未说明丢失；每条异常可追溯到原始数据；程序失败时不输出误导性结论；最终结论由人签字批准。</p>
-            <h4>进展与下一步</h4>
-            <p>v0.1 流水线跑通 → <b>v0.2 留痕补全（当前）</b> → 真实数据平行运行 → 本地部署模型作为 AI 候选层（L1：只出候选、不出结论，用于扫描件识别、合同条款提取、客户名称模糊匹配、中英泰异常描述初稿，并标明 AI 生成、人工修改和最终批准人）→ 函证、勾稽、账龄、三单匹配。待决事项：合伙人批准、硬件与模型选型、与人工的平行评测。</p>
-            <h4>商业化</h4>
-            <p>沉淀下来的积木：审计规则引擎、质量闸门、模块设计卡、留痕规范和方法论手册。它们可以直接复制给<b>中小会计师事务所</b>，交付形态是“3 天审计 AI Bootcamp → 本地化部署 → 陪跑”，数据始终留在事务所自己的电脑上。</p>
-          </article>
-        </details>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">B</span><span class="title">某国企人事部门：不换系统、不让模型碰钱，在原有 SaaS 上长出人事 Agent</span><span class="status mono">一期已交付</span></summary>
-          <article class="article">
-            <h4>背景与约束</h4>
-            <p>员工规模较大，薪资核算长期依赖 Excel 加人工核对。HR 熟悉每一条薪资规则，却说不清规则之间的关系：什么时候触发调薪、什么时候该停发、什么时候需要重新核算。约束：已有的人事 SaaS 不愿替换；薪酬数据高度敏感，AI 不能直接看明细。</p>
-            <h4>我的判断</h4>
-            <p>瓶颈不是模型，是“部落知识”。第一步不是上 AI，而是把只存在于 HR 脑子里的隐性规则显性化：流程画清楚了，系统自然就能搭出来。</p>
-            <h4>一期（已交付）</h4>
-            <p>和 HR 反复访谈，把“说不清的关系”一条条画成流程图，落成核算流程，并配套操作手册，让同事能自己排查常见问题。薪资核算从依赖个人经验，变成有据可查、可复用的流程。</p>
-            <h4>二期（方案设计中）</h4>
-            <p>不替换原有系统，在 SaaS 之上加一层：原有人事 SaaS → <b>数据治理网关</b>（字段分级、脱敏 token 化、权限继承、审计日志）→ 人事 Agent（意图识别后调用一期的薪资规则引擎、制度问答、异动监听）→ <b>人工审批门</b>（HR 复核通过后才写回 SaaS，驳回留痕）。</p>
-            <div class="tbl"><table>
-              <tr><th>数据类别</th><th>等级</th><th>模型可见性</th><th>处理方式</th></tr>
-              <tr><td>薪酬明细 / 银行账号</td><td>高敏</td><td>不可见</td><td>只在规则引擎内计算，结果经审批写回</td></tr>
-              <tr><td>姓名 / 工号</td><td>敏感</td><td>token 替换</td><td>网关内映射，写回时还原</td></tr>
-              <tr><td>考勤 / 异动记录</td><td>内部</td><td>最小必要字段</td><td>按需查询，按角色过滤</td></tr>
-              <tr><td>制度文件</td><td>内部</td><td>可见</td><td>进入知识库，回答附条款出处</td></tr>
-            </table></div>
-            <p>三条原则：<b>模型不算钱</b>（金额计算只走一期的确定性规则）、最小可见、不越权（Agent 权限继承 SaaS 角色）。</p>
-            <h4>怎么衡量</h4>
-            <p>不算“省了多少工时”，而是算“HR 同时能处理多少异动单”。二期指标待平行运行后填入真实数据。</p>
-            <h4>商业化</h4>
-            <p>沉淀下来的积木：隐性规则访谈法、数据定级表、治理网关设计、AI 面试评估模块（可接入招聘节点）。适合<b>规则多、数据敏感、不愿换系统</b>的企业：国企、集团公司、连锁企业的人事和财务部门。</p>
-          </article>
-        </details>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">C</span><span class="title">教培学管：让一位学管老师照顾更多学生，把判断留给老师</span><span class="status mono">搭建中</span></summary>
-          <article class="article">
-            <h4>背景与约束</h4>
-            <p>学管要为每个学生诊断薄弱点、定规划、跟进度，人均能覆盖的学生有限。错题散在作业本和照片里，没有对齐到知识点；规划靠个人经验。学生是未成年人，画像和错题数据按最小必要原则收集与授权。</p>
-            <h4>我的判断</h4>
-            <p>AI 的价值不是替老师做判断，而是把“需要老师判断的学生”找出来。知识点体系是地基：错题、规划、知识地图都挂在同一套知识点上。</p>
-            <h4>方案架构</h4>
-            <p>学生画像 + 错题拍照 → 题目识别、错因归类、对齐知识点 → <b>规划 Agent</b> 生成定制路径，每一步链接到知识点 → 学生知识地图（缺失、已复习一眼可见）→ 学管后台（进度看板、人工介入队列）。识别不确定、进度停滞的学生自动进入学管队列；老师的指导回写画像，下一轮规划随之调整。</p>
-            <h4>Agent 岗位卡</h4>
-            <p>职责：错题归因、生成定制规划。权限边界：只看画像与错题，不替老师做课程决定。升级给人：识别不确定、进度停滞。自主度 L2（AI 执行，人审核）。衡量指标：学管人均跟进学生数。</p>
-            <h4>下一步与商业化</h4>
-            <p>下一步是家长学情周报、课程与排课联动。这套“识别 → 规划 → 人工队列”的结构可以复制到<b>K12 培优、语言培训、职业教育</b>机构的学管和班主任岗位。</p>
-          </article>
-        </details>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">D</span><span class="title">制造业物流：一个岗位靠电话串起整条履约链，先拆清，再自动化</span><span class="status mono">诊断中</span></summary>
-          <article class="article">
-            <h4>背景</h4>
-            <p>一个岗位靠打电话在物流、销售、工厂之间传话：选物流报价、销售确认、确认到货车辆、通知工厂发货、到货控货、通知销售收款、通知物流放货、回收签收单据。重复、耗时、信息不及时。</p>
-            <h4>我的判断</h4>
-            <p>最该被 AI 替代的不是岗位，是“传话”。但不是每一步都能自动：<b>控货和放货涉及资金风险，必须由人来按</b>。人工控制点是架构的一部分，不是事后补丁。</p>
-            <h4>方案：把电话接力改成事件驱动的状态机</h4>
-            <div class="tbl"><table>
-              <tr><th>环节</th><th>执行方式</th></tr>
-              <tr><td>选物流</td><td>AI 比价，只出候选</td></tr>
-              <tr><td>报价汇总、通知发货、通知收款</td><td>自动</td></tr>
-              <tr><td>车辆确认</td><td>自动 + 回执</td></tr>
-              <tr><td>销售确认</td><td>人工</td></tr>
-              <tr><td>到货控货、到账后放货</td><td><b>人工门（资金风险）</b></td></tr>
-              <tr><td>签收回单</td><td>自动归档</td></tr>
-            </table></div>
-            <p>通知类动作由 ForgeOne 编排底座按事件推进。先用流程审计 Skill 的三因子评分（频率 + 规则确定性 + 人工代价，总分 ≥ 11 且确定性 ≥ 4 才进入自动化）选出最先自动化的两个步骤，其余进观察清单。</p>
-            <h4>怎么验收</h4>
-            <p>验收指标待与客户确认：单票串联耗时、电话次数、错漏发次数。</p>
-            <h4>商业化</h4>
-            <p>“岗位访谈 → 环节拆解 → 状态机 + 人工门”这套方法，适合所有靠人在部门之间传话的<b>外贸、制造、分销</b>企业，是中小企业最常见、也最容易见效的切入点。</p>
-          </article>
-        </details>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">E</span><span class="title">个体药店：技术难度不高，真正的工作量在确认人机分工</span><span class="status mono">已交付</span></summary>
-          <article class="article">
-            <h4>背景</h4>
-            <p>老板每天手写出入库记录，耗时且容易出错。没有技术背景，也从没想过流程可以被简化。</p>
-            <h4>我的判断与做法</h4>
-            <p>和老板一起梳理出入库场景，先判断“拍照记录”是否可行；再搭拍照即记录的小工具，照片自动识别商品名与数量，自动生成台账。技术难度不高，<b>真正的工作量在反复确认哪些信息必须人工核对</b>、整个流程怎么跑通。</p>
-            <h4>交付与结果</h4>
-            <p>交付的是工具 + 操作手册 + 教学视频，老板照着视频 3 分钟就能上手。每天花在出入库上的时间，从半小时降到几分钟。</p>
-            <h4>下一步与商业化</h4>
-            <p>下一条线是效期预警和补货建议。“拍照识别记账”已经成为一块可复用的积木，是<b>小微零售</b>（药店、便利店、茶叶店、五金店）进销存的低成本入口：小客户也用同一套方法，从一个点起步。</p>
-          </article>
-        </details>
-
-        <details class="note-item">
-          <summary class="note"><span class="date mono">F</span><span class="title">化工园区（序安 Process Sentinel）：驻场之前，先把尽调做扎实</span><span class="status mono">原型</span></summary>
-          <article class="article">
-            <p>这是基于公开资料（园区环评报告、官方通报、政策文件）做的 AI 可行性研究，不是客户委托项目。方案只读采集、不向控制系统下发任何指令；两个原型使用合成示意数据，并在界面上如实标注。完整方法论见 05「序安 Process Sentinel」和「笔记」里的同名文章。</p>
-          </article>
-        </details>
-
-        <h3>每个项目都会留下积木</h3>
-        <p>FDE 不是给每个客户写一次性的代码。做过的东西会变成下一个项目的积木，所以交付越做越快：</p>
-        <div class="tbl"><table>
-          <tr><th>积木</th><th>来自</th><th>可以用在</th></tr>
-          <tr><td>审计规则引擎 + 质量闸门 + 留痕规范</td><td>A 曼谷审计</td><td>会计师事务所、企业内审</td></tr>
-          <tr><td>隐性规则访谈法 + 数据定级表 + 治理网关</td><td>B 国企人事</td><td>任何规则多、数据敏感的部门</td></tr>
-          <tr><td>AI 面试评估模块</td><td>自研</td><td>人事业务面的招聘节点</td></tr>
-          <tr><td>流程审计 Skill（九问 + 三因子评分）</td><td>B、D 的诊断方法</td><td>每个新客户的第一周诊断</td></tr>
-          <tr><td>拍照识别记账</td><td>E 个体药店</td><td>小微零售进销存</td></tr>
-          <tr><td>ForgeOne 编排底座（决策门、检查点回滚、三层预算守卫）</td><td>自研</td><td>多环节审批、物流通知等流程编排</td></tr>
-        </table></div>
-        <p class="sign">收费方式可以向结果靠拢：成功标准在第一步就写下来，平行运行阶段按它验收。</p>
-
-        <h3>合作方式</h3>
-        <p>从一条业务线开始，验收通过再扩展：现场诊断 → 最小可用自动化 → 平行运行验收 → 带教交付。可以企业直接合作（驻场端到端负责一条业务线）、联合交付（合作方保留客户关系，我进场落地），或做方法论培训。</p>
-        <blockquote>先去现场，再写代码。给我一条最让团队头疼的业务线，从跟岗第一天开始。</blockquote>
-      </div>
-      <div class="tags"><span>FDE</span><span>流程自动化</span><span>多智能体</span><span>数据治理</span></div>
-      <p class="proj-contact mono">合作联系：18082950989（微信同号）· yuhaozhao531@gmail.com · 内容号"小鱼在创业"</p>
-    </div>
-  </div>
-
-  <div data-key="sentinel" data-title="序安 Process Sentinel" data-n="FDE 主线 · 02">
-    <div class="proj-detail">
-      <span class="stage mono">原型可演示</span>
-      <p>给贵阳息烽磷煤化工园区做的 AI 应用可行性研究——一个磷、煤、电、固废深度耦合的重工业系统。先把园区规划环评、生态环境局通报、省级政策文件这些一手资料查扎实，再谈技术怎么落地；定位是<b>只读采集、不接管 DCS 生产控制</b>，所有预测、预警、仿真结果只给工艺工程师做参考。</p>
-      <p style="margin-top:10px;">六个场景里已经做出四个可运行原型：「以渣定产」物料平衡仿真（按报告化学计量比做规则计算）、交椅山磷石膏渣库渗滤液早期预警、浮选滞后预测和磷酸铁沉淀两项方法论验证。另外两个工段没有可用的真实数据，先留白，等园区真实数据和授权到位。每个场景都在界面上写明了数据来源——渣库预警用的是依据真实事件时间线构造的合成示意数据，方法论验证用的是公开数据集，都不是息烽园区的真实数据。</p>
-      <div class="tags"><span>重工业</span><span>可行性研究</span><span>只读辅助</span><span>Next.js + FastAPI</span></div>
-      <a class="demo-link" href="http://47.107.29.95:3080" target="_blank" rel="noopener">查看演示 ↗</a>
-      <p class="demo-note">完整方法论见「笔记」里的《序安 Process Sentinel：重工业场景的 AI 可行性研究方法论》</p>
-    </div>
-  </div>
-
-  <div data-key="polaris" data-title="极星 AI 训练营" data-n="教学与训练 · 04">
-    <div class="proj-detail">
-      <span class="stage mono">已上线</span>
-      <p>复刻自 Polaris ML/AI Training 的中文版 AI/ML 学习平台：7 个训练营、25 个实战项目、13 个学习主题，覆盖机器学习基础到 AI 智能体，还做了账号系统和定价页。前端 React + Vite + Tailwind，后端 Express + JWT，账号和学习进度持久化在 Postgres。</p>
-      <div class="tags"><span>AI/ML 课程</span><span>React</span><span>已上线</span></div>
-      <a class="demo-link" href="https://polaris-cn.onrender.com" target="_blank" rel="noopener">查看网站 ↗</a>
-      <p class="demo-note">Render 免费套餐，长时间没人访问会休眠，第一次打开可能要等几十秒</p>
-    </div>
-  </div>
-
-  <div data-key="direction" data-title="方向探索" data-n="产品实验 · 07">
-    <div class="proj-detail">
-      <span class="stage mono">已上线</span>
-      <p>写给刚考完高考的大一新生：不是 MBTI 测试，不给你贴标签，而是把专业、城市、大学四年怎么过这些问题一步步问清楚，最后生成一份方向分析报告。用的是 DeepSeek API，Key 只存在你自己浏览器里。单文件网页，打开就能用。</p>
-      <div class="tags"><span>DeepSeek</span><span>生涯规划</span><span>已上线</span></div>
-      <a class="demo-link" href="https://yuhaozhao531-oss.github.io/gaokao-direction/" target="_blank" rel="noopener">打开工具 ↗</a>
-    </div>
-  </div>
-
-  <div data-key="interview" data-title="模拟面试" data-n="产品实验 · 08">
-    <div class="proj-detail">
-      <span class="stage mono">本地原型</span>
-      <p>从一个粘贴材料就能生成结构化面试题的轻量工具，迭代成了多用户平台：账号系统、简历解析、结构化 / 半结构化 / 压力面试三种模式、五维度打分报告。数字人面试官还在实验——语音合成链路已经用真实调用跑通，但视频画面渲染没做完，启用后暂时只有声音、看不到人。</p>
-      <div class="tags"><span>AI 面试官</span><span>本地部署</span><span>实验性</span></div>
-    </div>
-  </div>
-
-  <div data-key="her" data-title="HER" data-n="产品实验 · 09">
-    <div class="proj-detail">
-      <span class="stage mono">已上线</span>
-      <p>「每一种人生，都值得被看见」——一个记录女性人生选择的故事社区：全职妈妈、创业者、转行者、照顾者、退休再出发……不评判哪条路更好，只让更多人看见人生原来有这么多种走法。有故事投稿、按人生路径浏览、感悟、讨论区和求助墙，投稿经后台审核后发布。前端纯静态页，后端 Node.js，部署在自己的云服务器上。</p>
-      <div class="tags"><span>内容社区</span><span>投稿审核</span><span>已上线</span></div>
-      <a class="demo-link" href="http://47.107.29.95:8090/" target="_blank" rel="noopener">查看网站 ↗</a>
-    </div>
-  </div>
-
-  <div data-key="notes" data-title="笔记" data-n="LOG">
-    <p class="note-foot mono" style="margin:0 0 10px;">点标题展开全文 ↓</p>
-    <details class="note-item">
-      <summary class="note"><span class="date mono">2026.09</span><span class="title">从数字员工到数字组织：读完麦肯锡的七条 AI 真相，我给自己提了四个问题</span><span class="status mono">约 8 分钟</span></summary>
-      <article class="article">
+<h3>每个项目都会留下积木</h3>
+<p>FDE 不是给每个客户写一次性的代码。做过的东西会变成下一个项目的积木，所以交付越做越快：</p>
+<div class="tbl"><table>
+<tr><th>积木</th><th>来自</th><th>可以用在</th></tr>
+<tr><td>审计规则引擎 + 质量闸门 + 留痕规范</td><td>A 曼谷审计</td><td>会计师事务所、企业内审</td></tr>
+<tr><td>隐性规则访谈法 + 数据定级表 + 治理网关</td><td>B 国企人事</td><td>任何规则多、数据敏感的部门</td></tr>
+<tr><td>AI 面试评估模块</td><td>自研</td><td>人事业务面的招聘节点</td></tr>
+<tr><td>流程审计 Skill（九问 + 三因子评分）</td><td>B、D 的诊断方法</td><td>每个新客户的第一周诊断</td></tr>
+<tr><td>拍照识别记账</td><td>E 个体药店</td><td>小微零售进销存</td></tr>
+<tr><td>ForgeOne 编排底座（决策门、检查点回滚、三层预算守卫）</td><td>自研</td><td>多环节审批、物流通知等流程编排</td></tr>
+</table></div>
+<p class="sign">收费方式可以向结果靠拢：成功标准在第一步就写下来，平行运行阶段按它验收。</p>
+<h3>合作方式</h3>
+<p>从一条业务线开始，验收通过再扩展：现场诊断 → 最小可用自动化 → 平行运行验收 → 带教交付。可以企业直接合作（驻场端到端负责一条业务线）、联合交付（合作方保留客户关系，我进场落地），或做方法论培训。</p>
+<blockquote>先去现场，再写代码。给我一条最让团队头疼的业务线，从跟岗第一天开始。</blockquote>
+</div>
+<div class="tags"><span>FDE</span><span>流程自动化</span><span>多智能体</span><span>数据治理</span></div>
+<p class="proj-contact mono">合作联系：18082950989（微信同号）· yuhaozhao531@gmail.com · 内容号"小鱼在创业"</p>
+</div>
+</div>
+<div data-key="sentinel" data-n="FDE 主线 · 02" data-title="序安 Process Sentinel">
+<div class="proj-detail">
+<span class="stage mono">原型可演示</span>
+<p>给贵阳息烽磷煤化工园区做的 AI 应用可行性研究——一个磷、煤、电、固废深度耦合的重工业系统。先把园区规划环评、生态环境局通报、省级政策文件这些一手资料查扎实，再谈技术怎么落地；定位是<b>只读采集、不接管 DCS 生产控制</b>，所有预测、预警、仿真结果只给工艺工程师做参考。</p>
+<p style="margin-top:10px;">六个场景里已经做出四个可运行原型：「以渣定产」物料平衡仿真（按报告化学计量比做规则计算）、交椅山磷石膏渣库渗滤液早期预警、浮选滞后预测和磷酸铁沉淀两项方法论验证。另外两个工段没有可用的真实数据，先留白，等园区真实数据和授权到位。每个场景都在界面上写明了数据来源——渣库预警用的是依据真实事件时间线构造的合成示意数据，方法论验证用的是公开数据集，都不是息烽园区的真实数据。</p>
+<div class="tags"><span>重工业</span><span>可行性研究</span><span>只读辅助</span><span>Next.js + FastAPI</span></div>
+<a class="demo-link" href="http://47.107.29.95:3080" rel="noopener" target="_blank">查看演示 ↗</a>
+<p class="demo-note">完整方法论见「笔记」里的《序安 Process Sentinel：重工业场景的 AI 可行性研究方法论》</p>
+</div>
+</div>
+<div data-key="polaris" data-n="教学与训练 · 04" data-title="极星 AI 训练营">
+<div class="proj-detail">
+<span class="stage mono">已上线</span>
+<p>复刻自 Polaris ML/AI Training 的中文版 AI/ML 学习平台：7 个训练营、25 个实战项目、13 个学习主题，覆盖机器学习基础到 AI 智能体，还做了账号系统和定价页。前端 React + Vite + Tailwind，后端 Express + JWT，账号和学习进度持久化在 Postgres。</p>
+<div class="tags"><span>AI/ML 课程</span><span>React</span><span>已上线</span></div>
+<a class="demo-link" href="https://polaris-cn.onrender.com" rel="noopener" target="_blank">查看网站 ↗</a>
+<p class="demo-note">Render 免费套餐，长时间没人访问会休眠，第一次打开可能要等几十秒</p>
+</div>
+</div>
+<div data-key="direction" data-n="产品实验 · 07" data-title="方向探索">
+<div class="proj-detail">
+<span class="stage mono">已上线</span>
+<p>写给刚考完高考的大一新生：不是 MBTI 测试，不给你贴标签，而是把专业、城市、大学四年怎么过这些问题一步步问清楚，最后生成一份方向分析报告。用的是 DeepSeek API，Key 只存在你自己浏览器里。单文件网页，打开就能用。</p>
+<div class="tags"><span>DeepSeek</span><span>生涯规划</span><span>已上线</span></div>
+<a class="demo-link" href="https://yuhaozhao531-oss.github.io/gaokao-direction/" rel="noopener" target="_blank">打开工具 ↗</a>
+</div>
+</div>
+<div data-key="interview" data-n="产品实验 · 08" data-title="模拟面试">
+<div class="proj-detail">
+<span class="stage mono">本地原型</span>
+<p>从一个粘贴材料就能生成结构化面试题的轻量工具，迭代成了多用户平台：账号系统、简历解析、结构化 / 半结构化 / 压力面试三种模式、五维度打分报告。数字人面试官还在实验——语音合成链路已经用真实调用跑通，但视频画面渲染没做完，启用后暂时只有声音、看不到人。</p>
+<div class="tags"><span>AI 面试官</span><span>本地部署</span><span>实验性</span></div>
+</div>
+</div>
+<div data-key="her" data-n="产品实验 · 09" data-title="HER">
+<div class="proj-detail">
+<span class="stage mono">已上线</span>
+<p>「每一种人生，都值得被看见」——一个记录女性人生选择的故事社区：全职妈妈、创业者、转行者、照顾者、退休再出发……不评判哪条路更好，只让更多人看见人生原来有这么多种走法。有故事投稿、按人生路径浏览、感悟、讨论区和求助墙，投稿经后台审核后发布。前端纯静态页，后端 Node.js，部署在自己的云服务器上。</p>
+<div class="tags"><span>内容社区</span><span>投稿审核</span><span>已上线</span></div>
+<a class="demo-link" href="http://47.107.29.95:8090/" rel="noopener" target="_blank">查看网站 ↗</a>
+</div>
+</div>
+<div data-key="notes" data-n="LOG" data-title="笔记">
+<p class="note-foot mono" style="margin:0 0 10px;">Open Path　·　2026 年 12 月</p>
+<div class="list-group"><h3>企业 AI / FDE 工程实践</h3><span class="mono">5 篇</span></div>
+<details class="note-item" data-entry="evals">
+<summary class="note"><span class="date mono">12.21</span><span class="title">从 Roadmaps 到 Evals：一个 FDE 对企业 AI 落地的思考</span><span class="status mono">约 14 分钟</span></summary>
+<article class="article"><p>这几天在看三份东西：</p>
+<ul><li>Elad Gil 的年末长文《AI 10X acceleration in 2027》</li>
+<li>麦肯锡 2026 年 8 月的报告《The state of AI in 2026: On the road to ROI》</li>
+<li>Anthropic 的《Demystifying evals for AI agents》</li>
+</ul><p>三份材料分别来自投资、商业和工程视角，本来是分开读的，但读着读着，发现它们似乎都指向了一个我在做 FDE（Forward Deployed Engineer）时经常遇到的问题：</p>
+<blockquote>为什么 AI 能够显著提升个人生产力，却很难同等程度地转化为企业生产力？</blockquote>
+<p>在实际业务交付中，模型能力、工程实现、行业知识、成本控制和业务价值之间，并没有一条天然打通的路径。</p>
+<p>而 Evals（评测），可能是理解和解决这个问题的重要切入点。</p>
+<p>最近结合手头的项目，对这件事有了一些新的思考，打算整理成几篇连续的文章。</p>
+<p>这一篇先聊聊 Evals 在企业 AI 落地中的价值。</p>
+<h3>01 读到半句话，停下来想了很久</h3>
+<p>Elad Gil 那篇文章很长，聊了数学、生物制药、网络安全、对冲基金等二十多个话题。</p>
+<p>大部分内容我都当行业观察在看，唯独读到「为智能体时代重构企业」那一节时，他顺手抛出了半句：</p>
+<blockquote>Move to evals vs roadmaps?<br>从路线图转向评测？</blockquote>
+<p>原文里并没有展开，但我停下来想了挺久。</p>
+<p>一方面是最近正好对照着看麦肯锡那份 2026 年的调研报告。</p>
+<p>里面有一组很值得关注的数字：大约八成受访者认为 AI 提高了个人效率，但报告中提到 AI 对企业利润（EBIT）产生影响的比例只有 37%，和前一年差不多。</p>
+<p>个人生产力的提升，并没有那么顺畅地转化为企业层面的经营收益。</p>
+<p>这和我在实际工作中的体感很像。</p>
+<p>平时用 AI 写代码、整理资料、研究问题，效率提升是非常明显的。但真正把 AI 接入企业业务流程时，面对的却是另一套问题。</p>
+<p>Demo 跑通很快，功能实现也越来越快。</p>
+<p>但当系统需要面对真实业务数据、处理各种边界情况、承担实际商业责任，并且长期稳定运行时，事情就没有那么简单了。</p>
+<p>业务方关心的不是模型有多强，也不是用了多少个 Agent，而是结果是否可靠、成本是否可控、流程是否真的得到了改善。</p>
+<p>模型能力的提升，并不会自动转化为业务价值。</p>
+<p>从能力到价值，中间还有大量的工程和业务问题需要解决。</p>
+<p>这也是 FDE 工作中很重要的一部分。</p>
+<h3>02 当模型成为变量，产品开发的重心也在变化</h3>
+<p>传统软件开发中，我们通常先明确需求、制定路线图，再进行功能实现和测试。</p>
+<p>对于确定性的业务逻辑，只要输入和运行条件一致，程序通常就能够给出一致的结果。</p>
+<p>但在 Agent 系统中，情况发生了变化。</p>
+<p>模型需要根据任务自主决策、调用工具、处理上下文，并根据中间结果调整后续行为。</p>
+<p>同一个任务运行多次，执行路径可能不同，结果也可能存在差异。</p>
+<p>修改提示词、调整工具定义、改变上下文组织方式，甚至只是升级底层模型，都可能对原有能力产生影响。</p>
+<p>而这种影响并不总是显性的。</p>
+<p>Anthropic 在《Demystifying evals for AI agents》中提到，如果缺乏可靠的评测体系，团队很容易陷入被动救火的循环：问题在上线之后才被发现，修复一个问题，又可能引入新的问题。</p>
+<p>这也是 Agent 系统与传统确定性软件在工程实践中的一个重要区别。</p>
+<p>传统的软件测试仍然重要，但仅仅验证功能是否正常运行，已经不足以覆盖整个 Agent 系统的可靠性问题。</p>
+<p>我们还需要关注任务完成质量、多次运行的一致性、工具调用的合理性、能力回退、异常处理，以及完成任务所需要的成本。</p>
+<p>回头再看 Elad Gil 那句「Move to evals vs roadmaps?」，我更倾向于把它理解为产品开发重心的一种变化，而不是简单地用 Evals 取代 Roadmaps。</p>
+<p>路线图回答的是：我们接下来要实现什么？</p>
+<p>评测回答的是：我们如何知道实现的东西真正达到了目标？</p>
+<p>在模型能力快速迭代的背景下，具体的技术实现可能越来越不稳定。</p>
+<p>今天需要复杂工程才能解决的问题，几个月后可能就变成了模型的原生能力。今天选择的技术架构，未来也可能需要重新调整。</p>
+<p>但业务对于结果的要求，通常不会以同样的速度变化。</p>
+<p>因此，相比过早锁定某一种实现方式，我认为更值得投入的是明确业务目标，并建立能够持续衡量这些目标的评测体系。</p>
+<blockquote>模型、工具和架构都是变量，业务成功的标准应该成为相对稳定的锚点。</blockquote>
+<h3>03 Evals 是业务与工程之间的一种接口</h3>
+<p>看 Anthropic 那篇文章时，有一个部分让我印象很深。</p>
+<p>文章将智能体评测中的评分者（Graders）分为三类：</p>
+<ul><li>Code-based Graders：基于代码的评分者</li>
+<li>Model-based Graders：基于模型的评分者</li>
+<li>Human Graders：人工评分者</li>
+</ul><p>从工程角度看，这三类评分者对应着不同的判断机制。</p>
+<p>但结合企业 AI 落地的实际情况，我觉得它们背后还有一个更值得关注的问题：</p>
+<p>企业究竟如何将业务知识转化为机器能够理解、执行和验证的标准？</p>
+<p>拿我自己正在做的自动报价系统来说。</p>
+<p>一个看似简单的报价流程，背后实际上涉及客户需求理解、信息提取、行业知识、业务规则、数据结构、价格计算以及特殊情况处理等多个环节。</p>
+<p>这些环节并不适合全部使用同一种技术方案，也不适合全部使用同一种评测方式。</p>
+<p><b>Code-based：能够确定性验证的部分</b></p>
+<p>例如价格计算、单位换算、字段完整性，以及是否符合已经明确的业务规则。</p>
+<p>对于这类问题，应该尽可能使用确定性的代码进行验证，而不是让模型承担本来可以通过程序准确完成的判断。</p>
+<p>这样不仅能够提高可靠性，也能够降低不必要的推理成本。</p>
+<p><b>Model-based：难以完全规则化的部分</b></p>
+<p>例如是否正确理解了客户需求、是否遗漏了隐含条件、对非结构化信息的理解是否合理。</p>
+<p>这些问题很难完全通过传统规则进行描述，可以考虑让模型依据明确的评分标准进行判断。</p>
+<p>但模型评分器本身也不是天然可靠的。</p>
+<p>它同样需要通过真实案例和人工判断进行校准，否则只是把一个模型的判断问题转移给了另一个模型。</p>
+<p><b>Human：需要行业经验和专业判断的部分</b></p>
+<p>例如报价是否符合行业实际、特殊工艺是否考虑周全、某些边界情况下的处理方式是否合理。</p>
+<p>这些问题往往需要真正理解行业的人参与。</p>
+<p>尤其是在中小微企业中，大量业务知识并不存在于完整的文档或者标准化数据库里，而是存在于从业者长期积累的经验中。</p>
+<p>这些经验，恰恰可能是 AI 系统能否真正产生业务价值的关键。</p>
+<p>三种评分方式并不是相互替代的关系，也不是每个任务都必须同时使用三种方式。</p>
+<p>关键在于根据任务性质、错误风险和成本，选择合适的判断机制。</p>
+<h3>04 FDE 的价值：将行业经验转化为工程资产</h3>
+<p>在做企业 AI 落地的过程中，我越来越明显地感受到技术知识与行业知识之间存在的鸿沟。</p>
+<p>光靠懂技术的人不行。</p>
+<p>技术人员可以搭建系统、设计架构、优化模型调用、控制推理成本，但如果没有行业里的行家介入，做出来的东西很难真正达到业务标准。</p>
+<p>光靠行家自己也不行。</p>
+<p>很多在业务方眼里看似简单的功能，背后涉及数据结构、规则拆解、系统设计和异常处理，并不是直接告诉 AI 就能够解决的。</p>
+<p>更现实的问题是，业务方有时候知道什么结果是对的，却很难完整地描述为什么是对的。</p>
+<p>这就需要有人在业务与工程之间完成翻译。</p>
+<p>理解业务方真正想解决的问题，识别其中的确定性与不确定性，将行业经验拆解成数据、规则、案例和评测标准，再选择合适的技术方案进行实现。</p>
+<p>我认为，这也是 FDE 在企业 AI 落地中很重要的价值。</p>
+<p>而 Evals 为这种协作提供了一种具体的载体。</p>
+<p>理想情况下，行业专家提供真实案例、经验和判断标准；工程人员将能够明确表达的部分转化为确定性规则和自动化评测；模型承担难以完全规则化的判断；人工则持续参与复杂案例的处理和评测体系的校准。</p>
+<p>随着系统不断运行，新的业务案例和失败样本也可以进一步沉淀为评测资产。</p>
+<p>这个过程并不是简单地让 AI 模仿一个行业专家，而是逐渐将专家的经验转化为可以被复用、验证和持续迭代的工程资产。</p>
+<p>建设 Evals 的过程，本身也是企业隐性知识显性化的过程。</p>
+<p>从长期来看，企业积累下来的不应该只是一个依赖某个模型的 AI 工具，而应该是一套属于自己的业务知识、数据资产、评测标准和反馈机制。</p>
+<p>模型可以不断升级，底层技术可以不断替换，但这些与业务紧密相关的资产能够持续积累。</p>
+<p>这可能也是中小微企业在 AI 时代值得重视的一种能力。</p>
+<h3>05 中小微企业需要的不是无限的智能，而是可控的智能</h3>
+<p>最近看到一个很有意思的例子，是游戏主播 xQc。</p>
+<p>他在直播中通过同时调动大量 AI 智能体、不断下达指令和消耗 token，在缺乏传统编程经验的情况下，也能做出可以玩的游戏 Demo。</p>
+<p>看直播的时候确实很过瘾。</p>
+<p>这让我看到 AI 正在将创造的门槛降低到一个以前很难想象的程度。</p>
+<p>但如果把这种方式直接搬到真实的商业场景里，问题就来了。</p>
+<p>中小微企业既没有无限的 token 预算，也很难承受无人兜底的随机错误。</p>
+<p>一个游戏 Demo 做错了，可以重新生成。</p>
+<p>但一份涉及真实交易的报价做错了，可能直接影响利润、客户信任以及后续的业务流程。</p>
+<p>所以在企业 AI 落地中，我并不认为模型越强、Agent 越多、自动化程度越高，系统就一定越好。</p>
+<p>真正需要考虑的是业务收益与系统成本之间的平衡。</p>
+<p>一个 Agent 系统，除了任务成功率之外，还应该关注：</p>
+<ul><li>关键业务错误率</li>
+<li>多次运行的结果一致性</li>
+<li>单次成功任务的综合成本</li>
+<li>人工介入率</li>
+<li>任务完成时间</li>
+<li>异常情况下的处理能力</li>
+<li>模型升级后的能力回退</li>
+</ul><p>这些指标不一定都需要在项目初期建立，但它们能够帮助我们更全面地理解一个系统的实际表现。</p>
+<p>尤其是成本。</p>
+<p>一次模型调用的价格，并不等于完成一次业务任务的真实成本。</p>
+<p>重试、额外的工具调用、人工审核、错误返工以及后续维护，都可能影响最终的 ROI。</p>
+<p>因此，有时候使用确定性代码比使用模型更合适，有时候保留人工审核比追求全自动化更合理，有时候一个能力稍弱但更加稳定的方案，反而更符合企业的实际需求。</p>
+<p>技术方案的选择，最终还是应该回到业务目标本身。</p>
+<p>企业需要的不是无限的智能，而是在可接受的成本和风险下，持续创造业务价值的智能。</p>
+<h3>06 有了 AI 之后，我反而重新认识了学习的重要性</h3>
+<p>这段时间的实践，也改变了我自己之前的一个想法。</p>
+<p>以前我也会想，既然 AI 的能力还在不断增长，那么我们是否还有必要投入大量时间去理解一些底层知识？</p>
+<p>但真正深度使用之后，我反而越来越觉得有必要。</p>
+<p>因为当实现的门槛不断降低时，定义问题、选择方案和判断结果的能力就变得更加重要。</p>
+<p>如果不了解相关知识，就很难判断 AI 给出的方案是否合理，也很难识别系统的能力边界，更不用说设计有效的评测标准。</p>
+<p>而且不能因为未来模型会继续迭代，就放弃现在的学习。</p>
+<p>模型能力的成长，并不会自动转化为人的判断能力。</p>
+<p>更有意思的是，真正围绕业务问题展开学习之后，接触到的往往不是单一方向的知识。</p>
+<p>一个企业 AI 项目，可能同时涉及软件工程、数据结构、模型原理、行业知识、商业逻辑，甚至组织管理。</p>
+<p>顺着实际问题不断往下走，会逐渐发现不同领域之间的联系。</p>
+<p>这也是我很喜欢 FDE 这类工作的一个原因。</p>
+<p>它很难被局限在某一个单独的技术领域里，需要不断进入新的业务场景，理解新的问题，并将不同领域的知识连接起来。</p>
+<p>我现在的体会是，人还是要回归学习。</p>
+<p>不需要在每个领域都做到精通，但至少要对相关知识有体系化的理解，知道基本原理、适用边界以及不同方法之间的取舍。</p>
+<p>这样不仅能够在需要的时候快速上手，更重要的是，能够判断 AI 交出来的东西到底靠不靠谱。</p>
+<p>过去，学习是为了获得解决问题的能力。</p>
+<p>现在，学习同样是为了获得定义问题、判断结果和建立标准的能力。</p>
+<blockquote>AI 降低了执行的门槛，但没有消除判断的门槛。</blockquote>
+<h3>07 从模型能力到业务 ROI</h3>
+<p>重新把这三份材料放在一起看，我觉得它们之间存在一条很有意思的逻辑链。</p>
+<p>麦肯锡报告揭示了个人生产力与企业经营收益之间仍然存在距离。</p>
+<p>Elad Gil 提出了智能体时代企业开发方式可能发生的变化。</p>
+<p>Anthropic 则从工程角度，提供了一套关于如何评估智能体表现的实践框架。</p>
+<p>而站在 FDE 的视角，我更关注的是如何将这些东西连接起来。</p>
+<p>如何将业务需求转化为可验证的目标？</p>
+<p>如何选择合适的工程实现？</p>
+<p>如何衡量 AI 系统的可靠性和成本？</p>
+<p>如何让系统在交付之后，仍然能够随着业务变化和模型迭代持续改进？</p>
+<p>当然，Evals 并不能解决企业 AI 落地中的所有问题。</p>
+<p>业务流程重构、组织协作、数据质量、实施成本以及商业模式，同样会影响最终的 ROI。</p>
+<p>但我认为，Evals 是其中一个非常重要的基础设施。</p>
+<p>因为如果我们连系统是否真正完成了任务、完成质量如何、付出了多少成本都无法衡量，那么持续优化和商业价值的验证也就很难建立起来。</p>
+<p>Evals 不只是 AI 系统的测试机制，也是连接业务需求、工程实现与商业价值的一种接口。</p>
+<p>它让企业 AI 落地从「感觉不错」，逐渐走向「可验证、敢交付、算得清账」。</p>
+<h3>写在最后</h3>
+<p>最近还在结合手头的项目，进一步研究 Anthropic 的《Demystifying evals for AI agents》。</p>
+<p>里面关于任务（Task）、多次试跑（Trial）、执行轨迹（Transcript）、最终结果（Outcome），以及不同评分机制的设计，都有不少值得结合实际业务进一步讨论的地方。</p>
+<p>下一篇，我打算从工程实践的角度，聊聊如何设计一套 Agent 评测体系，以及如何将这些方法应用到具体的企业业务场景中。</p>
+<p>相比单纯追踪模型能力又提升了多少，我现在更关注的是：</p>
+<p>当模型能力不断增长，我们如何建立一套机制，让这些能力持续、可靠、经济地转化为真实的业务价值？</p>
+<p>这也是我认为 FDE 值得长期研究的问题。</p>
+<p>如果你也在做企业 AI 落地、Agent 工程或者 Evals，欢迎交流。</p>
+<p><b>参考阅读</b></p>
+<ol><li>Elad Gil —《AI 10X acceleration in 2027》</li>
+<li>McKinsey —《The state of AI in 2026: On the road to ROI》</li>
+<li>Anthropic —《Demystifying evals for AI agents》</li></ol><hr><a class="related" href="#estimate">项目 · 装修报价工作台 <span aria-hidden="true">→</span></a><a class="related" href="#dispatch">互动 · 发货计价评测 <span aria-hidden="true">→</span></a></article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">2026.08</span><span class="title">企业 AI 落地（1）：别急着教员工用 AI，先想想"翻译"这件事</span><span class="status mono">约 6 分钟</span></summary>
+<article class="article">
+<blockquote>AI落地的关键，不是"教人用工具"，而是"把业务翻译成AI能执行的工作流"。这需要的是流程架构师，不是工具操作员。<br/>—— 企业AI落地方法论 · 合集第一篇</blockquote>
+<hr/>
+<h3>一个真实困境</h3>
+<p>"我们研究AI半年了，领导也很重视，但就是不知道从哪里开始。"</p>
+<p>这是过去两年我在和各种企业打交道时，听到最多的一句话。</p>
+<p>企业面临的不是技术焦虑，是决策焦虑——信息太多、场景太多、选择太多，反而不知道先做什么。我见过太多企业花几个月做调研、写PPT、开评审会，最后一个场景都没落地。</p>
+<p><b>真正的难题不是"AI能做什么"，而是"我该从哪里开始做"。</b></p>
+<p>而在回答这个问题之前，我想先讲几段真实的经历。它们共同指向一个结论：AI落地的第一道坎，从来不是技术。</p>
+<hr/>
+<h3>我帮他们做了什么</h3>
+<p>过去一段时间，我在做一件具体的事：驻扎在客户现场，帮他们从日常工作中找到可以用AI提效的环节，然后真正落地到使用。</p>
+<p>以下是几个真实的案例。</p>
+<h4>案例一：药店老板的出入库</h4>
+<p>一位药店老板，每天花大量时间手写出入库记录。我问他：能不能拍照？他眼睛一亮：可以。</p>
+<p>于是我给他做了一个工具——拍照就能记录，照片自动识别商品名和数量，自动生成台账。他现在每天花在出入库上的时间，从半小时降到了几分钟。</p>
+<p><b>技术难度：极低。但我花了很长时间和他一起梳理：哪些环节可以合并，哪些信息必须人工确认，整个流程怎么跑通。</b></p>
+<h4>案例二：国企人事薪资管理系统</h4>
+<p>一家国企，员工很多，薪资核算靠Excel表格+人工核对。HR同事对每一条薪资规则都清楚，但说不清规则之间的关系——什么时候触发调薪、什么时候该停发、什么时候需要重新核算。</p>
+<p>我和她一起，把这些"说不清的关系"一条一条画了出来。画完之后，系统就自然长出来了。</p>
+<p><b>技术难度：中等。但最大的工作量，是和她反复沟通，把她脑子里的隐性逻辑显性化。</b></p>
+<h4>案例三：配套的操作手册和视频教程</h4>
+<p>系统做完之后，我发现光有系统还不够——使用者的习惯不会自动改变。</p>
+<p>于是我给每个系统都配套了操作手册和使用视频。药店老板照着视频，三分钟学会；国企同事拿着手册，可以自主排查常见问题。</p>
+<p><b>交付物不是一份PPT，是一套有人用的系统。</b></p>
+<h4>案例四：涉及核心保密数据的系统搭建</h4>
+<p>有一类企业数据——员工薪酬明细、核心配方、经营利润——碰都不能碰公网。</p>
+<p>我的做法是：用AI辅助搭建一套内部系统，数据全程不出局域网。AI负责写代码、搭架构、调逻辑，人负责定义规则和验收结果。最终交付的是一个跑在内网的独立系统，既能用AI的能力，又不触碰数据安全红线。</p>
+<p><b>技术难度：中高。关键不是能不能做，而是搞清楚"哪些事交给AI，哪些事必须人来把控"。</b></p>
+<h4>案例五：多智能体协作处理复杂任务</h4>
+<p>有些业务不是单一工具能解决的——比如一个审批流程涉及数据提取、规则校验、风险预警、报告生成四个环节，每个环节的输入输出都不同。</p>
+<p>我用自研的多智能体执行系统（ForgeOne），把每个环节交给一个专门的"智能体"处理，它们之间自动传递数据、协同工作。人只需要定义每个环节的规则，系统自己跑通整条链路。</p>
+<p><b>技术难度：高。但核心工作量不在写代码，在于拆解业务：每个环节的输入是什么、输出该交给谁、异常怎么回退。</b></p>
+<h4>案例六：AI无法替代的人工环节</h4>
+<p>不是所有工作都适合用AI。有些环节必须人来做——面对面沟通、需要判断力的决策、涉及信任关系的场景。</p>
+<p>我的做法是：把AI能做的全部自动化，剩下必须人做的部分，设计成标准化的工作流。每一步谁做、做什么、做完交给谁，流程图上画得清清楚楚。</p>
+<p><b>技术难度：低。但价值极高——员工终于知道自己该干什么、什么时候干、干完交给谁。</b></p>
+<h4>案例七：培训核心员工用AI提质增效</h4>
+<p>系统做完了，员工不会用，等于白做。</p>
+<p>我的做法不是开一场培训会就完了，而是先找到3-5个"种子用户"——他们本身业务熟练、对新工具有好奇心——手把手教他们用AI处理日常工作。等他们用出效果了，再由他们去带动其他人。</p>
+<p><b>关键心得：培训不是教功能，是教"什么时候该想到用AI"。功能会忘，但思维方式不会。</b></p>
+<hr/>
+<h3>落地的真实难点</h3>
+<p>做完这些案例之后，我对"AI落地难"这件事有了不一样的理解。</p>
+<p>很多人以为难点在于：不知道怎么用AI、哪个AI工具更好、Prompt怎么写。</p>
+<p><b>但真正卡住的环节，从来不是这些。</b></p>
+<h4>难点一：从工作中找到可以用AI提效的环节</h4>
+<p>客户知道自己在做什么，但说不清哪些环节可以合并、可以省略、可以自动化。</p>
+<p>药店老板知道出入库怎么记，但从来没想过"拍照就能记"这件事。国企HR知道薪资怎么算，但从来没梳理过"人员流转"和"薪资核算"之间的触发关系。</p>
+<p><b>帮她画清楚工作地图，才是真正的价值。</b></p>
+<h4>难点二：真正落地到使用</h4>
+<p>做一个能跑通的概念验证不难，但让人真正用起来、用得顺手、出了问题知道怎么处理——这才是挑战。</p>
+<p>使用者的习惯不会自动改变。系统上线≠落地成功。</p>
+<h4>难点三：沟通成本和环节设计</h4>
+<p>每个客户的业务流程都是独一无二的。标准化的SaaS解决不了的问题，往往在于环节之间的逻辑关联。</p>
+<p>一件事触发另一件事，另一件事的结果又影响第三件事——这种事务之间的关联，才是设计的核心。</p>
+<hr/>
+<h3>三个核心认知</h3>
+<p>做了这么多案例之后，我提炼出三个认知。它们是我做这件事的底层逻辑，也解释了为什么"教人用AI"这条路走不通。</p>
+<h4>认知一："翻译"比"使用"重要</h4>
+<p>大部分企业培训AI，是在教员工学AI的语法——怎么提问、怎么描述需求、怎么写Prompt。</p>
+<p>但我做的正好相反：<b>不是让人学会AI的语言，而是让AI学会业务的语言。</b></p>
+<p>把"记出入库"翻译成"拍照→识别→生成台账"，把"算薪资"翻译成"人员变动→触发调薪→重新核算"。AI听得懂的不是业务，是我翻译过去的动作链。</p>
+<p>所以问题的关键从来不在于员工"会不会问"，而在于有没有人把业务翻译成AI能执行的东西。</p>
+<h4>认知二："设计"比"操作"重要</h4>
+<p>企业里不缺会点按钮的人，缺的是能设计"别人怎么点按钮"的人。</p>
+<p>当你把业务拆成流程、把流程配成规则、把规则封装成员工不用动脑就能照做的指南——员工不再是操作员，而是流程的受益者。他们不需要记住每一件事怎么做，只需要按照设计好的工作流执行。</p>
+<p><b>做AI落地，我卖的不是工具，是"别人怎么用工具"这件事的设计。</b></p>
+<h4>认知三："赋能"比"替代"重要</h4>
+<p>很多人担心AI会取代员工——这不是我的视角。</p>
+<p>我做的是让AI把重复、繁琐、易错的部分吃掉，把员工从"这玩意儿怎么用"的困惑里解放出来，去做那些AI做不了的事。员工没有被替代，他们只是不再需要做机器擅长的事。</p>
+<p><b>AI进企业，替代的从来不是人，是重复劳动。</b></p>
+<hr/>
+<h3>上篇小结</h3>
+<p>看完这些案例和三个认知，你应该理解了我为什么说"AI落地的第一道坎不是技术"。</p>
+<p>工具随时在变，案例各有不同，但底层的那件事始终没变：<b>有没有人能把业务翻译成AI能执行的工作流。</b></p>
+<p>这就是上篇想讲的"认识"。至于具体怎么做——五步工作法、怎么挑场景、怎么评估、用什么工具——我们在下篇展开。</p>
+<blockquote><b>下篇预告：《企业AI落地（下篇）：一套能让AI真正跑起来的五步工作法》</b><br/>跟岗观察 → 痛点定位 → 流程拆解 → 翻译封装 → 赋能输出，以及怎么挑对第一个场景。</blockquote>
+<hr/>
+<p class="sign">AI进企业的第一道坎，不是技术，是翻译。而我就是那个翻译官。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">2026.08</span><span class="title">企业 AI 落地（2）：一套能让 AI 真正跑起来的五步工作法</span><span class="status mono">约 5 分钟</span></summary>
+<article class="article">
+<blockquote>上篇讲了"为什么"——AI落地的关键是翻译，不是技术。这篇讲"怎么做"——把认识落成一套可复制的动作。</blockquote>
+<hr/>
+<h3>开场：认识和方法之间，差一个"怎么做"</h3>
+<p>如果你已经读懂了上篇的认知——翻译比使用重要、设计比操作重要、赋能比替代重要——那接下来的问题是：</p>
+<p><b>具体怎么干？</b></p>
+<p>这篇给你一套完整可执行的方法。它不是理论，是我做了药店出入库、国企人事系统、保密数据系统、多智能体协作这些项目后，沉淀下来的固定打法。照着走，至少能让这件事"知道第一步做什么"。</p>
+<hr/>
+<h3>一套可复制的工作方法</h3>
+<p>我做每一个项目，基本都走同样的五步：</p>
+<div class="tbl"><table><tr><th>步骤</th><th>动作</th><th>需要的能力</th></tr><tr><td>1. 跟岗观察</td><td>去看同事每天在忙什么、卡在哪、重复什么</td><td>业务敏感度</td></tr><tr><td>2. 痛点定位</td><td>找到那个"繁琐、高频、易错"的环节</td><td>抽象能力</td></tr><tr><td>3. 流程拆解</td><td>把模糊的"记单子"拆成"拍照→识别→填表"</td><td>逻辑拆解力</td></tr><tr><td>4. 翻译封装</td><td>拆成AI动作链 + 写触发规则 + 写操作文档</td><td>翻译能力（最核心）</td></tr><tr><td>5. 赋能输出</td><td>教会同事 + 形成案例 + 对外分享</td><td>传播与复制能力</td></tr></table></div>
+<p>下面逐步拆开讲。</p>
+<h4>第1步：跟岗观察——先别急着谈AI</h4>
+<p>很多项目一上来就聊工具、聊AI能干什么。这是错的。</p>
+<p>正确的做法是先闭嘴，去看。坐在同事旁边，看他们每天到底在忙什么、卡在哪、哪些事反复在做。<b>AI介入的前提，是你先真的搞懂这份工作。</b></p>
+<h4>第2步：痛点定位——找到那件"繁琐、高频、易错"的事</h4>
+<p>不是所有环节都值得上AI。真正值得做的，是同时满足三个特征的事：</p>
+<ul><li><b>繁琐</b>：步骤多、重复、机械；</li><li><b>高频</b>：每天都在发生，而不是一年几次；</li><li><b>易错</b>：靠人容易漏、容易错。</li></ul>
+<p>药店老板的出入库符合这三条；国企的薪资核算符合这三条。找到这样的环节，AI的价值才是实的。</p>
+<h4>第3步：流程拆解——把模糊的"记单子"拆成清晰的步骤</h4>
+<p>客户描述工作时是模糊的——"我就是记单子"。你不能拿这句话去配AI，得把它拆开：</p>
+<p>"记单子" → 拍照 → 识别商品 → 填数量 → 生成台账 → 人工核对 → 归档</p>
+<p>拆到这一步，AI插在哪、人做什么、哪些能自动化，一目了然。<b>这一步最考验逻辑拆解力，也是后面所有工作的地基。</b></p>
+<h4>第4步：翻译封装——整篇方法的核心</h4>
+<p>这是我说的"翻译"真正落地的地方。把拆好的流程，翻成三样东西：</p>
+<ol><li><b>AI动作链</b>：每一步AI具体做什么、输入输出是什么；</li><li><b>触发规则</b>：什么情况启动、什么情况停止、什么情况回退；</li><li><b>操作文档</b>：员工照着就能用的指南，不用动脑。</li></ol>
+<p>这一步最难复制、也最值钱。前面的观察、定位、拆解，都是为它做铺垫；后面的赋能，只是把它交付出去。</p>
+<h4>第5步：赋能输出——让同事真的用起来</h4>
+<p>系统做完了，员工不会用，等于白做。</p>
+<p>不是开一场培训会就完事，而是先找3-5个"种子用户"——业务熟练、对新工具有好奇心的人——手把手教会。等他们用出效果，再由他们带动其他人。</p>
+<p><b>培训不是教功能，是教"什么时候该想到用AI"。功能会忘，但思维方式不会。</b></p>
+<hr/>
+<h3>怎么找到适合自己企业的第一个场景</h3>
+<p>回到最开始的问题：企业不知道从哪里开始。</p>
+<p>我的经验是，与其想清楚再动手，不如先找一个足够痛的场景，快速跑起来，看到效果之后自然知道下一步。</p>
+<p><b>适合第一批落地的场景，通常同时满足三个条件：</b></p>
+<ol><li><b>业务痛点足够疼</b>：员工主动提需求，而不是领导强推。</li><li><b>数据基础过得去</b>：不需要大动干戈做数据清洗，现有资料和流程已经可以支撑。</li><li><b>风险边界清晰</b>：即使出错，也在可控范围内，有人能兜底。</li></ol>
+<p>按这三个条件过滤，我从上百个场景中筛出了几个优先级最高的：</p>
+<h4>场景一：知识问答</h4>
+<p>企业制度、产品资料、技术文档分散在各个角落，员工遇到问题时，查找耗时，还难以判断资料是否准确、是否为最新版本。</p>
+<p><b>做法</b>：不是推荐一套知识库系统，而是先和客户一起梳理——哪些文档是最常用的、哪些问题是被问得最多的。然后用最简单的方式搭起来，跑起来，再迭代。</p>
+<h4>场景二：采购信息汇总</h4>
+<p>采购人员寻找新供应商时，需要在多个平台反复搜索，耗费时间，也容易错过更合适的供应资源。</p>
+<p><b>做法</b>：不是上一个智能采购系统，而是先帮采购人员梳理：他们现在怎么找供应商、哪些步骤最费时间、有哪些信息是可以自动汇总的。从一个具体的小环节切入，而不是整体替换。</p>
+<h4>场景三：合同审查</h4>
+<p>合同量大、条款复杂，人工审查耗时且容易遗漏风险。</p>
+<p><b>做法</b>：不是上一个AI法务平台，而是先帮法务人员梳理：他们最怕哪种类型的风险、最常审哪种类型的合同、审一份合同最费时间的环节在哪里。从最痛的那个点开始。</p>
+<h4>场景四：财务发票核对</h4>
+<p>财务人员需要人工识别发票内容、核对报销单据，工作重复、数据量大，容易积压和差错。</p>
+<p><b>做法</b>：不是上一个RPA系统，而是先和财务一起梳理：发票核对的完整流程是什么、哪些步骤是机械重复的、哪些环节需要人工判断。从机械重复的那几步开始。</p>
+<hr/>
+<h3>一套简单的评估方法</h3>
+<p>如果你的企业想系统地评估哪些场景值得优先做，可以用一个简单的打分思路：</p>
+<div class="tbl"><table><tr><th>维度</th><th>权重</th><th>评估问题</th></tr><tr><td>业务痛点强度</td><td>30分</td><td>这个场景的问题，员工有多痛？痛到影响工作情绪了吗？</td></tr><tr><td>使用频率</td><td>20分</td><td>这件事每天都在发生，还是一年只遇到几次？</td></tr><tr><td>数据基础</td><td>20分</td><td>相关文档和资料是否齐全？不需要大动干戈做清洗？</td></tr><tr><td>规则清晰度</td><td>15分</td><td>这件事有没有明确的制度、流程、标准和检查清单？</td></tr><tr><td>风险可控度</td><td>10分</td><td>AI处理错了，后果严重吗？有人能兜底吗？</td></tr><tr><td>推广复制能力</td><td>5分</td><td>一个部门跑通了，能复制到其他部门吗？</td></tr></table></div>
+<p>评分较高的场景进入第一批建设；价值高但数据条件不足的场景，可以先做流程梳理；价值低、实施难度又高的场景，暂缓。</p>
+<hr/>
+<h3>工具只是手段</h3>
+<p>聊了这么多，可能会有人问：你用的什么工具？</p>
+<p>Codex、Claude、WorkBuddy、还有我们自研的多智能体执行系统ForgeOne——这些是我日常使用的工具链。但工具不是重点。<b>同样的场景，换一套工具也能做。</b> 真正不能替换的，是蹲在现场看客户怎么干活的那个过程。</p>
+<p>不同工具适合不同的环节：</p>
+<ul><li>需要快速出原型，用Codex或Claude直接生成；</li><li>需要改造工作流，用WorkBuddy做流程编排；</li><li>需要多个环节串联执行，用ForgeOne做多智能体协作；</li><li>涉及保密数据，AI辅助搭建、数据不出网。</li></ul>
+<p><b>工具选型的依据不是哪个更先进，而是哪个更匹配当下的业务约束。</b></p>
+<hr/>
+<h3>下篇小结</h3>
+<p>把这套方法浓缩成一句话：</p>
+<blockquote><b>别想清楚了再动手。先找一个最痛的场景，用五步法跑起来，看到效果，下一步自然就清楚了。</b></blockquote>
+<p>第一篇文章（上篇）讲清了"为什么"——翻译比技术重要；这一篇给出了"怎么做"——五步工作法、挑场景、评估、选工具。</p>
+<p>两篇合在一起，就是我对"企业AI如何落地"的完整回答。</p>
+<p><b>我是AI流程架构师。</b> 不写代码，但能把业务流程拆成AI能跑的步骤；不教操作，但能让同事"不用学就会用"。</p>
+<hr/>
+<p class="sign">AI进企业的第一道坎，不是技术，是翻译。而我就是那个翻译官。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">2026.09</span><span class="title">序安 Process Sentinel：重工业场景的 AI 可行性研究方法论</span><span class="status mono">约 4 分钟</span></summary>
+<article class="article">
+<h3>为什么高风险行业需要不一样的方法论</h3>
+<p>前面几篇案例文章里的场景——药店、国企 HR、企业审批——共同点是错了可以改、慢一点也没关系。但重工业、能源这类场景不一样：一次误判可能是安全事故，一次错误的自动化决策可能牵扯到环保合规甚至政策红线。</p>
+<p>序安（Process Sentinel）是一个面向重工业高风险场景的 AI 应用可行性研究与原型验证项目，研究对象是贵阳息烽磷煤化工园区——一个磷、煤、电、固废深度耦合的复杂工业系统。这个案例展示的不是"我们上了什么模型"，而是<b>在高风险、高监管行业里做方案该有的方法论</b>：先把一手资料查扎实，再谈技术怎么落地。</p>
+<h3>研究方法：先查证，再设计</h3>
+<p>这类项目最容易犯的错误，是拿着一套通用的"AI+工业"话术直接套上去，缺乏对具体工艺流程和监管背景的扎实理解。序安的方案基于一批可核查的一手资料——园区总体规划环评报告书、贵阳市生态环境局的公开通报、贵州省的政策文件（黔府发〔2024〕5 号）、公开发表的技术文献——完整梳理了工艺流程与物料流向，而不是从二手资料或通用行业知识出发拍脑袋。</p>
+<p>这一步看起来"不够技术"，却是整个方案能不能落地的前提——脱离真实工艺流程和真实监管约束谈 AI 应用，做出来的方案大概率是空中楼阁。</p>
+<h3>识别出的三处现实短板</h3>
+<p>基于扎实的资料梳理，研究识别出园区当前存在的三处现实短板：</p>
+<div class="tbl"><table><tr><th>现实短板</th><th>具体表现</th></tr><tr><td>质量指标滞后</td><td>湿法磷酸、磷酸铁等工段的关键质量指标依赖人工离线化验，与实际工况存在时间差，异常征兆难以提前识别</td></tr><tr><td>渣库风险事后发现</td><td>磷石膏渣库渗滤液风险长期是"泄漏后才监测到"的事后模式，2017 年环保督查、2023 年官方通报均指向同一短板，缺少 7×24 小时前置预警能力</td></tr><tr><td>"以渣定产"推演不足</td><td>生产规模受磷石膏消纳能力政策约束（黔府发〔2024〕5 号），但多装置联动推演依赖人工 Excel 物料衡算，效率不足</td></tr></table></div>
+<p>三个短板的共性是：都不是"没有数据"的问题，而是"数据没有被及时用起来"的问题——化验数据存在，但滞后；渣库有监测，但是事后的；物料衡算能算，但靠人工 Excel，跟不上多装置联动的复杂度。这正是 AI 系统能补的位置。</p>
+<h3>方案定位：只读辅助，不接管生产</h3>
+<p>在高监管、高风险场景里，方案设计上最重要的一条原则，是明确边界：提出的 AI 系统<b>严格只读采集</b> DCS 与传感器数据，不向生产控制系统下发任何指令，不接管生产。预测、预警、仿真结果，只作为工艺工程师与操作人员的参考建议，而不是自动执行的决策。</p>
+<p>这不是技术上的保守，而是这类场景应有的责任边界——生产控制系统的自动化决策一旦出错，后果不是"重新跑一次"能解决的。</p>
+<p>实施路径按风险从低到高分三个阶段：</p>
+<ol><li><b>阶段一：离线验证</b>——仅用归档历史数据训练，不接触现场系统，风险最低。</li><li><b>阶段二：在线只读测试</b>——本方案建议的重点阶段，系统只输出结果，不写回任何控制指令。</li><li><b>阶段三：人工辅助建议</b>——远期阶段，不建议在当前阶段开展自动闭环。</li></ol>
+<p>这种分阶段推进本身就是方法论的一部分：不是因为技术做不到闭环，而是在没有充分验证之前，闭环的风险大于收益。</p>
+<h3>原型进展：说清楚"是什么"和"不是什么"</h3>
+<p>六个应用场景里，已经做成可运行原型的有两个：</p>
+<ul><li><b>交椅山磷石膏渣库渗滤液早期预警</b>：用 180 天合成示意时序数据验证"先导指标能否早于污染物超标提前预警"这一假设，一次固定随机种子的结果是提前 44 天预警。</li><li><b>"以渣定产"园区物料平衡仿真</b>：按消纳上限推演多装置可行负荷组合，把原本靠人工 Excel 完成的联动推演自动化。</li></ul>
+<p>两个原型都通过独立 API 与前端页面展示，但有一点在方案里被反复强调、如实说明：<b>数据来源明确标注为合成示意数据，不冒充真实传感器数据</b>。其余四个工段场景与真实视频接入，需要等现场数据与授权到位之后再开展——这一点同样在方案里如实写明，而不是模糊处理成"即将上线"。</p>
+<p>这种诚实，在这类项目里本身就是专业性的一部分——尤其是面对政府、国企客户时，夸大原型的真实程度，短期可能换来签约，长期一定会反噬信任。</p>
+<h3>合作方式：不预设唯一模式</h3>
+<p>针对这类专业性要求高的重工业场景，合作框架设计上留了几种可探讨的模式，具体分工根据合作方的客户资源与业务定位进一步商定：</p>
+<div class="tbl"><table><tr><th>合作模式</th><th>适合的合作方</th><th>大致分工</th></tr><tr><td>渠道推荐</td><td>行业协会、财税/法务顾问、企业服务机构</td><td>合作方推荐有需求的企业客户，我方负责需求梳理与技术交付，按约定方式分润</td></tr><tr><td>联合交付</td><td>已有客户关系但缺 AI 落地能力的服务商</td><td>合作方保留客户关系与项目管理，我方以"AI 流程架构师"角色进场做落地</td></tr><tr><td>方法论/培训输出</td><td>企业内部数字化团队、培训机构</td><td>将五步工作法与案例经验转化为培训内容，帮助合作方团队具备自主落地能力</td></tr></table></div>
+<h3>写在最后</h3>
+<p>序安这个案例，价值不在于"做了两个原型"，而在于展示了一套面对高风险行业该有的工作方式：<b>先把一手资料查扎实，再谈技术怎么落地；方案边界写清楚，原型的真实程度不夸大；分阶段推进，把风险控制放在效率之前。</b></p>
+<p>这套方法论本身，其实也是"把业务翻译成 AI 能执行的工作流"这句话在高风险场景下的具体展开——只是这里的"业务"，多了一层监管约束和安全红线，翻译的难度和责任都更高。</p>
+</article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">2026.09</span><span class="title">磷石膏渣库渗滤液风险，我们做了一个只读的AI辅助方案，开放试用</span><span class="status mono">约 3 分钟</span></summary>
+<article class="article">
+<h3>01 先搞清楚“什么不能做”</h3>
+<p>化工行业的DCS系统承担生产控制与安全联锁，任何第三方系统只允许只读获取数据，不允许向DCS下发写控制指令。</p>
+<p>这是硬性安全边界。</p>
+<p>所以我们的判断很明确：“AI接管生产”在化工行业不成立。能做的是在DCS之外搭建一套辅助系统——只读采集数据，做预测、预警、仿真，结果供工艺人员参考，不自动调节任何阀门。</p>
+<p>这个定位决定了后面所有技术路线的选择。</p>
+<h3>02 我们选了四个场景</h3>
+<img alt="" loading="lazy" src="uploads/74144faf-47f3-42bf-b19d-4da08ca94375.jpg"/>
+<p>从公开的环评报告、政策文件、学术文献入手，梳理了几个可以切入的场景。</p>
+<p>算法是最后一公里，第一公里永远在现场。</p>
+<p>目前已实现的四个场景：</p>
+<h4>场景一：以渣定产·园区物料平衡仿真</h4>
+<p>给定磷石膏消纳能力上限与各支路请求处理量，判断是否超限，超限时给出三种压减方案供参考。</p>
+<img alt="" loading="lazy" src="uploads/638ec401-a841-4ea7-8985-3073224d021b.png"/>
+<p>不是自动下发的排产指令，最终决策仍由生产调度人员完成。</p>
+<h4>场景二：渣库渗滤液早期预警（示意）</h4>
+<p>这个场景基于一个真实发生过的事件——2017年环保督查发现，渗滤液先漏、后测到，顺序是先导指标先漂移，总磷在泉点出露后才被发现。</p>
+<p>逻辑是：防渗膜异常、电导率、边坡位移等先导指标，理论上能在总磷于泉点超标之前反映异常。</p>
+<img alt="" loading="lazy" src="uploads/984b1d12-c194-4a20-8c35-6f00a5bf7244.png"/>
+<p>图中示意：先导指标率先持续偏离基线，总磷在约43天后才于泉点突破特别排放限值——提前预警。</p>
+<h4>场景三：浮选投料·滞后化验软测量方法验证</h4>
+<p>用真实铁矿浮选数据（CCO）验证“实时传感器预测滞后化验指标”的可行性。</p>
+<img alt="" loading="lazy" src="uploads/bb1e45c0-8b90-46cb-bf1a-f0c5c92d5c98.png"/>
+<p><b>结论：效果不理想，还不能用。准确度比“什么都不看、直接报一个固定数字”稍微好一点点，强得很有限。</b></p>
+<p>不是所有尝试都成功，但失败本身也是信息。</p>
+<h4>场景四：金属盐投加沉淀·方法验证</h4>
+<p>用真实污水厂化学除磷SCADA数据验证沉淀反应的控制变量能否解释残留浓度。</p>
+<img alt="" loading="lazy" src="uploads/cd26d6a3-3daa-49d5-b456-ed89ec2a45f5.png"/>
+<p><b>结论：效果不错，R²约0.68，但需警惕闭环反馈耦合。投药量和残留浓度本来就是绑在一起变化的，准确度里有系统自己的调节规律，不完全是模型独立发现的新东西。</b></p>
+<h3>03 我们想找什么样的人聊</h3>
+<p>如果你符合以下任意一条，欢迎上手试一试、提意见：</p>
+<ul><li>化工企业的生产调度、工艺工程师</li><li>从事环保管理、环境监测的从业者</li><li>关注AI在流程工业落地的产品经理或技术负责人</li><li>经历过“事后才发现问题”的一线操作人员</li></ul>
+<h3>写在最后</h3>
+<p>Algorithm is the last mile,the first mile is always on‑site.</p>
+<p>这套系统的核心不是“AI很厉害”。是一个十年没彻底解决的问题，AI能否在“事后发现”和“事故扩大”之间增加一个缓冲层。在训练模型之前，先训练自己对真实世界的理解。AI落地，从搞懂一个真实业务场景开始。</p>
+<p>欢迎来试一试。</p>
+</article>
+</details>
+<div class="list-group"><h3>个人思考与随笔</h3><span class="mono">2 篇</span></div>
+<details class="note-item" data-entry="self">
+<summary class="note"><span class="date mono">12.21</span><span class="title">终其一生，寻找自己</span><span class="status mono">约 13 分钟</span></summary>
+<article class="article"><p>最近，随着 AI 大模型的又一次迭代，我看到了很多关于未来的讨论，也感受到了非常强烈的集体焦虑。</p>
+<p>说实话，看得我有些不太舒服。</p>
+<p>每当一个能力更强的模型发布，总会有很多人开始讨论哪些行业即将消失，哪些人即将被替代，普通人还有多少时间，现阶段应该赶紧去学习什么、掌握什么，否则就要被这个时代淘汰了。</p>
+<p>我个人是非常喜欢 AI 的，也非常认同这些前沿科技公司所探索的方向。每一次模型能力的提升，都会让我感到非常兴奋，我也会迫不及待地去尝试，看看以前做不了的事情，现在是不是可以做了，以前需要花费大量时间和精力才能完成的事情，现在是不是有了更好的解决方案。</p>
+<p>我真的觉得我们生活在一个非常有意思的时代。</p>
+<p>但我不太能理解的是，为什么科技发展得越来越快，普通人反而要活得越来越焦虑？</p>
+<p>我们发展科技的初衷，不就是为了让人类过上更好的生活吗？</p>
+<p>为什么一项原本可以帮助我们减少重复劳动、降低学习成本、实现更多想法的技术，最后反而让很多人觉得自己连喘口气的时间都没有了？</p>
+<p>好像每隔几个月，我们就要重新证明一次自己还有存在的价值。</p>
+<p>一个普通人，难道就不能安安心心地去做一些自己觉得很开心的事情吗？</p>
+<p>喜欢画画就去画画，喜欢写作就去写作，喜欢研究技术就去研究技术，喜欢种花、做饭、旅行，就去做这些事情。</p>
+<p>难道因为 AI 画得比你好，你就失去了画画的意义吗？因为 AI 写得比你好，你就不需要再去表达自己的感受和思考了吗？</p>
+<p>我们做一件事情，什么时候开始需要先考虑自己会不会被 AI 替代了？</p>
+<p>我当然知道，技术的发展会给很多行业带来冲击，也会给很多人的现实生活带来压力。这些都是非常具体的问题，有些人甚至需要重新考虑自己的生计。</p>
+<p>但我依然认为，我们没有必要提前去承受所有尚未发生的痛苦。</p>
+<p>无论科技怎么发展，终究都是服务于人类的。每一次生产力的变革，都会带来很多新的机会。也许在新的时代背景下，我们反而能够以更低的成本，去尝试那些曾经想做却没有能力做的事情，更快地找到真正适合自己的道路。</p>
+<p>在当下，人应该学会真正地看到自己，不要被时代裹挟，不要被所谓主流的声音淹没，更不能因为害怕未来就放弃现在。</p>
+<blockquote>终其一生，我们寻找的不过就是自己。</blockquote>
+<p>如果能早一点找到自己的天赋所在，积累专长，在自己钟爱的领域做到极致，无论最终是否取得世俗意义上的成功，你这一生都不会是没有意义的。</p>
+<p>能活在热爱里，是很难得的一件事。</p>
+<h3>不要为了想象中的明天而牺牲今天</h3>
+<p>我认为未来可能不会再有真正安稳的工作，人与人之间的协作关系也许会逐渐演变成项目制、合作制，甚至有一天，雇佣制也会成为历史。</p>
+<p>我们现在所追求的很多确定性，在未来未必还会存在。</p>
+<p>所以，不要为了想象中的明天而牺牲今天。</p>
+<p>我们从小到大似乎都在为人生的下一个阶段做准备。</p>
+<p>好好学习，等考上一个好大学就好了；到了大学，想着如何找到一份好工作；工作之后，想着如何赚更多的钱，拥有自己的房子、车子；等到拥有了这些东西，又开始为人生的下一个阶段做准备。</p>
+<p>我们总是期待着，等到某些条件满足之后，再去过自己真正想过的生活。</p>
+<blockquote>可如果人生的每一个阶段都在为下一个阶段做准备，我们究竟什么时候才算真正地活着？</blockquote>
+<p>我越来越觉得，当你能够遵从内心的感受和想法，内心充盈地度过每一天时，其实就已经处于一种很理想的生活状态了。</p>
+<p>要毫无保留地爱，随心所欲地创造，无忧无虑地玩耍，去找到真正的自己。</p>
+<p>当下真正的大结果，就是健康的身心、健康的关系。</p>
+<h3>如何找到自己的天赋所在？</h3>
+<p>这真是一个非常值得探究的问题。</p>
+<p>到目前为止，我也没有得到一个非常标准的答案，只能分享一下我自己的方法。</p>
+<p>我喜欢让自己去面对一些看似很困难的事情，或者去做一些放在我当下这个年纪，按理来说我应该做不了的事情，逼着自己成长。</p>
+<p>对于我会做的事情，我喜欢把它做到极致。详细来说就是，一件事情做好之后，我还会继续探寻有没有更好的解决方案。</p>
+<p>在 AI 到来之前，我很喜欢用 Python 写一些脚本，实现一些工作的自动化。后来，随着 Vibe Coding 发展得越来越好，我就开始寻找整个工作流程全自动化的解决方案。</p>
+<p>很多时候，事情本身已经做完了，但我依然会对如何把这件事情做得更好、更简单、更高效产生很大的兴趣，甚至愿意为此花费比完成这件事情本身更多的时间。</p>
+<p>对于我不会的，或者我觉得很困难的事情，在 AI 盛行之前，我通常会通过检索来寻找有用的资料，不过我个人更偏向于寻找一些有用的书籍。很多行业其实早就已经有非常体系化的书籍了，前人也已经积累了大量的经验。</p>
+<p>AI 盛行之后，我会直接借助 AI 去啃一些报告、论文、书籍之类的资料。如果涉及的领域有一些非常经典的书籍，我依然会选择进行体系化的阅读。</p>
+<p>我有非常强的探索欲和学习欲，遇到感兴趣的事情，总想弄明白它究竟是怎么一回事。</p>
+<p>在回顾自己过去的一些经历时，我发现，虽然我在不同阶段感兴趣的事情、使用的工具、解决的问题都在发生变化，但我享受探索未知、学习新知识、解决问题以及寻找更优解的这个过程，似乎一直没有变过。</p>
+<p>也许，天赋就藏在这些我们习以为常，甚至从来没有意识到有什么特别的行为习惯里。</p>
+<p>有些事情，即使没有任何人要求你去做，没有任何即时的回报，你依然会乐此不疲地投入大量的时间和精力，做完之后还想把它做得更好。</p>
+<p>有些在别人看来很困难、很枯燥的事情，你却能从中获得非常大的乐趣。</p>
+<p>我想，多去尝试一些事情，多观察自己在做这些事情时的感受，多回顾一下自己过去的人生经历，看看有哪些东西是一直在发生变化的，又有哪些东西是始终没有改变的。</p>
+<p>也许就能慢慢找到一些答案。</p>
+<h3>不要过度功利化地学习</h3>
+<p>我至今依然认为，主动学习、积极探索是非常稀缺的能力。</p>
+<p>尤其是在今天，我们获取知识的成本已经越来越低了，但一个人究竟对什么感兴趣，愿不愿意主动去了解一件事情，愿意为此投入多少时间和精力，依然有着非常大的个体差异。</p>
+<p>我很喜欢因为单纯的好奇，去了解一些和自己当下所从事的事情毫无关系的知识。</p>
+<p>很多时候，我们在学习一项新知识之前，总会习惯性地问一句，学这个有什么用？能不能赚钱？对我现在的工作有没有帮助？</p>
+<p>可如果我们只能通过当下的认知来判断一项知识在未来有没有用，那我们能够接触到的东西其实是非常有限的。</p>
+<p>不要过度功利化地学习，也许你最终能得到的会更多。</p>
+<p>很多时候，当我感到痛苦和迷茫时，我都会选择去读书，广泛地读书。</p>
+<p>读一些自己喜欢的书，读一些别人的人生，也读一些看起来很无趣的书。</p>
+<p>我真的从书里找到了很多帮助我成长的答案。</p>
+<p>有些困扰我很久的问题，可能在读到某个人的一段经历、某个观点的时候，突然就想明白了。有些当下看起来毫无用处的知识，也会在未来的某一天，与我过去的经历和思考联系起来，让我对一件事情产生全新的理解。</p>
+<p>我很喜欢去读别人的人生。看看一个人在特定的时代背景下，面对人生中的一些重要选择时，是如何思考的，做出了怎样的决定，后来又经历了些什么。</p>
+<p>人的一生是非常有限的，我们没有办法亲自去经历那么多种不同的人生，但通过阅读，我们可以看到很多种生命存在的可能性。</p>
+<p>我能从学习和思考中不断地获得新生。</p>
+<p>我也很喜欢关注一些能够帮助我预判未来趋势的新概念，了解这个世界正在发生什么变化，思考这些变化可能会带来什么样的影响，又有哪些事情是我可以亲自去尝试的。</p>
+<p>随着认知的变化，不断调整自己的人生方向，帮助自己构建一条动态的人生路径。</p>
+<p>我并不认为人一定要在某个年纪，就把自己未来几十年的人生规划得明明白白。</p>
+<p>很多事情，只有当你真正走到那个阶段，拥有了相应的认知和经历之后，你才有可能知道自己究竟想要什么。</p>
+<p>甚至有些你未来非常喜欢、愿意为之投入一生的事情，在今天可能都还没有出现。</p>
+<p>这也是我为什么对未来始终抱有很大期待的原因。</p>
+<h3>有意识地塑造自己</h3>
+<p>我认为，有意识地自我塑造、自我改变，是一件非常重要的事情。</p>
+<p>无论身处什么样的境地，首先应该复盘自己可以做些什么来改变当下的局面，其次再考虑如何借助外力。</p>
+<p>要永远坚信自己一定能把这件事情做好。</p>
+<p>没达到预期的结果，就说明事情还没结束。</p>
+<p>在这个过程中，也要始终保持怀疑精神，勇于尝试，亲自验证。包括自己曾经深信不疑的一些观点，也应该允许它们被新的事实和经历推翻。</p>
+<p>不要过度迷信任何人、任何工具。</p>
+<p>无论是书籍、AI，还是那些已经取得了很大成就的人，他们都可以给你提供很多有价值的信息和经验。但每个人所处的时代背景、成长环境、拥有的资源、性格特点以及内心真正想要的东西，都有着非常大的差异。</p>
+<p>别人走过的路，可以给你提供一些参考，但未必适合你。</p>
+<p>尤其是在 AI 发展得越来越好的今天，我们似乎可以随时得到一个看起来非常合理的答案。可即使 AI 能够帮助你分析所有选择的利弊，规划出一条看起来非常完美的人生路径，它也没有办法替你去感受，你在过这样一种生活时，究竟开不开心。</p>
+<p>在个人发展这件事情上，起决定性作用的永远是你自己。</p>
+<p>你要知道自己想要什么，然后付诸行动。</p>
+<p>做最真实的自己，永远不要陷入期待的怪圈。不要总是活在别人对你的期待里，也不要总是期待别人能够理解你、认可你，甚至替你指明人生的方向。</p>
+<p>想做什么就去做好了，不要总是听从别人的。</p>
+<p>很多时候，我们也不需要等到自己真正具备了某种能力、拥有了某种身份之后，才开始去做相应的事情。</p>
+<p>想成为什么样的人，就先装模作样，再像模像样，最后才能有模有样。</p>
+<h3>怎样才算真正地活着？</h3>
+<p>在思考这些问题的过程中，我也遇到了一个自己目前还没有想明白的问题。</p>
+<p>当有一天，你没有成长、没有创造、没有解决任何问题，只是平静地度过了普通的一天，你是否依然能够认可自己，感受到生命的美好？</p>
+<p>说实话，我现在的答案是否定的。</p>
+<p>我一方面希望自己能够真正地活在当下，遵从内心的感受，随心所欲地创造，无忧无虑地玩耍；另一方面，我又非常渴望成长，渴望探索未知的事物，渴望把一件事情做到极致。</p>
+<p>如果一天结束的时候，回过头来发现自己什么都没有做，没有产生任何自己认可的价值，我很难发自内心地觉得这一天过得很充盈。</p>
+<p>我认为，我要产生我自己认可的价值，才是真正地活着。</p>
+<p>这里面有一个对我来说非常重要的前提，就是这个价值要由我自己来认可。</p>
+<p>它可以是我想明白了一个困扰自己很久的问题，学会了一项新的技能，找到了一种更好的解决方案，创造了一个自己很喜欢的东西，或者是切切实实地帮助到了一个人。</p>
+<p>这些事情未必能够给我带来经济上的回报，甚至可能除了我自己之外，根本没有人知道我做过这些事情，但我依然会从中获得非常强烈的满足感。</p>
+<p>我也在思考，我对成长和创造的渴望，究竟有多少源于我对这些事情本身的热爱，又有多少源于我需要通过不断地产生价值来确认自己存在的意义？</p>
+<p>如果有一天，我不再需要通过成长、创造和解决问题来认可自己，我还会像现在这样热衷于学习和探索吗？</p>
+<p>又或者，对我而言，学习、思考、探索和创造，本身就是我享受生命的方式？</p>
+<p>这些都是我目前还在探寻的问题。</p>
+<p>我并不想为了让自己看起来更加松弛、更加通透，就给出一个连我自己都不认同的答案。</p>
+<p>如果我现阶段就是喜欢折腾，喜欢给自己找一些困难的事情做，喜欢在不断地学习和创造中获得满足感，那么遵从这种内心真实的感受，也应该是活在当下的一部分。</p>
+<p>至于未来的我会不会有不一样的想法，我也很期待。</p>
+<p>毕竟，我一直在有意识地塑造自己，也一直在重新认识自己。今天的我和几年前的我已经有了很大的不同，几年之后的我，也许又会对人生有一番全新的理解。</p>
+<h3>终其一生，寻找自己</h3>
+<p>写到这里，再回到最开始关于 AI 的话题。</p>
+<p>我依然会非常关注 AI 的发展，依然会在每一个新模型发布之后，兴致勃勃地去探索它的能力边界，依然会思考未来的世界可能会是什么样子。</p>
+<p>我甚至非常期待有一天，AI 能够帮助我完成绝大部分我不喜欢做、但又不得不做的事情，让我有更多的时间和精力去做那些真正感兴趣的事情，去实现那些曾经受限于个人能力而无法实现的想法。</p>
+<p>但我希望自己始终是带着对未来的好奇去做这些事情，而不是带着对未来的恐惧。</p>
+<p>我也希望大家能够少一些焦虑，多一些对这个世界的好奇。</p>
+<p>不必因为别人都在学习 AI，就觉得自己必须马上去学习 AI；不必因为某个行业突然火了，就觉得自己错过了什么天大的机会；更不必因为某项技术的发展，就开始全盘否定自己过去十几年、几十年所积累的一切。</p>
+<p>这个时代有非常多的机会，也允许我们拥有很多种不同的活法。</p>
+<p>你完全可以喜欢前沿科技，也可以对这些东西毫无兴趣。你可以渴望做出一番很大的事业，也可以只想经营好一家小店，照顾好自己的家人，和喜欢的人过着平凡而幸福的生活。</p>
+<p>多花一些时间去了解自己，去感受自己在做什么事情的时候是真正开心的，和什么样的人相处时是舒服的，什么样的生活是自己发自内心想要的。</p>
+<p>如果你已经找到了，那就好好地去享受它。</p>
+<p>如果还没有找到，也没有关系，多去尝试，多去经历，允许自己不断地改变，也允许自己随时重新开始。</p>
+<p>寻找自己这件事情，或许本来就需要用一生的时间。</p>
+<p>在这个过程中，我希望自己始终拥有旺盛的好奇心，有主动探索世界的欲望，有独立思考的能力，也有随时改变自己的勇气。</p>
+<p>保持健康的身心，经营健康的关系。</p>
+<p>毫无保留地爱，随心所欲地创造，无忧无虑地玩耍。</p>
+<p>做自己真正想做的事情，成为自己真正想成为的人。</p>
+<p>毕竟，科技发展得再快，我们每个人也只有这一生。</p>
+<blockquote>我们没有必要用如此宝贵的一生，去反复证明自己不会被替代。</blockquote><hr><a class="related" href="#notes">全部笔记 <span aria-hidden="true">→</span></a></article>
+</details>
+<details class="note-item">
+<summary class="note"><span class="date mono">2026.09</span><span class="title">从数字员工到数字组织：读完麦肯锡的七条 AI 真相，我给自己提了四个问题</span><span class="status mono">约 8 分钟</span></summary>
+<article class="article">
 <blockquote>麦肯锡访谈了 15 家 AI 原生公司，总结出七条运营真相。我没打算一条条复述（报告写得比我清楚），而是把它和自己这两年驻场做 AI 落地的笔记摊在一起读。最后留下四个问题：增量在哪，SaaS 死没死，中层何去何从，个人靠什么不被取代。</blockquote>
 <h3>01 数字员工会把组织变成什么样？</h3>
 <p>麦肯锡的第一条真相是：AI 不是工具，是队友。</p>
@@ -730,260 +1284,26 @@
 <p>另一句是那位农业科技 CEO 的，大意是：人机协作的重点不在用 AI 替代人，而在精准地找到人不可替代的地方。</p>
 <p>对组织来说，这是在找人该站的位置。</p>
 <p>对我们每个人来说，这是在问自己：我那份写不成流程的东西，到底是什么？</p>
-      </article>
-    </details>
-    <details class="note-item">
-      <summary class="note"><span class="date mono">2026.09</span><span class="title">序安 Process Sentinel：重工业场景的 AI 可行性研究方法论</span><span class="status mono">约 4 分钟</span></summary>
-      <article class="article">
-<h3>为什么高风险行业需要不一样的方法论</h3>
-<p>前面几篇案例文章里的场景——药店、国企 HR、企业审批——共同点是错了可以改、慢一点也没关系。但重工业、能源这类场景不一样：一次误判可能是安全事故，一次错误的自动化决策可能牵扯到环保合规甚至政策红线。</p>
-<p>序安（Process Sentinel）是一个面向重工业高风险场景的 AI 应用可行性研究与原型验证项目，研究对象是贵阳息烽磷煤化工园区——一个磷、煤、电、固废深度耦合的复杂工业系统。这个案例展示的不是"我们上了什么模型"，而是<b>在高风险、高监管行业里做方案该有的方法论</b>：先把一手资料查扎实，再谈技术怎么落地。</p>
-<h3>研究方法：先查证，再设计</h3>
-<p>这类项目最容易犯的错误，是拿着一套通用的"AI+工业"话术直接套上去，缺乏对具体工艺流程和监管背景的扎实理解。序安的方案基于一批可核查的一手资料——园区总体规划环评报告书、贵阳市生态环境局的公开通报、贵州省的政策文件（黔府发〔2024〕5 号）、公开发表的技术文献——完整梳理了工艺流程与物料流向，而不是从二手资料或通用行业知识出发拍脑袋。</p>
-<p>这一步看起来"不够技术"，却是整个方案能不能落地的前提——脱离真实工艺流程和真实监管约束谈 AI 应用，做出来的方案大概率是空中楼阁。</p>
-<h3>识别出的三处现实短板</h3>
-<p>基于扎实的资料梳理，研究识别出园区当前存在的三处现实短板：</p>
-<div class="tbl"><table><tr><th>现实短板</th><th>具体表现</th></tr><tr><td>质量指标滞后</td><td>湿法磷酸、磷酸铁等工段的关键质量指标依赖人工离线化验，与实际工况存在时间差，异常征兆难以提前识别</td></tr><tr><td>渣库风险事后发现</td><td>磷石膏渣库渗滤液风险长期是"泄漏后才监测到"的事后模式，2017 年环保督查、2023 年官方通报均指向同一短板，缺少 7×24 小时前置预警能力</td></tr><tr><td>"以渣定产"推演不足</td><td>生产规模受磷石膏消纳能力政策约束（黔府发〔2024〕5 号），但多装置联动推演依赖人工 Excel 物料衡算，效率不足</td></tr></table></div>
-<p>三个短板的共性是：都不是"没有数据"的问题，而是"数据没有被及时用起来"的问题——化验数据存在，但滞后；渣库有监测，但是事后的；物料衡算能算，但靠人工 Excel，跟不上多装置联动的复杂度。这正是 AI 系统能补的位置。</p>
-<h3>方案定位：只读辅助，不接管生产</h3>
-<p>在高监管、高风险场景里，方案设计上最重要的一条原则，是明确边界：提出的 AI 系统<b>严格只读采集</b> DCS 与传感器数据，不向生产控制系统下发任何指令，不接管生产。预测、预警、仿真结果，只作为工艺工程师与操作人员的参考建议，而不是自动执行的决策。</p>
-<p>这不是技术上的保守，而是这类场景应有的责任边界——生产控制系统的自动化决策一旦出错，后果不是"重新跑一次"能解决的。</p>
-<p>实施路径按风险从低到高分三个阶段：</p>
-<ol><li><b>阶段一：离线验证</b>——仅用归档历史数据训练，不接触现场系统，风险最低。</li><li><b>阶段二：在线只读测试</b>——本方案建议的重点阶段，系统只输出结果，不写回任何控制指令。</li><li><b>阶段三：人工辅助建议</b>——远期阶段，不建议在当前阶段开展自动闭环。</li></ol>
-<p>这种分阶段推进本身就是方法论的一部分：不是因为技术做不到闭环，而是在没有充分验证之前，闭环的风险大于收益。</p>
-<h3>原型进展：说清楚"是什么"和"不是什么"</h3>
-<p>六个应用场景里，已经做成可运行原型的有两个：</p>
-<ul><li><b>交椅山磷石膏渣库渗滤液早期预警</b>：用 180 天合成示意时序数据验证"先导指标能否早于污染物超标提前预警"这一假设，一次固定随机种子的结果是提前 44 天预警。</li><li><b>"以渣定产"园区物料平衡仿真</b>：按消纳上限推演多装置可行负荷组合，把原本靠人工 Excel 完成的联动推演自动化。</li></ul>
-<p>两个原型都通过独立 API 与前端页面展示，但有一点在方案里被反复强调、如实说明：<b>数据来源明确标注为合成示意数据，不冒充真实传感器数据</b>。其余四个工段场景与真实视频接入，需要等现场数据与授权到位之后再开展——这一点同样在方案里如实写明，而不是模糊处理成"即将上线"。</p>
-<p>这种诚实，在这类项目里本身就是专业性的一部分——尤其是面对政府、国企客户时，夸大原型的真实程度，短期可能换来签约，长期一定会反噬信任。</p>
-<h3>合作方式：不预设唯一模式</h3>
-<p>针对这类专业性要求高的重工业场景，合作框架设计上留了几种可探讨的模式，具体分工根据合作方的客户资源与业务定位进一步商定：</p>
-<div class="tbl"><table><tr><th>合作模式</th><th>适合的合作方</th><th>大致分工</th></tr><tr><td>渠道推荐</td><td>行业协会、财税/法务顾问、企业服务机构</td><td>合作方推荐有需求的企业客户，我方负责需求梳理与技术交付，按约定方式分润</td></tr><tr><td>联合交付</td><td>已有客户关系但缺 AI 落地能力的服务商</td><td>合作方保留客户关系与项目管理，我方以"AI 流程架构师"角色进场做落地</td></tr><tr><td>方法论/培训输出</td><td>企业内部数字化团队、培训机构</td><td>将五步工作法与案例经验转化为培训内容，帮助合作方团队具备自主落地能力</td></tr></table></div>
-<h3>写在最后</h3>
-<p>序安这个案例，价值不在于"做了两个原型"，而在于展示了一套面对高风险行业该有的工作方式：<b>先把一手资料查扎实，再谈技术怎么落地；方案边界写清楚，原型的真实程度不夸大；分阶段推进，把风险控制放在效率之前。</b></p>
-<p>这套方法论本身，其实也是"把业务翻译成 AI 能执行的工作流"这句话在高风险场景下的具体展开——只是这里的"业务"，多了一层监管约束和安全红线，翻译的难度和责任都更高。</p>
-      </article>
-    </details>
-    <details class="note-item">
-      <summary class="note"><span class="date mono">2026.09</span><span class="title">磷石膏渣库渗滤液风险，我们做了一个只读的AI辅助方案，开放试用</span><span class="status mono">约 3 分钟</span></summary>
-      <article class="article">
-<h3>01 先搞清楚“什么不能做”</h3>
-<p>化工行业的DCS系统承担生产控制与安全联锁，任何第三方系统只允许只读获取数据，不允许向DCS下发写控制指令。</p>
-<p>这是硬性安全边界。</p>
-<p>所以我们的判断很明确：“AI接管生产”在化工行业不成立。能做的是在DCS之外搭建一套辅助系统——只读采集数据，做预测、预警、仿真，结果供工艺人员参考，不自动调节任何阀门。</p>
-<p>这个定位决定了后面所有技术路线的选择。</p>
-<h3>02 我们选了四个场景</h3>
-<img src="uploads/74144faf-47f3-42bf-b19d-4da08ca94375.jpg" alt="" loading="lazy">
-<p>从公开的环评报告、政策文件、学术文献入手，梳理了几个可以切入的场景。</p>
-<p>算法是最后一公里，第一公里永远在现场。</p>
-<p>目前已实现的四个场景：</p>
-<h4>场景一：以渣定产·园区物料平衡仿真</h4>
-<p>给定磷石膏消纳能力上限与各支路请求处理量，判断是否超限，超限时给出三种压减方案供参考。</p>
-<img src="uploads/638ec401-a841-4ea7-8985-3073224d021b.png" alt="" loading="lazy">
-<p>不是自动下发的排产指令，最终决策仍由生产调度人员完成。</p>
-<h4>场景二：渣库渗滤液早期预警（示意）</h4>
-<p>这个场景基于一个真实发生过的事件——2017年环保督查发现，渗滤液先漏、后测到，顺序是先导指标先漂移，总磷在泉点出露后才被发现。</p>
-<p>逻辑是：防渗膜异常、电导率、边坡位移等先导指标，理论上能在总磷于泉点超标之前反映异常。</p>
-<img src="uploads/984b1d12-c194-4a20-8c35-6f00a5bf7244.png" alt="" loading="lazy">
-<p>图中示意：先导指标率先持续偏离基线，总磷在约43天后才于泉点突破特别排放限值——提前预警。</p>
-<h4>场景三：浮选投料·滞后化验软测量方法验证</h4>
-<p>用真实铁矿浮选数据（CCO）验证“实时传感器预测滞后化验指标”的可行性。</p>
-<img src="uploads/bb1e45c0-8b90-46cb-bf1a-f0c5c92d5c98.png" alt="" loading="lazy">
-<p><b>结论：效果不理想，还不能用。准确度比“什么都不看、直接报一个固定数字”稍微好一点点，强得很有限。</b></p>
-<p>不是所有尝试都成功，但失败本身也是信息。</p>
-<h4>场景四：金属盐投加沉淀·方法验证</h4>
-<p>用真实污水厂化学除磷SCADA数据验证沉淀反应的控制变量能否解释残留浓度。</p>
-<img src="uploads/cd26d6a3-3daa-49d5-b456-ed89ec2a45f5.png" alt="" loading="lazy">
-<p><b>结论：效果不错，R²约0.68，但需警惕闭环反馈耦合。投药量和残留浓度本来就是绑在一起变化的，准确度里有系统自己的调节规律，不完全是模型独立发现的新东西。</b></p>
-<h3>03 我们想找什么样的人聊</h3>
-<p>如果你符合以下任意一条，欢迎上手试一试、提意见：</p>
-<ul><li>化工企业的生产调度、工艺工程师</li><li>从事环保管理、环境监测的从业者</li><li>关注AI在流程工业落地的产品经理或技术负责人</li><li>经历过“事后才发现问题”的一线操作人员</li></ul>
-<h3>写在最后</h3>
-<p>Algorithm is the last mile,the first mile is always on‑site.</p>
-<p>这套系统的核心不是“AI很厉害”。是一个十年没彻底解决的问题，AI能否在“事后发现”和“事故扩大”之间增加一个缓冲层。在训练模型之前，先训练自己对真实世界的理解。AI落地，从搞懂一个真实业务场景开始。</p>
-<p>欢迎来试一试。</p>
-      </article>
-    </details>
-    <details class="note-item">
-      <summary class="note"><span class="date mono">2026.08</span><span class="title">企业 AI 落地（2）：一套能让 AI 真正跑起来的五步工作法</span><span class="status mono">约 5 分钟</span></summary>
-      <article class="article">
-<blockquote>上篇讲了"为什么"——AI落地的关键是翻译，不是技术。这篇讲"怎么做"——把认识落成一套可复制的动作。</blockquote>
-<hr>
-<h3>开场：认识和方法之间，差一个"怎么做"</h3>
-<p>如果你已经读懂了上篇的认知——翻译比使用重要、设计比操作重要、赋能比替代重要——那接下来的问题是：</p>
-<p><b>具体怎么干？</b></p>
-<p>这篇给你一套完整可执行的方法。它不是理论，是我做了药店出入库、国企人事系统、保密数据系统、多智能体协作这些项目后，沉淀下来的固定打法。照着走，至少能让这件事"知道第一步做什么"。</p>
-<hr>
-<h3>一套可复制的工作方法</h3>
-<p>我做每一个项目，基本都走同样的五步：</p>
-<div class="tbl"><table><tr><th>步骤</th><th>动作</th><th>需要的能力</th></tr><tr><td>1. 跟岗观察</td><td>去看同事每天在忙什么、卡在哪、重复什么</td><td>业务敏感度</td></tr><tr><td>2. 痛点定位</td><td>找到那个"繁琐、高频、易错"的环节</td><td>抽象能力</td></tr><tr><td>3. 流程拆解</td><td>把模糊的"记单子"拆成"拍照→识别→填表"</td><td>逻辑拆解力</td></tr><tr><td>4. 翻译封装</td><td>拆成AI动作链 + 写触发规则 + 写操作文档</td><td>翻译能力（最核心）</td></tr><tr><td>5. 赋能输出</td><td>教会同事 + 形成案例 + 对外分享</td><td>传播与复制能力</td></tr></table></div>
-<p>下面逐步拆开讲。</p>
-<h4>第1步：跟岗观察——先别急着谈AI</h4>
-<p>很多项目一上来就聊工具、聊AI能干什么。这是错的。</p>
-<p>正确的做法是先闭嘴，去看。坐在同事旁边，看他们每天到底在忙什么、卡在哪、哪些事反复在做。<b>AI介入的前提，是你先真的搞懂这份工作。</b></p>
-<h4>第2步：痛点定位——找到那件"繁琐、高频、易错"的事</h4>
-<p>不是所有环节都值得上AI。真正值得做的，是同时满足三个特征的事：</p>
-<ul><li><b>繁琐</b>：步骤多、重复、机械；</li><li><b>高频</b>：每天都在发生，而不是一年几次；</li><li><b>易错</b>：靠人容易漏、容易错。</li></ul>
-<p>药店老板的出入库符合这三条；国企的薪资核算符合这三条。找到这样的环节，AI的价值才是实的。</p>
-<h4>第3步：流程拆解——把模糊的"记单子"拆成清晰的步骤</h4>
-<p>客户描述工作时是模糊的——"我就是记单子"。你不能拿这句话去配AI，得把它拆开：</p>
-<p>"记单子" → 拍照 → 识别商品 → 填数量 → 生成台账 → 人工核对 → 归档</p>
-<p>拆到这一步，AI插在哪、人做什么、哪些能自动化，一目了然。<b>这一步最考验逻辑拆解力，也是后面所有工作的地基。</b></p>
-<h4>第4步：翻译封装——整篇方法的核心</h4>
-<p>这是我说的"翻译"真正落地的地方。把拆好的流程，翻成三样东西：</p>
-<ol><li><b>AI动作链</b>：每一步AI具体做什么、输入输出是什么；</li><li><b>触发规则</b>：什么情况启动、什么情况停止、什么情况回退；</li><li><b>操作文档</b>：员工照着就能用的指南，不用动脑。</li></ol>
-<p>这一步最难复制、也最值钱。前面的观察、定位、拆解，都是为它做铺垫；后面的赋能，只是把它交付出去。</p>
-<h4>第5步：赋能输出——让同事真的用起来</h4>
-<p>系统做完了，员工不会用，等于白做。</p>
-<p>不是开一场培训会就完事，而是先找3-5个"种子用户"——业务熟练、对新工具有好奇心的人——手把手教会。等他们用出效果，再由他们带动其他人。</p>
-<p><b>培训不是教功能，是教"什么时候该想到用AI"。功能会忘，但思维方式不会。</b></p>
-<hr>
-<h3>怎么找到适合自己企业的第一个场景</h3>
-<p>回到最开始的问题：企业不知道从哪里开始。</p>
-<p>我的经验是，与其想清楚再动手，不如先找一个足够痛的场景，快速跑起来，看到效果之后自然知道下一步。</p>
-<p><b>适合第一批落地的场景，通常同时满足三个条件：</b></p>
-<ol><li><b>业务痛点足够疼</b>：员工主动提需求，而不是领导强推。</li><li><b>数据基础过得去</b>：不需要大动干戈做数据清洗，现有资料和流程已经可以支撑。</li><li><b>风险边界清晰</b>：即使出错，也在可控范围内，有人能兜底。</li></ol>
-<p>按这三个条件过滤，我从上百个场景中筛出了几个优先级最高的：</p>
-<h4>场景一：知识问答</h4>
-<p>企业制度、产品资料、技术文档分散在各个角落，员工遇到问题时，查找耗时，还难以判断资料是否准确、是否为最新版本。</p>
-<p><b>做法</b>：不是推荐一套知识库系统，而是先和客户一起梳理——哪些文档是最常用的、哪些问题是被问得最多的。然后用最简单的方式搭起来，跑起来，再迭代。</p>
-<h4>场景二：采购信息汇总</h4>
-<p>采购人员寻找新供应商时，需要在多个平台反复搜索，耗费时间，也容易错过更合适的供应资源。</p>
-<p><b>做法</b>：不是上一个智能采购系统，而是先帮采购人员梳理：他们现在怎么找供应商、哪些步骤最费时间、有哪些信息是可以自动汇总的。从一个具体的小环节切入，而不是整体替换。</p>
-<h4>场景三：合同审查</h4>
-<p>合同量大、条款复杂，人工审查耗时且容易遗漏风险。</p>
-<p><b>做法</b>：不是上一个AI法务平台，而是先帮法务人员梳理：他们最怕哪种类型的风险、最常审哪种类型的合同、审一份合同最费时间的环节在哪里。从最痛的那个点开始。</p>
-<h4>场景四：财务发票核对</h4>
-<p>财务人员需要人工识别发票内容、核对报销单据，工作重复、数据量大，容易积压和差错。</p>
-<p><b>做法</b>：不是上一个RPA系统，而是先和财务一起梳理：发票核对的完整流程是什么、哪些步骤是机械重复的、哪些环节需要人工判断。从机械重复的那几步开始。</p>
-<hr>
-<h3>一套简单的评估方法</h3>
-<p>如果你的企业想系统地评估哪些场景值得优先做，可以用一个简单的打分思路：</p>
-<div class="tbl"><table><tr><th>维度</th><th>权重</th><th>评估问题</th></tr><tr><td>业务痛点强度</td><td>30分</td><td>这个场景的问题，员工有多痛？痛到影响工作情绪了吗？</td></tr><tr><td>使用频率</td><td>20分</td><td>这件事每天都在发生，还是一年只遇到几次？</td></tr><tr><td>数据基础</td><td>20分</td><td>相关文档和资料是否齐全？不需要大动干戈做清洗？</td></tr><tr><td>规则清晰度</td><td>15分</td><td>这件事有没有明确的制度、流程、标准和检查清单？</td></tr><tr><td>风险可控度</td><td>10分</td><td>AI处理错了，后果严重吗？有人能兜底吗？</td></tr><tr><td>推广复制能力</td><td>5分</td><td>一个部门跑通了，能复制到其他部门吗？</td></tr></table></div>
-<p>评分较高的场景进入第一批建设；价值高但数据条件不足的场景，可以先做流程梳理；价值低、实施难度又高的场景，暂缓。</p>
-<hr>
-<h3>工具只是手段</h3>
-<p>聊了这么多，可能会有人问：你用的什么工具？</p>
-<p>Codex、Claude、WorkBuddy、还有我们自研的多智能体执行系统ForgeOne——这些是我日常使用的工具链。但工具不是重点。<b>同样的场景，换一套工具也能做。</b> 真正不能替换的，是蹲在现场看客户怎么干活的那个过程。</p>
-<p>不同工具适合不同的环节：</p>
-<ul><li>需要快速出原型，用Codex或Claude直接生成；</li><li>需要改造工作流，用WorkBuddy做流程编排；</li><li>需要多个环节串联执行，用ForgeOne做多智能体协作；</li><li>涉及保密数据，AI辅助搭建、数据不出网。</li></ul>
-<p><b>工具选型的依据不是哪个更先进，而是哪个更匹配当下的业务约束。</b></p>
-<hr>
-<h3>下篇小结</h3>
-<p>把这套方法浓缩成一句话：</p>
-<blockquote><b>别想清楚了再动手。先找一个最痛的场景，用五步法跑起来，看到效果，下一步自然就清楚了。</b></blockquote>
-<p>第一篇文章（上篇）讲清了"为什么"——翻译比技术重要；这一篇给出了"怎么做"——五步工作法、挑场景、评估、选工具。</p>
-<p>两篇合在一起，就是我对"企业AI如何落地"的完整回答。</p>
-<p><b>我是AI流程架构师。</b> 不写代码，但能把业务流程拆成AI能跑的步骤；不教操作，但能让同事"不用学就会用"。</p>
-<hr>
-<p class="sign">AI进企业的第一道坎，不是技术，是翻译。而我就是那个翻译官。</p>
-      </article>
-    </details>
-    <details class="note-item">
-      <summary class="note"><span class="date mono">2026.08</span><span class="title">企业 AI 落地（1）：别急着教员工用 AI，先想想&quot;翻译&quot;这件事</span><span class="status mono">约 6 分钟</span></summary>
-      <article class="article">
-<blockquote>AI落地的关键，不是"教人用工具"，而是"把业务翻译成AI能执行的工作流"。这需要的是流程架构师，不是工具操作员。<br>—— 企业AI落地方法论 · 合集第一篇</blockquote>
-<hr>
-<h3>一个真实困境</h3>
-<p>"我们研究AI半年了，领导也很重视，但就是不知道从哪里开始。"</p>
-<p>这是过去两年我在和各种企业打交道时，听到最多的一句话。</p>
-<p>企业面临的不是技术焦虑，是决策焦虑——信息太多、场景太多、选择太多，反而不知道先做什么。我见过太多企业花几个月做调研、写PPT、开评审会，最后一个场景都没落地。</p>
-<p><b>真正的难题不是"AI能做什么"，而是"我该从哪里开始做"。</b></p>
-<p>而在回答这个问题之前，我想先讲几段真实的经历。它们共同指向一个结论：AI落地的第一道坎，从来不是技术。</p>
-<hr>
-<h3>我帮他们做了什么</h3>
-<p>过去一段时间，我在做一件具体的事：驻扎在客户现场，帮他们从日常工作中找到可以用AI提效的环节，然后真正落地到使用。</p>
-<p>以下是几个真实的案例。</p>
-<h4>案例一：药店老板的出入库</h4>
-<p>一位药店老板，每天花大量时间手写出入库记录。我问他：能不能拍照？他眼睛一亮：可以。</p>
-<p>于是我给他做了一个工具——拍照就能记录，照片自动识别商品名和数量，自动生成台账。他现在每天花在出入库上的时间，从半小时降到了几分钟。</p>
-<p><b>技术难度：极低。但我花了很长时间和他一起梳理：哪些环节可以合并，哪些信息必须人工确认，整个流程怎么跑通。</b></p>
-<h4>案例二：国企人事薪资管理系统</h4>
-<p>一家国企，员工很多，薪资核算靠Excel表格+人工核对。HR同事对每一条薪资规则都清楚，但说不清规则之间的关系——什么时候触发调薪、什么时候该停发、什么时候需要重新核算。</p>
-<p>我和她一起，把这些"说不清的关系"一条一条画了出来。画完之后，系统就自然长出来了。</p>
-<p><b>技术难度：中等。但最大的工作量，是和她反复沟通，把她脑子里的隐性逻辑显性化。</b></p>
-<h4>案例三：配套的操作手册和视频教程</h4>
-<p>系统做完之后，我发现光有系统还不够——使用者的习惯不会自动改变。</p>
-<p>于是我给每个系统都配套了操作手册和使用视频。药店老板照着视频，三分钟学会；国企同事拿着手册，可以自主排查常见问题。</p>
-<p><b>交付物不是一份PPT，是一套有人用的系统。</b></p>
-<h4>案例四：涉及核心保密数据的系统搭建</h4>
-<p>有一类企业数据——员工薪酬明细、核心配方、经营利润——碰都不能碰公网。</p>
-<p>我的做法是：用AI辅助搭建一套内部系统，数据全程不出局域网。AI负责写代码、搭架构、调逻辑，人负责定义规则和验收结果。最终交付的是一个跑在内网的独立系统，既能用AI的能力，又不触碰数据安全红线。</p>
-<p><b>技术难度：中高。关键不是能不能做，而是搞清楚"哪些事交给AI，哪些事必须人来把控"。</b></p>
-<h4>案例五：多智能体协作处理复杂任务</h4>
-<p>有些业务不是单一工具能解决的——比如一个审批流程涉及数据提取、规则校验、风险预警、报告生成四个环节，每个环节的输入输出都不同。</p>
-<p>我用自研的多智能体执行系统（ForgeOne），把每个环节交给一个专门的"智能体"处理，它们之间自动传递数据、协同工作。人只需要定义每个环节的规则，系统自己跑通整条链路。</p>
-<p><b>技术难度：高。但核心工作量不在写代码，在于拆解业务：每个环节的输入是什么、输出该交给谁、异常怎么回退。</b></p>
-<h4>案例六：AI无法替代的人工环节</h4>
-<p>不是所有工作都适合用AI。有些环节必须人来做——面对面沟通、需要判断力的决策、涉及信任关系的场景。</p>
-<p>我的做法是：把AI能做的全部自动化，剩下必须人做的部分，设计成标准化的工作流。每一步谁做、做什么、做完交给谁，流程图上画得清清楚楚。</p>
-<p><b>技术难度：低。但价值极高——员工终于知道自己该干什么、什么时候干、干完交给谁。</b></p>
-<h4>案例七：培训核心员工用AI提质增效</h4>
-<p>系统做完了，员工不会用，等于白做。</p>
-<p>我的做法不是开一场培训会就完了，而是先找到3-5个"种子用户"——他们本身业务熟练、对新工具有好奇心——手把手教他们用AI处理日常工作。等他们用出效果了，再由他们去带动其他人。</p>
-<p><b>关键心得：培训不是教功能，是教"什么时候该想到用AI"。功能会忘，但思维方式不会。</b></p>
-<hr>
-<h3>落地的真实难点</h3>
-<p>做完这些案例之后，我对"AI落地难"这件事有了不一样的理解。</p>
-<p>很多人以为难点在于：不知道怎么用AI、哪个AI工具更好、Prompt怎么写。</p>
-<p><b>但真正卡住的环节，从来不是这些。</b></p>
-<h4>难点一：从工作中找到可以用AI提效的环节</h4>
-<p>客户知道自己在做什么，但说不清哪些环节可以合并、可以省略、可以自动化。</p>
-<p>药店老板知道出入库怎么记，但从来没想过"拍照就能记"这件事。国企HR知道薪资怎么算，但从来没梳理过"人员流转"和"薪资核算"之间的触发关系。</p>
-<p><b>帮她画清楚工作地图，才是真正的价值。</b></p>
-<h4>难点二：真正落地到使用</h4>
-<p>做一个能跑通的概念验证不难，但让人真正用起来、用得顺手、出了问题知道怎么处理——这才是挑战。</p>
-<p>使用者的习惯不会自动改变。系统上线≠落地成功。</p>
-<h4>难点三：沟通成本和环节设计</h4>
-<p>每个客户的业务流程都是独一无二的。标准化的SaaS解决不了的问题，往往在于环节之间的逻辑关联。</p>
-<p>一件事触发另一件事，另一件事的结果又影响第三件事——这种事务之间的关联，才是设计的核心。</p>
-<hr>
-<h3>三个核心认知</h3>
-<p>做了这么多案例之后，我提炼出三个认知。它们是我做这件事的底层逻辑，也解释了为什么"教人用AI"这条路走不通。</p>
-<h4>认知一："翻译"比"使用"重要</h4>
-<p>大部分企业培训AI，是在教员工学AI的语法——怎么提问、怎么描述需求、怎么写Prompt。</p>
-<p>但我做的正好相反：<b>不是让人学会AI的语言，而是让AI学会业务的语言。</b></p>
-<p>把"记出入库"翻译成"拍照→识别→生成台账"，把"算薪资"翻译成"人员变动→触发调薪→重新核算"。AI听得懂的不是业务，是我翻译过去的动作链。</p>
-<p>所以问题的关键从来不在于员工"会不会问"，而在于有没有人把业务翻译成AI能执行的东西。</p>
-<h4>认知二："设计"比"操作"重要</h4>
-<p>企业里不缺会点按钮的人，缺的是能设计"别人怎么点按钮"的人。</p>
-<p>当你把业务拆成流程、把流程配成规则、把规则封装成员工不用动脑就能照做的指南——员工不再是操作员，而是流程的受益者。他们不需要记住每一件事怎么做，只需要按照设计好的工作流执行。</p>
-<p><b>做AI落地，我卖的不是工具，是"别人怎么用工具"这件事的设计。</b></p>
-<h4>认知三："赋能"比"替代"重要</h4>
-<p>很多人担心AI会取代员工——这不是我的视角。</p>
-<p>我做的是让AI把重复、繁琐、易错的部分吃掉，把员工从"这玩意儿怎么用"的困惑里解放出来，去做那些AI做不了的事。员工没有被替代，他们只是不再需要做机器擅长的事。</p>
-<p><b>AI进企业，替代的从来不是人，是重复劳动。</b></p>
-<hr>
-<h3>上篇小结</h3>
-<p>看完这些案例和三个认知，你应该理解了我为什么说"AI落地的第一道坎不是技术"。</p>
-<p>工具随时在变，案例各有不同，但底层的那件事始终没变：<b>有没有人能把业务翻译成AI能执行的工作流。</b></p>
-<p>这就是上篇想讲的"认识"。至于具体怎么做——五步工作法、怎么挑场景、怎么评估、用什么工具——我们在下篇展开。</p>
-<blockquote><b>下篇预告：《企业AI落地（下篇）：一套能让AI真正跑起来的五步工作法》</b><br>跟岗观察 → 痛点定位 → 流程拆解 → 翻译封装 → 赋能输出，以及怎么挑对第一个场景。</blockquote>
-<hr>
-<p class="sign">AI进企业的第一道坎，不是技术，是翻译。而我就是那个翻译官。</p>
-      </article>
-    </details>
-    <p class="note-foot mono">更多企业 AI 落地文章，见极星 AI 训练营的 FDE 专栏。</p>
-  </div>
-
-  <div data-key="contact" data-title="联系" data-n="OPEN CHANNEL">
-    <div class="contact-pane">
-      <p>想聊聊 ForgeOne、CEO LAB，或者别的 AI 想法，欢迎写信给我——不管你是想合作，还是单纯想吐槽这个网站。</p>
-      <a class="mail-btn" href="mailto:yuhaozhao531@gmail.com">写邮件给我 ↗</a>
-      <form class="contact-form" data-contact-form hidden novalidate>
-        <p class="mono" style="font-size:.78rem; color:var(--ink-faint); margin:0;">或者直接在这里留言：</p>
-        <label class="cf-field">姓名<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
-        <label class="cf-field">邮箱<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
-        <label class="cf-field">内容<textarea name="message" required maxlength="5000" rows="5"></textarea></label>
-        <button type="submit" class="mail-btn">发送 ↗</button>
-        <p class="cf-status mono" role="status" aria-live="polite"></p>
-      </form>
-      <p class="foot-sign">© 2026 Yuhao Zhao · 最近更新 2026.09</p>
-    </div>
-  </div>
-
+</article>
+</details>
+<p class="note-foot mono">更多企业 AI 落地文章，见极星 AI 训练营的 FDE 专栏。</p>
 </div>
-
+<div data-key="contact" data-n="OPEN CHANNEL" data-title="联系">
+<div class="contact-pane">
+<p>想聊聊 ForgeOne、CEO LAB，或者别的 AI 想法，欢迎写信给我——不管你是想合作，还是单纯想吐槽这个网站。</p>
+<a class="mail-btn" href="mailto:yuhaozhao531@gmail.com">写邮件给我 ↗</a>
+<form class="contact-form" data-contact-form="" hidden="" novalidate="">
+<p class="mono" style="font-size:.78rem; color:var(--ink-faint); margin:0;">或者直接在这里留言：</p>
+<label class="cf-field">姓名<input autocomplete="name" maxlength="100" name="name" required="" type="text"/></label>
+<label class="cf-field">邮箱<input autocomplete="email" maxlength="200" name="email" required="" type="email"/></label>
+<label class="cf-field">内容<textarea maxlength="5000" name="message" required="" rows="5"></textarea></label>
+<button class="mail-btn" type="submit">发送 ↗</button>
+<p aria-live="polite" class="cf-status mono" role="status"></p>
+</form>
+<p class="foot-sign">© 2026 Yuhao Zhao · 最近更新 2026.12</p>
+</div>
+</div>
+</div>
 <script>
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1020,7 +1340,7 @@
   var state = {};
   try{ state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }catch(e){ state = {}; }
 
-  var allKeys = ['about','jidiantong','forgeone','ceolab','fde','sentinel','polaris','direction','interview','her','notes','contact'];
+  var allKeys = ['about','forgeone','ceolab','fde','sentinel','polaris','direction','interview','her','notes','contact'];
   var total = allKeys.length;
 
   var planets = Array.prototype.slice.call(document.querySelectorAll('.planet'));
@@ -1093,7 +1413,9 @@
     lastFocused = triggerEl;
     drawerN.textContent = pane.getAttribute('data-n');
     drawerTitle.textContent = pane.getAttribute('data-title');
+    drawer.classList.toggle('reading', key === 'notes' || key === 'fde');
     drawerBody.innerHTML = pane.innerHTML;
+    drawerBody.scrollTop = 0;
     drawerBody.style.transition = 'none'; drawerBody.style.opacity = reduced ? '1' : '0';
     typeDecode('> LINK ESTABLISHED — DECODING TRANSMISSION...', function(){
       drawerBody.style.transition = 'opacity .4s ease'; drawerBody.style.opacity = '1';
@@ -1106,6 +1428,7 @@
     if(key==='about' && !ledeStarted){ ledeStarted=true; if(reduced){ renderLedeStatic(); } else { typeLede(); } }
   }
   function closeDrawer(){
+    if (routeKeys.includes(location.hash.slice(1))) history.replaceState(null,'',location.pathname+location.search);
     drawer.classList.remove('on'); scrim.classList.remove('on');
     system.classList.remove('paused'); sun.classList.remove('paused');
     document.body.style.overflow = '';
@@ -1135,6 +1458,44 @@
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && drawer.classList.contains('on')) closeDrawer(); });
 
   if(state['about']){ ledeStarted=true; renderLedeStatic(); }
+  var routeKeys = ['notes','evals','self','estimate','bag','dispatch'];
+  function goToEntry(){
+    var entry=location.hash.slice(1);
+    if (!routeKeys.includes(entry)) {
+      if (drawer.classList.contains('on')) closeDrawer();
+      return;
+    }
+    var paneKey=routeKeys.indexOf(entry)<3?'notes':'fde';
+    var origin=document.querySelector('.latest a[href="#'+entry+'"]');
+    openDrawer(paneKey,origin);
+    if(entry==='notes') return;
+    var item=drawerBody.querySelector('[data-entry="'+entry+'"]');
+    if(item){
+      item.open=true;
+      item.querySelector('summary').focus({preventScroll:true});
+      drawerBody.scrollTop=item.getBoundingClientRect().top-drawerBody.getBoundingClientRect().top;
+    }
+  }
+  window.addEventListener('hashchange',goToEntry);
+  if(location.hash) goToEntry();
+  drawerBody.addEventListener('change',function(e){
+    if(!e.target.matches('[data-pricing]')) return;
+    var lab=e.target.closest('.lab');
+    var i=e.target.selectedIndex;
+    var rows=[[500,590,540,400,250],[440,550,480,400,250],[500,550,480,400,250],[500,590,540,400],[500,590,540,400,300,250]][i];
+    var total=rows.reduce(function(a,b){return a+b},0);
+    var hints=[
+      '一笔新价 10:00 生效，10:15 才录入。10:10 发货的 30 件仍按每件 18 美元算，10:15 发货的 25 件已经可以用 16 美元的新价。',
+      '把中午最新价格套在过去的发货单上，前三笔分别少算了 60、40 和 60 美元。总额跌到审批线以下，漏掉一次复核。',
+      '两笔发货用到了当时还没录入的新价格，合计少算 100 美元。有效日期相同，录入时间仍会改变结果。',
+      '撤销在 11:45 生效，但到 12:04 才录入。中午还看不到这条记录，提前扣掉 250 美元就会漏掉复核。',
+      '规则包含 12:00 整。漏掉这笔撤销会多算 300 美元，即便最后仍交给主管，金额也是错的。'
+    ];
+    lab.querySelector('output').textContent=total.toLocaleString('en-US')+' 美元 · '+(total>=2200?'需要复核':'常规处理');
+    lab.querySelector('.math').textContent=rows.join(' + ');
+    lab.querySelector('[data-reason]').textContent=hints[i];
+  });
+
   // ---- contact form: only shown where the Node backend exists (server copy), hidden on GitHub Pages ----
   var hasBackend = false;
   fetch('/api/posts', { method:'GET' }).then(function(r){
@@ -1165,3 +1526,4 @@
   });
 })();
 </script>
+</body></html>
