@@ -491,7 +491,9 @@
   .meta-bar{
     display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;
   }
-  @media (max-width:640px){ .meta-bar{ grid-template-columns:1fr; } }
+  .meta-card{ min-width:0; }
+  .meta-card > div{ min-width:0; }
+  @media (max-width:640px){ .meta-bar{ grid-template-columns:minmax(0,1fr); } }
   .meta-card{
     display:flex; align-items:center; justify-content:space-between; gap:14px;
     padding:18px 20px; border-radius:var(--radius-md);
@@ -677,6 +679,98 @@
     .reveal-item{ opacity:1 !important; transform:none !important; transition:none !important; }
     .b-card, .w-card, .row, .drawer{ transition:none !important; }
   }
+
+  /* Training cases */
+  #training-showcase{ scroll-margin-top:76px; }
+  .tr-home{ display:grid; grid-template-columns:1.05fr 1fr; gap:16px; }
+  .tr-home-side{ display:grid; gap:16px; min-width:0; }
+  .tr-home .b-card{ grid-column:auto; }
+  .tr-home .tr-home-main{ padding:28px; background:radial-gradient(ellipse at 100% 0%,rgba(251,191,36,.12),transparent 58%),linear-gradient(160deg,rgba(16,23,39,.90),rgba(8,12,22,.94)); }
+  .tr-home-main .b-title{ font-size:1.65rem; margin-top:12px; }
+  .tr-home-main .b-desc{ font-size:.95rem; max-width:40ch; margin-top:14px; }
+  .tr-time{ font-size:.72rem; color:var(--ink-faint); }
+  .tr-flow{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin:28px 0 4px; }
+  .tr-flow li{ font-size:.74rem; color:var(--ink-bright); border:1px solid var(--amber-line); background:var(--amber-dim); border-radius:999px; padding:5px 12px; }
+  .tr-item[open] > .article{ animation:trOpen .38s var(--ease-out); padding-top:16px; }
+  .tr-item > summary::after{ content:"+"; color:var(--ink-faint); font-family:'JetBrains Mono',monospace; flex:none; transition:transform .25s ease; }
+  .tr-item[open] > summary::after{ transform:rotate(45deg); }
+  .tr-item[open] > summary .status{ color:var(--amber); }
+  .tr-featured{ border-color:var(--amber-line); background:linear-gradient(150deg,rgba(251,191,36,.08),rgba(15,22,38,.65) 45%); }
+  .tr-meta{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px; }
+  .tr-meta div{ padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.025); }
+  .tr-meta dt{ font-size:.72rem; color:var(--ink-faint); margin-bottom:3px; }
+  .tr-meta dd{ margin:0; font-size:.86rem; color:var(--ink-bright); line-height:1.6; }
+  .article .tr-steps{ list-style:none; padding:0; margin:0 0 16px; }
+  .tr-steps li{ display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; padding:9px 0; border-bottom:1px solid rgba(148,173,214,.10); margin:0; }
+  .article .tr-result{ padding:12px 14px; border-radius:10px; background:rgba(94,234,212,.06); border:1px solid rgba(94,234,212,.16); }
+  .article{ scroll-margin-top:12px; }
+  .tr-item{ scroll-margin-top:12px; }
+  @keyframes trOpen{ from{ opacity:0; transform:translateY(-5px); } to{ opacity:1; transform:none; } }
+  @media(max-width:820px){ .tr-home{ grid-template-columns:1fr; } }
+  @media(max-width:560px){
+    .tr-home .tr-home-main{ padding:22px 20px; }
+    .tr-home-main .b-title{ font-size:1.3rem; }
+    .tr-meta{ grid-template-columns:1fr; }
+    .tr-steps li{ grid-template-columns:1fr; gap:2px; }
+    .tr-item > summary{ flex-wrap:wrap; gap:6px; }
+    .tr-item > summary .title{ flex-basis:100%; }
+    .tr-item > summary::after{ margin-left:auto; }
+  }
+  @media(prefers-reduced-motion:reduce){ .tr-item[open] > .article{ animation:none; } }
+
+  /* Training upgrade: courses, outlines, pricing */
+  .tr-home-key{ background:linear-gradient(155deg,rgba(251,191,36,.06),rgba(12,17,30,.92) 55%); }
+  .tr-pill{ font-size:.68rem; color:var(--amber); border:1px solid var(--amber-line); border-radius:999px; padding:2px 9px; }
+  .tr-flow-sm{ margin:14px 0 0; gap:6px; }
+  .tr-flow-sm li{ padding:3px 9px; font-size:.7rem; }
+  .tr-strip{ display:grid; grid-template-columns:1.15fr 1fr; gap:16px; margin-top:16px; }
+  .tr-strip-col{ min-width:0; padding:20px 22px; border-radius:var(--radius-lg); border:1px solid var(--line); background:var(--surface); backdrop-filter:blur(10px); }
+  .tr-strip-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+  .tr-strip-go{ background:none; border:0; color:var(--ink-faint); font-size:.74rem; cursor:pointer; padding:0; transition:color .2s ease; }
+  .tr-strip-go:hover{ color:var(--amber); }
+  .tr-chips{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .tr-chips button{ font:inherit; font-size:.8rem; color:var(--ink-bright); background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:999px; padding:6px 13px; cursor:pointer; transition:border-color .22s ease, background .22s ease, transform .24s var(--ease-spring); }
+  .tr-chips button:hover{ border-color:var(--amber-line); background:var(--amber-dim); transform:translateY(-1px); }
+  .tr-mini-price{ display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin:0; }
+  .tr-mini-price div{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; padding:7px 0; border-bottom:1px dashed rgba(148,173,214,.14); min-width:0; }
+  .tr-mini-price dt{ font-size:.8rem; color:var(--ink); }
+  .tr-mini-price dd{ margin:0; font-size:.82rem; color:var(--amber); font-weight:600; text-align:right; }
+  .tr-jump{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 6px; }
+  .tr-jump button{ font:inherit; font-size:.76rem; color:var(--ink); background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; transition:border-color .2s ease, color .2s ease; }
+  .tr-jump button:hover{ color:var(--amber); border-color:var(--amber-line); }
+  .tr-key{ border-color:rgba(251,191,36,.28); }
+  .tr-outline{ margin:0 0 14px; padding:12px 14px 6px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.02); }
+  .tr-outline h4{ margin:0 0 8px; font-size:.8rem; letter-spacing:.04em; color:var(--cyan); font-weight:600; }
+  .tr-outline ol{ margin:0; padding:0 0 0 20px; }
+  .tr-outline li{ font-size:.88rem; color:#b6c4da; line-height:1.75; margin:0 0 6px; }
+  .tr-outline li b{ color:var(--ink-bright); }
+  .tr-price{ display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; margin:0 0 14px; padding:10px 14px; border-radius:10px; border:1px solid var(--amber-line); background:var(--amber-dim); font-size:.88rem; color:var(--ink-bright); }
+  .tr-price span{ font-size:.7rem; color:var(--amber); letter-spacing:.06em; }
+  .tr-price-table table{ width:100%; border-collapse:collapse; font-size:.84rem; }
+  .tr-price-table th, .tr-price-table td, .tr-tiers th, .tr-tiers td{ padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); line-height:1.6; color:#b6c4da; }
+  .tr-price-table th, .tr-tiers th{ color:var(--ink-bright); font-weight:600; background:rgba(255,255,255,.03); white-space:nowrap; }
+  .tr-price-table td:last-child{ color:var(--amber); }
+  .tr-price-table td b{ color:var(--ink-bright); }
+  .tr-tiers td:last-child{ color:var(--amber); white-space:nowrap; }
+  .tr-note{ font-size:.8rem !important; color:var(--ink-faint) !important; }
+  .list-group[data-entry]{ scroll-margin-top:12px; }
+  .legend-col{ min-width:0; }
+  @media (max-width:860px){ .legend{ grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:820px){ .tr-strip{ grid-template-columns:1fr; } }
+  @media (max-width:640px){
+    .tr-price-table table, .tr-price-table tbody, .tr-price-table tr, .tr-price-table td{ display:block; width:100%; }
+    .tr-price-table tr:first-child{ display:none; }
+    .tr-price-table tr{ padding:10px 12px; border-bottom:1px solid var(--line); }
+    .tr-price-table td{ border:0; padding:3px 0; }
+    .tr-price-table td::before{ display:block; font-size:.68rem; color:var(--ink-faint); letter-spacing:.04em; }
+    .tr-price-table td:nth-child(2)::before{ content:"适合对象"; }
+    .tr-price-table td:nth-child(3)::before{ content:"时长 / 形式"; }
+    .tr-price-table td:nth-child(4)::before{ content:"核心大纲"; }
+    .tr-price-table td:nth-child(5)::before{ content:"参考报价范围"; }
+    .tr-mini-price{ grid-template-columns:1fr; }
+  }
+  html{ overflow-x:hidden; }
+  .galaxy-shell{ overflow:clip; }
 </style>
 </head>
 <body>
@@ -688,12 +782,13 @@
     <span class="hud-sys mono">YUHAO-ZHAO // ORBITAL SYSTEM</span>
     <nav class="hud-nav" aria-label="快捷导航">
       <a href="#showcase">在线原型</a>
+      <a href="#training-showcase">培训课程</a>
       <a href="#writing">精选文章</a>
       <a href="#directory">星图索引</a>
       <button type="button" data-open-key="about">关于我</button>
     </nav>
     <div class="hud-track" aria-hidden="true"><div class="hud-fill" id="hudFill"></div></div>
-    <span class="hud-count mono" id="hudCount">已探索 0/12</span>
+    <span class="hud-count mono" id="hudCount">已探索 0/13</span>
     <a class="hud-mail mono" href="mailto:yuhaozhao531@gmail.com">TRANSMIT ↗</a>
   </div>
 </header>
@@ -765,6 +860,12 @@
         <div class="orbit-pivot" style="--dur:56s; --delay:-36s;">
           <div class="planet-arm" style="--r:clamp(114px, 29%, 156px);">
             <button aria-label="CEO LAB" class="planet cat-b" data-key="ceolab" style="--dur:56s; --delay:-36s;"><span class="planet-dot mono">05</span></button>
+          </div>
+        </div>
+
+        <div class="orbit-pivot" style="--dur:56s; --delay:-22s;">
+          <div class="planet-arm" style="--r:clamp(114px, 29%, 156px);">
+            <button aria-label="培训案例" class="planet cat-b" data-key="training" style="--dur:56s; --delay:-22s;"><span class="planet-dot mono">10</span></button>
           </div>
         </div>
 
@@ -963,7 +1064,73 @@
     </div>
   </section>
 
-  <!-- Featured Writing -->
+  <!-- Training cases -->
+  <section id="training-showcase" aria-labelledby="trainingHeading">
+    <div class="sec-head reveal-item">
+      <div>
+        <div class="sec-eyebrow mono" style="color:var(--amber)">TEACHING // 教学与训练</div>
+        <h2 class="sec-title" id="trainingHeading">培训案例与课程</h2>
+        <p class="sec-sub">已交付的分享与带教、FDE 课程培训、企业一号位一对一授课，以及正在研发的行业课程与参考报价。</p>
+      </div>
+      <button class="btn-ghost" type="button" data-open-key="training">查看全部课程 →</button>
+    </div>
+    <div class="tr-home">
+      <article class="b-card cat-b tr-home-main reveal-item">
+        <div>
+          <div class="b-top"><span class="b-tag mono">千问 AI 落地大会</span><span class="tr-time mono">45 分钟</span></div>
+          <div class="b-body">
+            <h3 class="b-title">当 AI 成为团队，公司如何运转？</h3>
+            <p class="b-desc">面向企业老板、管理者和职场人，讲一个创业者如何从跟 AI 聊天走到给 AI 建一个组织，并用千问办公带听众做出第一个 AI 部门。</p>
+            <ol class="tr-flow mono"><li>讲 AI 组织</li><li>千问办公演示</li><li>现场带练</li></ol>
+          </div>
+        </div>
+        <div class="b-foot"><button class="b-cta" type="button" data-open-key="training" data-open-entry="training-qwen">查看千问分享 <span class="arr" aria-hidden="true">→</span></button><span class="tr-time mono">分享 + 现场实操</span></div>
+      </article>
+      <div class="tr-home-side">
+        <article class="b-card tr-home-key reveal-item">
+          <div>
+            <div class="b-top"><span class="b-tag mono">FDE 课程培训</span><span class="tr-pill mono">研发中</span></div>
+            <div class="b-body"><h3 class="b-title">FDE 实战营：让企业有自己的 AI 落地工程师</h3>
+              <p class="b-desc">面向企业数字化、IT 与业务骨干，带真实业务问题，练会发现、定义、搭建、评测与交付。</p>
+              <ol class="tr-flow tr-flow-sm mono"><li>发现</li><li>定义</li><li>搭建</li><li>评测</li><li>交付</li></ol>
+            </div>
+          </div>
+          <div class="b-foot"><button class="b-cta" type="button" data-open-key="training" data-open-entry="training-fde">看大纲与报价 <span class="arr" aria-hidden="true">→</span></button><span class="tr-time mono">2 天集训 / 6 周</span></div>
+        </article>
+        <article class="b-card tr-home-key reveal-item">
+          <div>
+            <div class="b-top"><span class="b-tag mono">企业一号位一对一授课</span><span class="tr-pill mono">一对一</span></div>
+            <div class="b-body"><h3 class="b-title">老板先学会，再带团队用起来</h3>
+              <p class="b-desc">面向企业老板与一号位，课前诊断后按「会用 → 会搭 → 会造」一对一推进，案例按行业定制。</p>
+            </div>
+          </div>
+          <div class="b-foot"><button class="b-cta" type="button" data-open-key="training" data-open-entry="training-ceo1v1">看授课大纲 <span class="arr" aria-hidden="true">→</span></button><span class="tr-time mono">课前 30 分钟诊断</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="tr-strip reveal-item">
+      <div class="tr-strip-col">
+        <div class="tr-strip-head"><span class="b-tag mono">近期研发课程</span><button class="tr-strip-go mono" type="button" data-open-key="training" data-open-entry="training-dev">查看大纲 →</button></div>
+        <ul class="tr-chips">
+          <li><button type="button" data-open-key="training" data-open-entry="training-claude">Claude 实操通用课纲</button></li>
+          <li><button type="button" data-open-key="training" data-open-entry="training-workbuddy">WorkBuddy 手机工作台</button></li>
+          <li><button type="button" data-open-key="training" data-open-entry="training-textile">纺织厂老板 AI 体验课</button></li>
+          <li><button type="button" data-open-key="training" data-open-entry="training-finance">财税工作怎么用 AI</button></li>
+          <li><button type="button" data-open-key="training" data-open-entry="training-pyramid">AI 落地金字塔 · 一线员工版</button></li>
+        </ul>
+      </div>
+      <div class="tr-strip-col">
+        <div class="tr-strip-head"><span class="b-tag mono">参考报价范围</span><button class="tr-strip-go mono" type="button" data-open-key="training" data-open-entry="training-pricing">查看总览表 →</button></div>
+        <dl class="tr-mini-price">
+          <div><dt>个人一对一辅导</dt><dd>¥1,980 – ¥9,800</dd></div>
+          <div><dt>企业内训工作坊</dt><dd>半天 ¥5,000 起</dd></div>
+          <div><dt>FDE 2 天集训</dt><dd>首期 ¥19,800</dd></div>
+          <div><dt>一号位一对一</dt><dd>按定制深度评估</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section id="writing" aria-labelledby="writingHeading">
     <div class="sec-head reveal-item">
       <div>
@@ -1037,6 +1204,11 @@
       <div class="legend-col cat-b reveal-item">
         <div class="cat-head"><span class="cat-swatch b"></span><h3>教学与训练</h3><span class="cat-note mono">把方法教出去</span></div>
         <div class="cat-group">
+          <button class="row" data-key="training">
+            <span class="row-id mono">10</span>
+            <span class="row-main"><span class="row-name">培训案例与课程</span><span class="row-sub">千问大会 · FDE 课程培训 · 一号位一对一 · 参考报价</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
           <button class="row" data-key="polaris">
             <span class="row-id mono">04</span>
             <span class="row-main"><span class="row-name">极星 AI 训练营</span><span class="row-sub">中文 AI/ML 实战平台 · 阿里云已上线</span></span>
@@ -1343,6 +1515,196 @@
 <div class="tags"><span>重工业</span><span>可行性研究</span><span>只读辅助</span><span>Next.js + FastAPI</span></div>
 <a class="demo-link proto-btn" href="http://47.107.29.95:3080" rel="noopener noreferrer" target="_blank">打开原型 · 序安演示 <span class="arr" aria-hidden="true">↗</span></a>
 <p class="demo-note">完整方法论见「笔记」里的《序安 Process Sentinel：重工业场景的 AI 可行性研究方法论》</p>
+</div>
+</div>
+<div data-key="training" data-n="教学与训练 · 10" data-title="培训案例与课程">
+<div class="proj-detail">
+<p>不教人泛泛地学 AI，而是教每个人把自己的工作讲清楚，交给 AI 去做，再由人来检查结果。</p>
+<nav class="tr-jump" aria-label="培训板块导航">
+<button type="button" data-tr-jump="training-qwen">已交付案例</button>
+<button type="button" data-tr-jump="training-fde">FDE 课程培训</button>
+<button type="button" data-tr-jump="training-ceo1v1">一号位一对一</button>
+<button type="button" data-tr-jump="training-dev">近期研发课程</button>
+<button type="button" data-tr-jump="training-pricing">参考报价</button>
+</nav>
+<div class="list-group"><h3>已交付实战分享与培训案例</h3><span class="mono">4 个</span></div>
+<details class="note-item tr-item tr-featured" data-entry="training-qwen" open>
+<summary class="note"><span class="title">千问 AI 落地大会｜当 AI 成为团队，公司如何运转？</span><span class="status mono">大会分享</span></summary>
+<article class="article">
+<p>分享副题：走进一个创业者的 AI Native 工作现场。主线是从「跟 AI 聊天」，走到「给 AI 建一个组织」。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>企业老板、管理者，以及刚上手千问办公的职场人</dd></div><div><dt>形式</dt><dd>45 分钟 · 主题分享 + 千问办公现场演示与带练</dd></div></dl>
+<ul class="tr-steps">
+<li><b>AI 公司</b><span>讲解自己的 9 个部门 AI 组织是怎么搭起来的：情报、生产、质检、分发、转化和复盘如何接力。</span></li>
+<li><b>管理动作</b><span>设岗位、写说明书、排班、交接、考核，并用质检规则和经验库减少重复出错。</span></li>
+<li><b>千问办公演示</b><span>现场演示交任务、把流程存成技能、设置定时任务，以及结果跑偏后如何修正。</span></li>
+<li><b>现场带练</b><span>听众用手机打开钉钉里的千问办公，按自己的行业和岗位生成一份今日简报，可选择参谋、销售助理或编导。</span></li>
+</ul>
+<p class="tr-result"><b>听众带走</b>　一份可复制的带练提示词，以及「明天先招第一个 AI 员工」的三步起步方法。</p>
+<div class="tags"><span>千问 AI 落地大会</span><span>千问办公</span><span>Agent 协作</span><span>现场带练</span></div>
+<a class="related" href="http://47.107.29.95/workbench/" target="_blank" rel="noopener noreferrer">查看分享中提到的个人工作台 ↗</a>
+</article></details>
+<details class="note-item tr-item" data-entry="training-coach">
+<summary class="note"><span class="title">企业驻场培训与带教</span><span class="status mono">实践经历</span></summary>
+<article class="article">
+<p>为每个落地项目配套操作手册与培训，确保系统上线后真正被使用，而不是停在验收报告阶段。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>企业 AI 落地项目中的使用团队</dd></div><div><dt>形式</dt><dd>驻场培训 · 种子用户带教</dd></div></dl>
+<ul class="tr-steps"><li><b>种子用户带教</b><span>先带教 3–5 名核心员工，再由他们带动团队。</span></li><li><b>岗位资料</b><span>把系统操作沉淀为配套手册和教学视频，帮助非技术背景的使用者上手。</span></li><li><b>药店</b><span>拍摄商品照片即可识别商品并生成出入库台账，配套操作手册与教学视频，老板照着视频 3 分钟上手。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　随落地项目交付的操作手册、教学视频和可继续带动团队的种子用户。</p>
+<div class="tags"><span>企业驻场</span><span>带教陪练</span><span>手册与视频</span></div>
+<a class="related" href="#fde">查看 FDE 落地案例 →</a>
+</article></details>
+<details class="note-item tr-item" data-entry="training-ceolab">
+<summary class="note"><span class="title">CEO LAB 青少年 AI 协作课程</span><span class="status mono">已有实践验证</span></summary>
+<article class="article">
+<p>作为 CEO LAB 的创始人，为青少年设计了这套课程，让孩子带着真实问题，与 AI 一起拆解和推进。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>10–15 岁青少年</dd></div><div><dt>形式</dt><dd>7 天 AI 协作能力成长闭环课程</dd></div></dl>
+<ul class="tr-steps"><li><b>课程体系</b><span>问题拆解 → AI 协同 → 测试 → 定价 → 路演 → 复盘。</span></li><li><b>工具支持</b><span>已完成微信小程序 MVP 开发。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　目前进入小规模验证，并在香港进行公益投放。</p>
+<div class="tags"><span>青少年</span><span>AI 协作</span><span>公益</span></div>
+<a class="related" href="#ceolab">查看 CEO LAB →</a>
+</article></details>
+<details class="note-item tr-item" data-entry="training-kunming">
+<summary class="note"><span class="title">昆明 AI 商业化圆桌</span><span class="status mono">社群活动</span></summary>
+<article class="article">
+<p>联合云南本地 1000+ 企业家社群，组织昆明 AI 商业化圆桌。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>中小企业经营者</dd></div><div><dt>形式</dt><dd>社群活动组织 · 圆桌交流</dd></div></dl>
+
+<p class="tr-result"><b>成果与产出</b>　面向中小企业普及 AI 实际应用场景。</p>
+<div class="tags"><span>昆明</span><span>中小企业</span><span>AI 商业化</span></div>
+
+</article></details>
+<div class="list-group"><h3>FDE 课程培训 &amp; 企业一号位一对一授课</h3><span class="mono">3 个</span></div>
+<details class="note-item tr-item tr-featured tr-key" data-entry="training-fde" >
+<summary class="note"><span class="title">FDE 课程培训｜FDE 实战营：让企业有自己的 AI 落地工程师</span><span class="status mono">研发中 · 大纲完成</span></summary>
+<article class="article">
+<p>AI 落地卡住，往往不是模型不够强，而是没人把业务翻译成 AI 能执行、能验收的工作流。这门课训练的就是这种翻译能力：每支队伍带一个自己公司的真实问题进来，带走一个有评测、有人在用的最小系统。</p>
+<dl class="tr-meta">
+<div><dt>对象</dt><dd>企业内部的数字化、IT 与业务骨干；会用 AI 即可，不要求会写代码</dd></div>
+<div><dt>形式</dt><dd>首发 2 天企业集训（≤20 人，3–5 队）+ 课后 30 天答疑；深度版 6 周 × 每周 3 小时 + 演示日</dd></div>
+</dl>
+<div class="tr-outline"><h4>方法主线：FDE 五步</h4><ol>
+<li><b>发现</b>：用「场景回放法」和逻辑链九问访谈业务方，挖出隐性规则；产出现场调研单与流程拆解表。</li>
+<li><b>定义</b>：用三因子评分（重复频率、规则确定性、人工代价）选出第一刀；开工前写下成功标准书，并准备 30 条黄金测试集。</li>
+<li><b>搭建</b>：按问题在确定性自动化、AI 辅助与人工判断之间分工，用最简单的工具先跑通最小闭环。</li>
+<li><b>评测</b>：先看真实运行记录做错误分析，再写评测；修完前 3 类错误后重跑测试集，出评测报告。</li>
+<li><b>交付与扩展</b>：上线与采用计划、红线与权限设计，用客户的语言和数字写价值报告与交接手册。</li>
+</ol></div>
+<div class="tr-outline"><h4>2 天集训安排</h4><ol>
+<li><b>第 1 天 · 找对问题</b>：基线练习 → 为什么 AI 项目卡住 → 场景回放法访谈 → 流程拆解与选第一刀 → 成功标准书与黄金测试集 → 互评复盘。</li>
+<li><b>第 2 天 · 做对系统</b>：工具选择与原型搭建 → 跑测试集 → 错误分析与修正 → 采用计划与价值报告 → 每队演示。</li>
+<li><b>课后 30 天</b>：两次线上答疑，第 30 天收集系统是否在用、用了多少次。</li>
+</ol></div>
+<p class="tr-result"><b>每队结业交付</b>　调研单、成功标准书、黄金测试集、能运行的最小系统、错误分析与评测报告、采用计划、价值报告、交接手册。</p>
+<p class="tr-price"><span class="mono">参考报价</span>2 天集训首期 ¥19,800（≤20 人）；6 周「厂内 FDE」培养 ¥20,000–50,000 / 期；落地陪跑按项目报价</p>
+<div class="tags"><span>FDE</span><span>企业内训</span><span>Evals 评测</span><span>真实业务问题</span></div>
+<a class="related" href="#fde">查看 FDE 落地案例 →</a>
+</article></details>
+<details class="note-item tr-item tr-key" data-entry="training-ceo1v1">
+<summary class="note"><span class="title">企业一号位一对一授课</span><span class="status mono">一对一 · 可定制</span></summary>
+<article class="article">
+<p>面向企业老板和一号位的一对一授课：先让一号位自己把 AI 用进每天的真实工作，再学会判断团队该把哪些工作交给 AI、怎样验收结果，从而带动整个团队落地。课程内容沿用面向老板和业务负责人的通用课纲，按企业所在行业替换案例和练习材料。</p>
+<dl class="tr-meta">
+<div><dt>对象</dt><dd>企业老板、一号位与业务负责人</dd></div>
+<div><dt>形式</dt><dd>一对一 · 线上会议或线下授课 · 课前 30 分钟需求诊断 · 默认每次 2 小时，每周 1–2 次</dd></div>
+</dl>
+<div class="tr-outline"><h4>授课大纲</h4><ol>
+<li><b>课前诊断</b>：了解行业、团队规模、最花时间的 3–5 项工作、当前 AI 使用情况，确定从哪条主线开始。</li>
+<li><b>L1 会用</b>（5 次 × 2 小时）：上手把 AI 当同事用、资料处理与分析、写作与内容生产、调研与决策支持、做出可交付的成品。</li>
+<li><b>L2 会搭</b>（3 次 × 2 小时）：个人与企业知识库、工作流与自动化、带团队落地（访谈同事、给同事做工具、定团队规范）。</li>
+<li><b>L3 会造</b>（可选，10–12 次 × 3 小时）：把一条核心业务链路做成能上线、能评估、能迭代的 AI 业务系统。</li>
+<li><b>课后支持</b>：结课后 2 周内答疑，1 次 30 分钟复盘检查实际使用情况。</li>
+</ol></div>
+<p class="tr-result"><b>交付物</b>　3–5 项用真实材料跑通的高频工作做法、个人模板库与 AI 工作流图；进阶另有知识库、自动化流程和团队手册。</p>
+<p class="tr-price"><span class="mono">参考报价</span>按定制深度与课时评估</p>
+<div class="tags"><span>一号位</span><span>一对一</span><span>老板课程</span></div>
+</article></details>
+<details class="note-item tr-item" data-entry="training-1v1">
+<summary class="note"><span class="title">AI 应用实战与项目落地 · 一对一辅导</span><span class="status mono">三档方案</span></summary>
+<article class="article">
+<p>面向希望系统建立 AI 应用能力的个人或机构负责人，围绕真实业务场景，带学员跑通从需求分析、工具选型到开发、测试、部署与教学表达的完整方法。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>个人学员、教培机构负责人等</dd></div><div><dt>形式</dt><dd>线上一对一 · 服务周期内文字/语音答疑，24 小时内响应</dd></div></dl>
+<div class="tbl tr-tiers"><table>
+<tr><th>档位</th><th>课时与周期</th><th>核心内容</th><th>费用</th></tr>
+<tr><td>基础应用班</td><td>6 小时</td><td>AI 工具选型与使用、提示词与上下文管理、知识库搭建、简单工作流，完成一个简单应用</td><td>¥1,980</td></tr>
+<tr><td>项目实战班</td><td>12 小时 · 4 周</td><td>Codex 与 AI 辅助开发、需求分析与任务拆解、个人知识库与工作台、工作流与智能体、测试评测与部署，完成一个真实业务项目</td><td>¥4,980</td></tr>
+<tr><td>商业落地陪跑班</td><td>24 小时 · 8 周</td><td>包含项目实战班全部内容，另含市场需求分析、课程体系设计、服务产品设计与定价、客户需求诊断与首个商业项目落地辅导</td><td>¥9,800</td></tr>
+</table></div>
+<p class="tr-result"><b>验收方式</b>　不以课时结束为标准，按能力掌握与项目成果验收；包含 1 个提前确认范围的小型实战项目。</p>
+<div class="tags"><span>一对一辅导</span><span>项目实战</span><span>三档</span></div>
+</article></details>
+<div class="list-group" data-entry="training-dev"><h3>近期研发与行业 / 岗位课程</h3><span class="mono">5 个</span></div>
+<details class="note-item tr-item" data-entry="training-claude">
+<summary class="note"><span class="title">Claude 实操课程 · 通用课纲（老板与业务负责人）</span><span class="status mono">研发中 · 课纲完成</span></summary>
+<article class="article">
+<p>面向想自己先学会、再带团队用 AI 的老板和业务负责人。每节课从学员的一个真实业务问题出发，按「先实操、再底层、后体系」推进，学完能稳定完成 3 到 5 项自己的高频工作，并沉淀成可复用的模板或流程。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>老板、业务负责人、自由职业者</dd></div><div><dt>形式</dt><dd>课前 30 分钟需求诊断 · 默认线上或线下，一对一或 3–8 人小班</dd></div></dl>
+<div class="tr-outline"><h4>三条主线</h4><ol>
+<li><b>L1 会用</b>：5 次 × 2 小时。上手、资料处理与分析、写作与内容生产、调研与决策支持、做出可交付的成品。</li>
+<li><b>L2 会搭</b>：3 次 × 2 小时。个人与企业知识库、工作流与自动化、带团队落地。</li>
+<li><b>L3 会造</b>：10–12 次 × 3 小时，单独报名。业务拆解与方案设计、企业知识系统、工程化开发、Agent 编排与系统集成、评测成本与安全、部署上线与运营迭代。</li>
+</ol></div>
+<p class="tr-result"><b>结业成果</b>　L1：3 到 5 项高频工作的成熟用法和个人 AI 工作流图；L2：知识库、一条自动化工作流和团队手册；L3：一套在真实业务中运行的 AI 系统。</p>
+<p class="tr-price"><span class="mono">参考报价</span>按定制深度评估（课纲未标价）</p>
+<div class="tags"><span>老板课程</span><span>一对一 / 小班</span><span>可按行业定制</span></div>
+</article></details>
+<details class="note-item tr-item" data-entry="training-workbuddy">
+<summary class="note"><span class="title">WorkBuddy 手机工作台</span><span class="status mono">研发中 · 材料完整</span></summary>
+<article class="article">
+<p>面向不会写代码的员工，用三个步骤做出自己的手机工作台：粘贴一段工作描述、和 AI 聊几句、收到工作台。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>保险行业一线员工（为平安产险设计）</dd></div><div><dt>形式</dt><dd>线上 60 分钟 · 腾讯会议</dd></div></dl>
+<ul class="tr-steps"><li><b>安全边界</b><span>开课时先讲清楚数据安全，整堂课不需要准备真实客户信息。</span></li><li><b>现场带练</b><span>学员讲述自己的日常工作，AI 追问后整理成需求卡，再生成个人工作台。</span></li><li><b>双轨演示</b><span>讲师现场演示与成品对照，另备录制视频应对网络问题。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　学员的个人手机工作台；配套 16 页课件、课前指令包和图文操作手册。</p>
+<div class="tr-outline"><h4>课程大纲</h4><ol><li>开场与安全边界：先讲数据安全，全程不需要真实客户信息</li><li>讲述工作：学员讲自己昨天怎么干活，AI 追问后整理成需求卡</li><li>生成工作台：根据需求卡生成个人手机工作台</li><li>对照与上手：讲师演示与成品对照，照图文手册完成自己的版本</li></ol></div>
+<p class="tr-price"><span class="mono">参考报价</span>60 分钟体验课：免费或试听价 ¥800（培训商业打法 L0 引流档）</p>
+<div class="tags"><span>WorkBuddy</span><span>手机实操</span><span>保险行业</span></div>
+
+</article></details>
+<details class="note-item tr-item" data-entry="training-textile">
+<summary class="note"><span class="title">纺织厂老板 AI 体验课</span><span class="status mono">研发中 · 课件完成</span></summary>
+<article class="article">
+<p>教老板用 AI 为工厂里的不同岗位做工具，回去后自己推动厂内的 AI 应用。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>纺织厂老板</dd></div><div><dt>形式</dt><dd>60 分钟体验课</dd></div></dl>
+<ul class="tr-steps"><li><b>展示 · 15 分钟</b><span>用课程演示版纺织厂工作台展示老板看板、报价器、排产看板和跟单清单。</span></li><li><b>方法 · 25 分钟</b><span>学做访谈、生成、下发：问员工上一次是怎么做的，再用 AI 做出工具交给员工。</span></li><li><b>落地 · 10 分钟</b><span>确定回到工厂第一天要做的行动。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　一套厂内推动 AI 的方法；配套 24 页课件和四岗位产品演示原型。</p>
+<div class="tr-outline"><h4>后续系统课大纲（老板 FDE 训练营 · 4 讲）</h4><ol><li>第 1 讲 访谈方法论：怎么把员工脑子里的工作流挖出来</li><li>第 2 讲 工具生成：报价器、跟单清单、排产看板的完整制作</li><li>第 3 讲 数据看板：老板自己的驾驶舱，产值、成本、利润随时看</li><li>第 4 讲 推广落地：怎么让员工用起来、持续迭代并防范数据风险</li></ol></div>
+<p class="tr-price"><span class="mono">参考报价</span>体验课为免费或低价入口；系统课与咨询陪跑按定制深度评估</p>
+<div class="tags"><span>制造业</span><span>老板课程</span><span>课程演示原型</span></div>
+
+</article></details>
+<details class="note-item tr-item" data-entry="training-finance">
+<summary class="note"><span class="title">财税工作怎么用 AI</span><span class="status mono">课程设计</span></summary>
+<article class="article">
+<p>用一个模拟案例走完一次月末核对：先整理资料，再从票、账、表中找差异，最后回到原件做专业判断。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>财税从业者、团队负责人和企业经营者</dd></div><div><dt>形式</dt><dd>90 分钟通识工作坊</dd></div></dl>
+<ul class="tr-steps"><li><b>20 分钟</b><span>行业解读：为什么财税适合用 AI。</span></li><li><b>20 分钟</b><span>场景拆解：从票、账、表找出疑点。</span></li><li><b>35 分钟</b><span>现场演练：让 AI 整理，再对原件。</span></li><li><b>15 分钟</b><span>落地与答疑：带走一个能复用的流程。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　学员把一项日常任务改写成可以当场试跑的 AI 流程；配套 15 页课件。</p>
+<div class="tr-outline"><h4>课程大纲</h4><ol><li>行业解读（20 分钟）：为什么财税适合用 AI</li><li>场景拆解（20 分钟）：从票、账、表找出疑点</li><li>现场演练（35 分钟）：让 AI 整理，再回到原件核对</li><li>落地与答疑（15 分钟）：带走一个能复用的流程</li></ol></div>
+<p class="tr-price"><span class="mono">参考报价</span>按团队规模与定制深度评估</p>
+<div class="tags"><span>财税</span><span>工作坊</span><span>模拟案例</span></div>
+
+</article></details>
+<details class="note-item tr-item" data-entry="training-pyramid">
+<summary class="note"><span class="title">AI 落地金字塔 · 一线员工版</span><span class="status mono">课程设计</span></summary>
+<article class="article">
+<p>不教员工泛泛地学 AI，而是让每位员工把自己岗位上的一项工作稳定交给 AI，并且知道它做对了没有。</p>
+<dl class="tr-meta"><div><dt>对象</dt><dd>客服、销售助理、行政、财务、采购、运营等一线员工</dd></div><div><dt>形式</dt><dd>半天 · 3.5 小时 · 线下或腾讯会议</dd></div></dl>
+<ul class="tr-steps"><li><b>想清楚</b><span>写一页工作说明书，明确要交出什么结果、给谁用、怎样算做好。</span></li><li><b>拆开来</b><span>拆成 5–10 个步骤，标出每一步由规则、AI 还是人来做。</span></li><li><b>交给 AI</b><span>写出可复用的指令，并当场跑通。</span></li><li><b>验得住</b><span>用 10 题测试集检查结果，再用三句话汇报成果。</span></li></ul>
+<p class="tr-result"><b>成果与产出</b>　工作说明书、流程拆解表、可复用 AI 工作流和测试集；课程工具不限定于某一个 AI 平台。</p>
+<div class="tr-outline"><h4>8 次系列课大纲（每次 60 分钟）</h4><ol><li>基本功 · 第 1 次：三层指令</li><li>文字 · 第 2、3、6 次：邮件和周报、会议纪要和待办、方案和 PPT</li><li>数据与资料 · 第 4、5 次：Excel 和数据、资料问答</li><li>放心用 · 第 7、8 次：重复的事交给 AI、检查和防错</li></ol></div>
+<p class="tr-price"><span class="mono">参考报价</span>8 次系列课 ¥12,800 起；半天工作坊 ¥5,000–8,000</p>
+<div class="tags"><span>一线员工</span><span>工作流</span><span>AI 评测</span></div>
+
+</article></details>
+<div class="list-group" data-entry="training-pricing"><h3>授课形式与参考报价总览</h3><span class="mono">4 类</span></div>
+<div class="tbl tr-price-table"><table>
+<tr><th>授课形式</th><th>适合对象</th><th>时长 / 形式</th><th>核心大纲</th><th>参考报价范围</th></tr>
+<tr><td><b>企业一号位一对一授课</b></td><td>企业老板、一号位与业务负责人</td><td>一对一；课前 30 分钟诊断；L1 5×2 小时，L2 3×2 小时</td><td>会用 → 会搭 → 会造（可选）：高频工作、知识库与自动化、带团队落地</td><td>按定制深度与课时评估</td></tr>
+<tr><td><b>个人项目实战一对一</b></td><td>个人学员、机构负责人</td><td>线上一对一；6 小时 / 12 小时·4 周 / 24 小时·8 周</td><td>工具选型、AI 辅助开发、需求拆解、工作台与智能体、测试部署、项目交付</td><td>¥1,980 / ¥4,980 / ¥9,800（三档）</td></tr>
+<tr><td><b>企业内训工作坊</b></td><td>企业团队与一线员工</td><td>半天 3.5 小时 / 一天 / 8 次 × 1 小时系列课</td><td>想清楚 → 拆开来 → 交给 AI → 验得住；邮件、纪要、表格、资料、方案与重复流程</td><td>半天 ¥5,000–8,000；一天 ¥10,000–15,000；8 次系列课 ¥12,800 起；60 分钟体验课免费或试听价 ¥800</td></tr>
+<tr><td><b>FDE 实战培训</b></td><td>企业数字化、IT 与业务骨干</td><td>2 天集训 + 30 天答疑；或 6 周 × 每周 3 小时</td><td>发现 → 定义 → 搭建 → 评测 → 交付与扩展</td><td>2 天集训首期 ¥19,800；6 周培养 ¥20,000–50,000 / 期；陪跑按项目报价</td></tr>
+</table></div>
+<p class="tr-note">参考报价来自既有培训方案与辅导方案中的建议区间，会随团队规模、定制深度、授课地点与交付范围调整；最终以双方确认的方案为准。差旅、第三方 AI 会员与算力费用另行约定。</p>
+<p style="margin-top:20px;"><a class="demo-link proto-btn ghost" href="#contact">聊聊你的团队培训 · yuhaozhao531@gmail.com <span class="arr" aria-hidden="true">→</span></a></p>
 </div>
 </div>
 <div data-key="polaris" data-n="教学与训练 · 04" data-title="极星 AI 训练营">
@@ -2172,6 +2534,7 @@
     sentinel:  { cat: 'FDE 主线 · 02', badge: '在线原型', title: '序安 Process Sentinel', desc: '磷煤化工园区只读 AI 可行性研究与 4 个可运行仿真原型', track: 'a' },
     forgeone:  { cat: 'FDE 主线 · 03', badge: '已上线', title: 'ForgeOne', desc: '带决策门、检查点回滚与预算守卫的多智能体编排底座', track: 'a' },
     polaris:   { cat: '教学与训练 · 04', badge: '阿里云秒开', title: '极星 AI 训练营', desc: '7 个训练营、25 个实战项目、13 个主题的中文 AI/ML 平台', track: 'b' },
+    training:  { cat: '教学与训练 · 10', badge: '含千问大会', title: '培训案例与课程', desc: '千问大会分享、FDE 课程培训、一号位一对一授课与参考报价', track: 'b' },
     ceolab:    { cat: '教学与训练 · 05', badge: 'MVP 就绪', title: 'CEO LAB', desc: '面向青少年的 AI 能力实验室，在真实任务中训练判断力', track: 'b' },
     workbench: { cat: '产品实验 · 06', badge: '在线原型', title: '我的工作台 · Yu', desc: '8 步数字员工生产流 + 真实成片 + 老板经营检查工具', track: 'c' },
     direction: { cat: '产品实验 · 07', badge: '在线原型', title: '方向探索', desc: '不贴 MBTI 标签，帮高考生一步步理清专业与城市选择', track: 'c' },
@@ -2230,7 +2593,7 @@
   var hudCount = document.getElementById('hudCount');
   var planets = Array.prototype.slice.call(document.querySelectorAll('.planet'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('.row, .meta-card[data-key], [data-open-key]'));
-  var allKeys = ['about','fde','sentinel','forgeone','polaris','ceolab','workbench','direction','interview','her','notes','contact'];
+  var allKeys = ['about','fde','sentinel','forgeone','polaris','ceolab','training','workbench','direction','interview','her','notes','contact'];
   var visited = new Set();
   var lastFocused = null;
   var ledeStarted = false;
@@ -2310,7 +2673,21 @@
     'workbench-article': 'notes',
     estimate: 'fde',
     bag: 'fde',
-    dispatch: 'fde'
+    dispatch: 'fde',
+    'training-qwen': 'training',
+    'training-coach': 'training',
+    'training-ceolab': 'training',
+    'training-kunming': 'training',
+    'training-workbuddy': 'training',
+    'training-textile': 'training',
+    'training-finance': 'training',
+    'training-pyramid': 'training',
+    'training-fde': 'training',
+    'training-ceo1v1': 'training',
+    'training-1v1': 'training',
+    'training-claude': 'training',
+    'training-dev': 'training',
+    'training-pricing': 'training'
   };
   var routeKeys = allKeys.concat(Object.keys(ENTRY_MAP));
 
@@ -2320,7 +2697,7 @@
     lastFocused = trigger || document.activeElement;
     drawerN.textContent = pane.getAttribute('data-n') || '';
     drawerTitle.textContent = pane.getAttribute('data-title') || '';
-    drawer.classList.toggle('reading', key === 'notes' || key === 'fde');
+    drawer.classList.toggle('reading', key === 'notes' || key === 'fde' || key === 'training');
     drawerBody.innerHTML = pane.innerHTML;
     drawerBody.scrollTop = 0;
     bindLabs(drawerBody);
@@ -2350,6 +2727,15 @@
       }
     }
   }
+
+  document.addEventListener('click', function(e){
+    var jb = e.target.closest && e.target.closest('[data-tr-jump]');
+    if (!jb) return;
+    var t = drawerBody.querySelector('[data-entry="' + jb.getAttribute('data-tr-jump') + '"]');
+    if (!t) return;
+    if (t.tagName === 'DETAILS') t.open = true;
+    t.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
 
   function closeDrawer(){
     if (routeKeys.indexOf(location.hash.slice(1)) !== -1) {
