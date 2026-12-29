@@ -771,6 +771,9 @@
   }
   html{ overflow-x:hidden; }
   .galaxy-shell{ overflow:clip; }
+  @media (min-width:901px){
+    #showcase .bento > .b-card:nth-of-type(n+9){ grid-column:span 3; }
+  }
 </style>
 </head>
 <body>
@@ -806,12 +809,12 @@
       <p class="role">把业务，翻译成在跑的 AI 系统。</p>
       <p class="sub">先去现场，再写代码。从装修自动报价、包袋 3D 打样到 5 层自动化数字员工工作台，所有方法和系统都在真实业务约束里长出来。</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="#showcase">探索 11 个在线原型 <span aria-hidden="true">↓</span></a>
+        <a class="btn-primary" href="#showcase">探索 12 个在线原型 <span aria-hidden="true">↓</span></a>
         <button class="btn-ghost" type="button" data-open-key="notes">阅读全部 11 篇笔记</button>
         <button class="btn-ghost" type="button" data-open-key="about">关于我</button>
       </div>
       <div class="hero-metrics">
-        <div class="metric"><strong>11</strong><span>可直达在线原型</span></div>
+        <div class="metric"><strong>12</strong><span>可直达在线原型</span></div>
         <div class="metric"><strong>14</strong><span>FDE 案例与方案实验</span></div>
         <div class="metric"><strong>11</strong><span>Open Path 深度长文</span></div>
       </div>
@@ -914,7 +917,7 @@
         <h2 class="sec-title" id="showcaseHeading">在线产品与工程原型</h2>
         <p class="sec-sub">每一个都已部署上线、可直接点开操作，不放空壳 PPT。</p>
       </div>
-      <span class="sec-pill mono">11 / 11 ONLINE · 全部实测可用</span>
+      <span class="sec-pill mono">12 / 12 ONLINE · 全部实测可用</span>
     </div>
 
     <div class="bento">
@@ -1115,6 +1118,23 @@
           <button class="b-more mono" type="button" data-open-key="notes" data-open-entry="compound-tutorial">读搭建教程 →</button>
         </div>
       </article>
+      <!-- 12: Pet Memory -->
+      <article class="b-card cat-c reveal-item" id="pet-memory-card">
+        <div>
+          <div class="b-top">
+            <span class="b-tag mono">数字宠物 · 3D 交互</span>
+            <span class="b-live mono"><i></i>LIVE</span>
+          </div>
+          <div class="b-body">
+            <h3 class="b-title">Pet Memory · 数字宠物仓</h3>
+            <p class="b-desc">桌面宠物记忆仓的网页动作原型：浏览 28 段腊肠犬动作，对照 3D 预演与实拍视频，切换影棚、室内和草坪场景。</p>
+          </div>
+        </div>
+        <div class="b-foot">
+          <a class="b-cta" href="http://47.107.29.95/pet-995eaf7d72973dc7a2b8/" target="_blank" rel="noopener noreferrer">进入原型 <span class="arr" aria-hidden="true">↗</span></a>
+          <button class="b-more mono" type="button" data-open-key="petmemory">详情 →</button>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1307,6 +1327,11 @@
           <button class="row" data-key="hush">
             <span class="row-id mono">12</span>
             <span class="row-main"><span class="row-name">Hush：会闭嘴的 AI 戒指</span><span class="row-sub">无屏情境轻震与打扰判断模型 · 概念与验证中</span></span>
+            <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
+          </button>
+          <button class="row" data-key="petmemory">
+            <span class="row-id mono">13</span>
+            <span class="row-main"><span class="row-name">Pet Memory 数字宠物仓</span><span class="row-sub">腊肠犬 3D 动作工作台 · 在线演示</span></span>
             <span class="row-status mono">未探索</span><span class="row-go mono">→</span>
           </button>
         </div>
@@ -1941,6 +1966,16 @@
 <p style="margin-top:10px;">交互拆成极简两面：<b>一捏即记</b>（走路、洗漱、睡前冒出点子，捏住说一句松开即存，全程不碰手机）与<b>情境轻震</b>（结合日程、天气、位置与动作判断时机，一短/两短/一长震动轻碰提醒，其余时间保持安静；被忽略的提醒类型门槛自动调高）。当前处于阶段 0（创始人自测验证中），定位为日常事务与注意力管理工具。</p>
 <div class="tags"><span>概念与验证中</span><span>打扰判断模型</span><span>无屏交互</span><span>穿戴实验</span></div>
 <p class="proto-miss mono">阶段 0 创始人自测中 · 暂未开放公开原型</p>
+</div>
+</div>
+<div data-key="petmemory" data-n="产品实验 · 13" data-title="Pet Memory · 数字宠物仓">
+<div class="proj-detail">
+<span class="stage mono">研发中 · 网页原型可体验</span>
+<p>Pet Memory 是一个桌面宠物记忆仓项目，目标是保存真实宠物的照片、原声和文字，通过可辨认、可动画的三维宠物，回看它在室内和草坪上的日常习惯。</p>
+<p style="margin-top:10px;">当前在线展示的是腊肠犬动作工作台，包含 28 段动作，分为姿态与休息、陪伴与进食、步态与探索、草坪玩耍、专属习惯 5 类。可以播放、暂停、逐帧查看，拖动旋转 3D 模型，切换腊肠犬与红棕骨骼样机，并连续播放起卧或追逐飞盘的过程。</p>
+<p style="margin-top:10px;">腊肠犬模型基于照片和补全参考图重建，未拍到的部位为估算。页面中的盒内效果为预渲染画面。</p>
+<div class="tags"><span>Three.js</span><span>3D 宠物</span><span>动作预演</span><span>研发中</span></div>
+<a class="demo-link proto-btn" href="http://47.107.29.95/pet-995eaf7d72973dc7a2b8/" rel="noopener noreferrer" target="_blank">打开原型 · Pet Memory <span class="arr" aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div data-key="notes" data-n="LOG" data-title="笔记">
@@ -2806,7 +2841,8 @@
     interview: { cat: '产品实验 · 08', badge: '本地原型', title: '模拟面试', desc: '三种面试模式与五维度打分报告的 AI 面试评估平台', track: 'c' },
     her:       { cat: '产品实验 · 09', badge: '在线原型', title: 'HER', desc: '记录多元女性人生选择的故事社区，每一种人生都值得被看见', track: 'c' },
     wuhan:     { cat: '产品实验 · 11', badge: 'SAIG 参赛作品', title: '武汉数命 SPU 城市 AI 接待员', desc: '18×15km 武汉 3D 沙盘 + 江豚接待员 + 人工接管运营台', track: 'c' },
-    hush:      { cat: '产品实验 · 12', badge: '概念与验证中', title: 'Hush：会闭嘴的 AI 戒指', desc: '无屏情境轻震与打扰判断模型，阶段 0 创始人自测中', track: 'c' }
+    hush:      { cat: '产品实验 · 12', badge: '概念与验证中', title: 'Hush：会闭嘴的 AI 戒指', desc: '无屏情境轻震与打扰判断模型，阶段 0 创始人自测中', track: 'c' },
+    petmemory: { cat: '产品实验 · 13', badge: '在线原型', title: 'Pet Memory · 数字宠物仓', desc: '桌面宠物记忆仓 · 腊肠犬 3D 动作工作台', track: 'c' }
   };
 
   if (system && !reduced) {
@@ -2860,7 +2896,7 @@
   var hudCount = document.getElementById('hudCount');
   var planets = Array.prototype.slice.call(document.querySelectorAll('.planet'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('.row, .meta-card[data-key], [data-open-key]'));
-  var allKeys = ['about','fde','sentinel','forgeone','polaris','ceolab','training','workbench','direction','interview','her','wuhan','hush','notes','contact'];
+  var allKeys = ['about','fde','sentinel','forgeone','polaris','ceolab','training','workbench','direction','interview','her','wuhan','hush','petmemory','notes','contact'];
   var visited = new Set();
   var lastFocused = null;
   var ledeStarted = false;
